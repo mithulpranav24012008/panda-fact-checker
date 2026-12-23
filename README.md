@@ -69,20 +69,25 @@ The schema is in [`supabase/migrations/`](supabase/migrations). Row Level Securi
 | Command | What it does |
 |---|---|
 | `npm run check -- "answer"` | Fact-check from the terminal (`--class=10`, `--subject=Science`, `--json`) |
-| `npm run eval:halluset` | Build the 120-item hallucination benchmark (`eval/hallucination/set.jsonl`) |
+| `npm run eval:halluset` | Build the 119-item hallucination benchmark (`eval/hallucination/set.jsonl`) |
 | `npm run eval:hallu` | Score the checker. Use `--offline` for no API calls, `--no-correct` for detection only, `--limit=N` for a sample |
 | `npm run eval:retrieval -- --mode=hybrid` | Measure evidence retrieval: is the right chapter in the top 5? |
 | `npm test` | Unit tests |
 
 ## Evaluation
 
-**Hallucination benchmark.** The set has 120 short answers built from real NCERT sentences. Half are left true, and half carry one planted error: a changed number, a swapped opposite, an invented detail, a fake chapter, a wrong chapter title or a wrong sum. Results are in [eval/results/hallucination.md](eval/results/hallucination.md). How the set is built, and its limits, are in [docs/ps01.md](docs/ps01.md#benchmark).
+**Hallucination benchmark.** The set has 119 short answers, most built from real NCERT sentences and some from worked sums: 48 are correct and 71 carry one planted error: a changed number, a swapped opposite, an invented detail, a fake chapter, a wrong chapter title or a wrong sum. Results are in [eval/results/hallucination.md](eval/results/hallucination.md). How the set is built, and its limits, are in [docs/ps01.md](docs/ps01.md#benchmark).
 
-Offline, with only the model-free checks, the scores are:
-- precision 100%, recall 50.7%, 0% false positives;
-- every fabricated citation, wrong-title citation and maths error caught.
+| Measure | With Gemini | Offline (no model) |
+|---|---|---|
+| Precision | 83.3% | 100% |
+| Recall | 98.6% (70 of 71) | 50.7% |
+| F1 | 90.3% | 67.3% |
+| False-positive rate | 29.2% (14 of 48) | 0% |
+| Planted number or term put back in the corrected answer | 77.3% of 22 | not measured |
+| Textbook references judged correctly | 36 of 36 | 36 of 36 |
 
-Changed numbers, swapped opposites and invented details need the textbook judge, so they require `GEMINI_API_KEY`.
+**Main weakness: false alarms.** Nine of the 14 are correct worked sums. The checker treats made-up values in a problem ("an object of mass 5 kg") as claims the textbook should confirm, and marks them "can't verify". Several others come from test sentences that the PDF text garbled. These are first-run scores, with nothing tuned on the set.
 
 **Evidence retrieval** (345 test questions, [eval/test-questions.md](eval/test-questions.md)):
 

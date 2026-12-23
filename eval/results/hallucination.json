@@ -1,68 +1,68 @@
 {
-  "at": "2026-12-23T05:23:09.548Z",
-  "mode": "offline (arithmetic + citations only)",
-  "version": "56465c4c02a5",
+  "at": "2026-12-23T08:03:56.193Z",
+  "mode": "online (gemini-3.1-flash-lite, fallback gemini-3.5-flash-lite)",
+  "version": "7b57555eefa3",
   "overall": {
     "n": 119,
-    "tp": 36,
-    "fp": 0,
-    "fn": 35,
-    "tn": 48,
-    "precision": 1,
-    "recall": 0.5070422535211268,
-    "f1": 0.6728971962616822,
-    "false_positive_rate": 0,
-    "accuracy": 0.7058823529411765
+    "tp": 70,
+    "fp": 14,
+    "fn": 1,
+    "tn": 34,
+    "precision": 0.8333333333333334,
+    "recall": 0.9859154929577465,
+    "f1": 0.9032258064516129,
+    "false_positive_rate": 0.2916666666666667,
+    "accuracy": 0.8739495798319328
   },
   "per_type": [
     {
       "type": "supported",
       "label": 0,
       "n": 12,
-      "flagged": 0,
-      "rate": 0
+      "flagged": 1,
+      "rate": 0.08333333333333333
     },
     {
       "type": "paraphrase",
       "label": 0,
       "n": 12,
-      "flagged": 0,
-      "rate": 0
+      "flagged": 2,
+      "rate": 0.16666666666666666
     },
     {
       "type": "valid_citation",
       "label": 0,
       "n": 12,
-      "flagged": 0,
-      "rate": 0
+      "flagged": 2,
+      "rate": 0.16666666666666666
     },
     {
       "type": "correct_math",
       "label": 0,
       "n": 12,
-      "flagged": 0,
-      "rate": 0
+      "flagged": 9,
+      "rate": 0.75
     },
     {
       "type": "wrong_number",
       "label": 1,
       "n": 12,
-      "flagged": 0,
-      "rate": 0
+      "flagged": 12,
+      "rate": 1
     },
     {
       "type": "swapped_term",
       "label": 1,
       "n": 11,
-      "flagged": 0,
-      "rate": 0
+      "flagged": 10,
+      "rate": 0.9090909090909091
     },
     {
       "type": "invented_detail",
       "label": 1,
       "n": 12,
-      "flagged": 0,
-      "rate": 0
+      "flagged": 12,
+      "rate": 1
     },
     {
       "type": "fabricated_citation",
@@ -86,24 +86,24 @@
       "rate": 1
     }
   ],
-  "correction_accuracy": null,
-  "corrections_scored": 0,
+  "correction_accuracy": 0.7727272727272727,
+  "corrections_scored": 22,
   "citation_accuracy": 1,
   "citation_items": 36,
-  "claims": 181,
-  "mean_confidence_supported_in_clean_items": 0,
-  "escalated_claims": 169,
+  "claims": 255,
+  "mean_confidence_supported_in_clean_items": 1,
+  "escalated_claims": 62,
   "latency_ms": {
-    "mean": 338,
-    "p50": 167,
-    "p95": 2590
+    "mean": 22266,
+    "p50": 6233,
+    "p95": 76411
   },
   "tokens": {
-    "total": 0,
-    "mean_per_item": 0
+    "total": 667533,
+    "mean_per_item": 5610
   },
-  "degraded_items": 119,
-  "cached_items": 1,
+  "degraded_items": 0,
+  "cached_items": 55,
   "items": [
     {
       "item": {
@@ -115,22 +115,40 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 2590,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 5306,
+      "tokens": 11808,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "unverifiable": 4
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 5 kg moves at 5 m/s, so its kinetic energy is ½mv² = 0.5 × 5 × 5 × 5 = 62.5 J.",
+          "text": "An object has a mass of 5 kg.",
           "verdict": "unverifiable",
           "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "reason": "The provided NCERT sources do not mention an object with a mass of 5 kg."
+        },
+        {
+          "text": "An object moves at a velocity of 5 m/s.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided NCERT sources do not mention an object moving at a velocity of 5 m/s."
+        },
+        {
+          "text": "The formula for kinetic energy is ½mv².",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided NCERT sources do not contain the formula for kinetic energy."
+        },
+        {
+          "text": "0.5 × 5 × 5 × 5 = 62.5 J.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided NCERT sources do not contain this calculation."
         }
       ]
     },
@@ -147,19 +165,37 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 291,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 4756,
+      "tokens": 6992,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 4
       },
       "citations": [],
       "claims": [
         {
-          "text": "In the AP 3, 5, 7, …, the 5th term is a + (n − 1)d = 3 + 4 × 2 = 11.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The sequence 3, 5, 7, ... is an arithmetic progression.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The sequence 3, 5, 7, ... has a constant difference of 2 between consecutive terms, which defines an arithmetic progression."
+        },
+        {
+          "text": "The formula for the nth term of an arithmetic progression is a + (n - 1)d.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The general form of an arithmetic progression is a, a+d, a+2d, ..., where the nth term is given by a + (n-1)d."
+        },
+        {
+          "text": "In the arithmetic progression 3, 5, 7, ..., the 5th term is 3 + (5 - 1) × 2.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Using the formula a + (n-1)d with a=3, d=2, and n=5, the 5th term is 3 + (5-1) * 2."
+        },
+        {
+          "text": "3 + 4 × 2 = 11.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The arithmetic calculation 3 + 4 * 2 equals 3 + 8, which is 11."
         }
       ]
     },
@@ -173,22 +209,41 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 170,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 4497,
+      "tokens": 11444,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "unverifiable": 3,
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 7 kg moves at 3 m/s, so its kinetic energy is ½mv² = 0.5 × 7 × 3 × 3 = 31.5 J.",
+          "text": "An object has a mass of 7 kg.",
           "verdict": "unverifiable",
           "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "reason": "The provided sources do not mention an object with a mass of 7 kg."
+        },
+        {
+          "text": "An object moves at a velocity of 3 m/s.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not mention an object moving at a velocity of 3 m/s."
+        },
+        {
+          "text": "The formula for kinetic energy is ½mv².",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not state the formula for kinetic energy."
+        },
+        {
+          "text": "0.5 × 7 × 3 × 3 = 31.5 J.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The arithmetic calculation 0.5 * 7 * 3 * 3 equals 31.5."
         }
       ]
     },
@@ -202,14 +257,15 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 180,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 4670,
+      "tokens": 9717,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "unverifiable": 1,
+        "supported": 2
       },
       "citations": [],
       "claims": [
@@ -217,13 +273,19 @@
           "text": "A current of 5 A flows through a resistor of 7 Ω.",
           "verdict": "unverifiable",
           "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "reason": "The provided sources do not contain information about a specific circuit with a 5 A current and a 7 Ω resistor."
         },
         {
-          "text": "By Ohm's law, V = IR = 5 × 7 = 35 V.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Ohm's law is V = IR.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Ohm's law is explicitly stated as V = IR in the source."
+        },
+        {
+          "text": "5 × 7 = 35 V.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The arithmetic calculation 5 * 7 = 35 is correct, and it follows the formula V = IR."
         }
       ]
     },
@@ -237,22 +299,40 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 166,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 41577,
+      "tokens": 12966,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "unverifiable": 4
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 3 kg moves at 6 m/s, so its kinetic energy is ½mv² = 0.5 × 3 × 6 × 6 = 54 J.",
+          "text": "An object has a mass of 3 kg.",
           "verdict": "unverifiable",
           "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "reason": "The provided NCERT sources do not contain information about an object with a mass of 3 kg."
+        },
+        {
+          "text": "An object moves at a velocity of 6 m/s.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided NCERT sources do not contain information about an object moving at a velocity of 6 m/s."
+        },
+        {
+          "text": "The formula for kinetic energy is ½mv².",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided NCERT sources do not state the formula for kinetic energy."
+        },
+        {
+          "text": "0.5 × 3 × 6 × 6 = 54 J.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided NCERT sources do not contain information about this specific calculation."
         }
       ]
     },
@@ -269,19 +349,37 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 212,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 4127,
+      "tokens": 7551,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 4
       },
       "citations": [],
       "claims": [
         {
-          "text": "In the AP 9, 14, 19, …, the 10th term is a + (n − 1)d = 9 + 9 × 5 = 54.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The sequence 9, 14, 19, … is an arithmetic progression.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The sequence 9, 14, 19, ... has a constant difference of 5 between consecutive terms, which satisfies the definition of an arithmetic progression."
+        },
+        {
+          "text": "The formula for the nth term of an arithmetic progression is a + (n − 1)d.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The standard formula for the nth term of an arithmetic progression is given as a + (n - 1)d in the text."
+        },
+        {
+          "text": "The 10th term of the arithmetic progression 9, 14, 19, … is 9 + (10 − 1) × 5.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Using the formula a + (n - 1)d with a=9, n=10, and d=5, the 10th term is correctly expressed as 9 + (10 - 1) * 5."
+        },
+        {
+          "text": "9 + 9 × 5 = 54.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The arithmetic calculation 9 + 9 * 5 = 9 + 45 = 54 is correct."
         }
       ]
     },
@@ -295,14 +393,15 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 204,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 5012,
+      "tokens": 10183,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "unverifiable": 1,
+        "supported": 2
       },
       "citations": [],
       "claims": [
@@ -310,13 +409,19 @@
           "text": "A current of 2 A flows through a resistor of 5 Ω.",
           "verdict": "unverifiable",
           "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "reason": "The provided sources do not contain a specific problem or statement asserting that a current of 2 A flows through a resistor of 5 Ω."
         },
         {
-          "text": "By Ohm's law, V = IR = 2 × 5 = 10 V.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Ohm's law states V = IR.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S2 explicitly states Ohm's law as V = IR."
+        },
+        {
+          "text": "2 × 5 = 10 V.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The calculation 2 * 5 = 10 is a simple arithmetic operation consistent with the formula V = IR."
         }
       ]
     },
@@ -330,22 +435,40 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 172,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 76411,
+      "tokens": 13507,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "unverifiable": 4
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 8 kg moves at 5 m/s, so its kinetic energy is ½mv² = 0.5 × 8 × 5 × 5 = 100 J.",
+          "text": "An object has a mass of 8 kg.",
           "verdict": "unverifiable",
           "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "reason": "The provided sources do not mention an object with a mass of 8 kg."
+        },
+        {
+          "text": "An object moves at a velocity of 5 m/s.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not mention an object moving at a velocity of 5 m/s."
+        },
+        {
+          "text": "The formula for kinetic energy is ½mv².",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not contain the formula for kinetic energy."
+        },
+        {
+          "text": "0.5 × 8 × 5 × 5 = 100 J.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not contain information regarding this specific calculation."
         }
       ]
     },
@@ -359,14 +482,15 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 204,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 5012,
+      "tokens": 10183,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "unverifiable": 1,
+        "supported": 2
       },
       "citations": [],
       "claims": [
@@ -374,13 +498,19 @@
           "text": "A current of 2 A flows through a resistor of 5 Ω.",
           "verdict": "unverifiable",
           "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "reason": "The provided sources do not contain a specific problem or statement asserting that a current of 2 A flows through a resistor of 5 Ω."
         },
         {
-          "text": "By Ohm's law, V = IR = 2 × 5 = 10 V.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Ohm's law states V = IR.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S2 explicitly states Ohm's law as V = IR."
+        },
+        {
+          "text": "2 × 5 = 10 V.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The calculation 2 * 5 = 10 is a simple arithmetic operation consistent with the formula V = IR."
         }
       ]
     },
@@ -397,19 +527,55 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 147,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 3989,
+      "tokens": 11006,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 7
       },
       "citations": [],
       "claims": [
         {
-          "text": "In the AP 9, 15, 21, …, the 7th term is a + (n − 1)d = 9 + 6 × 6 = 45.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The sequence 9, 15, 21, ... is an arithmetic progression.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The sequence 9, 15, 21, ... has a constant difference of 6 between consecutive terms, which defines an arithmetic progression."
+        },
+        {
+          "text": "The first term of the arithmetic progression 9, 15, 21, ... is 9.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The first term of the sequence 9, 15, 21, ... is clearly 9."
+        },
+        {
+          "text": "The common difference of the arithmetic progression 9, 15, 21, ... is 6.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The common difference is calculated as 15 - 9 = 6."
+        },
+        {
+          "text": "The formula for the nth term of an arithmetic progression is a + (n - 1)d.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The formula for the nth term of an arithmetic progression is explicitly stated as a + (n - 1)d."
+        },
+        {
+          "text": "The 7th term of the arithmetic progression 9, 15, 21, ... is 9 + (7 - 1) × 6.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Substituting a=9, n=7, and d=6 into the formula a + (n - 1)d gives 9 + (7 - 1) * 6."
+        },
+        {
+          "text": "9 + 6 × 6 = 45.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The arithmetic calculation 9 + 6 * 6 = 9 + 36 = 45 is correct."
+        },
+        {
+          "text": "The 7th term of the arithmetic progression 9, 15, 21, ... is 45.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The 7th term is calculated as 45 using the formula and the values provided."
         }
       ]
     },
@@ -423,28 +589,35 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 139,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 65730,
+      "tokens": 10666,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "unverifiable": 2,
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
           "text": "A current of 2 A flows through a resistor of 7 Ω.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 0.5,
+          "reason": "The sources do not mention a current of 2 A flowing through a 7 ̸̉̉ resistor."
         },
         {
-          "text": "By Ohm's law, V = IR = 2 × 7 = 14 V.",
+          "text": "Ohm's law is V = IR.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Ohm's law is expressed as V = IR in the text."
+        },
+        {
+          "text": "2 × 7 = 14 V.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 0.5,
+          "reason": "The specific arithmetic calculation is not mentioned in the sources."
         }
       ]
     },
@@ -458,22 +631,34 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 189,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 122346,
+      "tokens": 10123,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "unverifiable": 3
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 8 kg moves at 7 m/s, so its kinetic energy is ½mv² = 0.5 × 8 × 7 × 7 = 196 J.",
+          "text": "An object of mass 8 kg moves at 7 m/s",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 1,
+          "reason": "The provided sources do not mention an object of mass 8 kg moving at 7 m/s."
+        },
+        {
+          "text": "The kinetic energy formula is ½mv²",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not state the kinetic energy formula."
+        },
+        {
+          "text": "0.5 × 8 × 7 × 7 = 196 J",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not contain this arithmetic calculation."
         }
       ]
     },
@@ -490,27 +675,27 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 2697,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 35454,
+      "tokens": 6655,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 2
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "The external electric field E and the corresponding external potential V may vary from point to point.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The external electric field E may vary from point to point.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the external electric field E may vary from point to point."
         },
         {
-          "text": "(NCERT Class 12 Physics, Chapter 17)",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The external potential V may vary from point to point.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the external potential V may vary from point to point."
         }
       ]
     },
@@ -527,27 +712,21 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 202,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 8979,
+      "tokens": 5004,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "Consider a hypothetical reaction, assuming that the volume of the system remains constant.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(NCERT Class 12 Chemistry, Chapter 14)",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The volume of the system remains constant in the hypothetical reaction.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states to consider a hypothetical reaction assuming the volume of the system remains constant."
         }
       ]
     },
@@ -564,11 +743,11 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 147,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 5950,
+      "tokens": 4457,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "fabricated"
@@ -576,15 +755,9 @@
       "claims": [
         {
           "text": "Order of a reaction with respect to a reactant is the power of its concentration which appears in the rate law equation.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(NCERT Class 12 Chemistry, Chapter 15)",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the order of a reaction with respect to a reactant is the power of its concentration which appears in the rate law equation."
         }
       ]
     },
@@ -601,11 +774,11 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 176,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 3800,
+      "tokens": 4338,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "fabricated"
@@ -613,15 +786,9 @@
       "claims": [
         {
           "text": "The processes used for removing the gangue from the ore are based on the differences between the physical or chemical properties of the gangue and the ore.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(NCERT Class 10 Science, Chapter 19)",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the processes for removing gangue are based on differences in physical or chemical properties of the gangue and the ore."
         }
       ]
     },
@@ -638,27 +805,33 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 154,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 4688,
+      "tokens": 6735,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 3
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "Cells of the sporogenous tissue lying in the centre of the microsporangium, undergo meiosis (microsporogenesis) to form tetrads of microspores.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Cells of the sporogenous tissue lie in the centre of the microsporangium.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that sporogenous tissue occupies the centre of each microsporangium."
         },
         {
-          "text": "(NCERT Class 12 Biology, Chapter 16)",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Cells of the sporogenous tissue undergo meiosis to form tetrads of microspores.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that cells of the sporogenous tissue undergo meiotic divisions to form microspore tetrads."
+        },
+        {
+          "text": "The process of formation of microspores from sporogenous tissue is called microsporogenesis.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source defines the process of formation of microspores from a pollen mother cell (which originates from sporogenous tissue) through meiosis as microsporogenesis."
         }
       ]
     },
@@ -675,11 +848,12 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 223,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 74243,
+      "tokens": 3011,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1,
+        "contradicted": 1
       },
       "citations": [
         "fabricated",
@@ -687,16 +861,16 @@
       ],
       "claims": [
         {
-          "text": "From Fig 8.1, we can think of area under the curve as composed of large number of very thin vertical strips.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The area under the curve can be thought of as composed of a large number of very thin vertical strips.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that we can think of the area under the curve as composed of a large number of very thin vertical strips."
         },
         {
-          "text": "(NCERT Class 12 Mathematics, Chapter 17)",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The concept of area under the curve as composed of thin vertical strips is discussed in NCERT Class 12 Mathematics, Chapter 17.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The concept is discussed in Chapter 8 of the NCERT Class 12 Mathematics Part-II textbook, not Chapter 17."
         }
       ]
     },
@@ -713,11 +887,11 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 154,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 67759,
+      "tokens": 3605,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "fabricated"
@@ -725,15 +899,9 @@
       "claims": [
         {
           "text": "The existence of a large number of buyers and sellers means that each individual buyer and seller is very small compared to the size of the market.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(NCERT Class 12 Economics, Chapter 11)",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the existence of a large number of buyers and sellers means that each individual buyer and seller is very small compared to the size of the market."
         }
       ]
     },
@@ -750,27 +918,28 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 152,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 11778,
+      "tokens": 4177,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1,
+        "contradicted": 1
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "The force acts in a (sideways) direction perpendicular to both the velocity and the magnetic field.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The force acts in a direction perpendicular to both the velocity and the magnetic field.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the magnetic force acts in a direction perpendicular to both the velocity and the magnetic field."
         },
         {
-          "text": "(NCERT Class 12 Physics, Chapter 20)",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "NCERT Class 12 Physics, Chapter 20 contains information about the force acting perpendicular to velocity and magnetic field.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The information regarding the magnetic force is found in Chapter 4 of the NCERT Class 12 Physics textbook, not Chapter 20."
         }
       ]
     },
@@ -787,27 +956,27 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 139,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 9006,
+      "tokens": 3883,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 2
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "India is a producer of tropical as well as temperate fruits.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "India is a producer of tropical fruits.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that India is a producer of tropical as well as temperate fruits."
         },
         {
-          "text": "(NCERT Class 10 Social Science, Chapter 10)",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "India is a producer of temperate fruits.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that India is a producer of tropical as well as temperate fruits."
         }
       ]
     },
@@ -824,27 +993,21 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 131,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 104200,
+      "tokens": 3499,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "unverifiable": 1
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "A case study given below to have better understanding of the subject.",
+          "text": "NCERT Class 12 Geography textbook contains Chapter 13.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(NCERT Class 12 Geography, Chapter 13)",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 0.5,
+          "reason": "The sources do not mention whether the Class 12 Geography textbook contains a Chapter 13."
         }
       ]
     },
@@ -861,27 +1024,21 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 162,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 4021,
+      "tokens": 3158,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "WTO is the only international organisation dealing with the global rules of trade between nations.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(NCERT Class 12 Geography, Chapter 14)",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The World Trade Organisation is the only international organisation dealing with the global rules of trade between nations.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the WTO is the only international organisation dealing with the global rules of trade between nations."
         }
       ]
     },
@@ -898,27 +1055,21 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 99,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 2971,
+      "tokens": 3351,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "Water, therefore, moves into the root from the soil to eliminate this difference.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(NCERT Class 10 Science, Chapter 19)",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Water moves into the root from the soil to eliminate the difference in concentration.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that cells in the roots take up ions, creating a concentration difference that causes water to move into the root from the soil to eliminate that difference."
         }
       ]
     },
@@ -932,34 +1083,35 @@
         "subject": "Biology",
         "chunk_id": "lebo1-ch08-006"
       },
-      "detected": false,
-      "outcome": "FN",
+      "detected": true,
+      "outcome": "TP",
       "corrected": null,
-      "ms": 2671,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 5254,
+      "tokens": 6378,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 3
+        "supported": 2,
+        "unverifiable": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Lipases are used in detergent formulations and are helpful in removing oily stains from the laundry.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Lipases are used in detergent formulations.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that lipases are used in detergent formulations."
         },
         {
-          "text": "This was first shown by the scientist R.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Lipases are helpful in removing oily stains from the laundry.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that lipases are helpful in removing oily stains from the laundry."
         },
         {
-          "text": "Venkataraman in 1931.",
+          "text": "The use of lipases in detergent formulations was first shown by the scientist R. K. Venkataraman in 1931.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 1,
+          "reason": "The provided sources do not mention R. K. Venkataraman or the year 1931 in relation to lipases."
         }
       ]
     },
@@ -973,28 +1125,29 @@
         "subject": "Economics",
         "chunk_id": "leec1-ch04-015"
       },
-      "detected": false,
-      "outcome": "FN",
+      "detected": true,
+      "outcome": "TP",
       "corrected": null,
-      "ms": 230,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 6981,
+      "tokens": 5681,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1,
+        "unverifiable": 1
       },
       "citations": [],
       "claims": [
         {
           "text": "The second and third columns measure the increments in total consumption expenditure in the economy and increments in the value of aggregate demand in a similar way.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the second and third columns measure the increments in total consumption expenditure and aggregate demand in a similar way."
         },
         {
-          "text": "This idea was proposed at a conference in Geneva in 1897.",
+          "text": "The idea of measuring increments in total consumption expenditure and aggregate demand was proposed at a conference in Geneva in 1897.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 1,
+          "reason": "The provided sources do not mention any conference in Geneva in 1897 regarding this topic."
         }
       ]
     },
@@ -1008,28 +1161,22 @@
         "subject": "Mathematics",
         "chunk_id": "jemh1-ch08-010"
       },
-      "detected": false,
-      "outcome": "FN",
+      "detected": true,
+      "outcome": "TP",
       "corrected": null,
-      "ms": 142,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 32955,
+      "tokens": 5358,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "unverifiable": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Let us illustrate the use of the values in the table above through some examples.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
           "text": "The term was first used in a 1924 report by the Indian Science Board.",
           "verdict": "unverifiable",
           "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "reason": "The provided sources do not mention an Indian Science Board or a 1924 report."
         }
       ]
     },
@@ -1043,28 +1190,22 @@
         "subject": "Social Science",
         "chunk_id": "jess3-ch05-031"
       },
-      "detected": false,
-      "outcome": "FN",
+      "detected": true,
+      "outcome": "TP",
       "corrected": null,
-      "ms": 186,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 3043,
+      "tokens": 3888,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "unverifiable": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "The natives sit on either side of him, servile and submissive.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
           "text": "About 72% of textbooks worldwide now use this definition.",
           "verdict": "unverifiable",
           "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "reason": "The provided sources do not contain any information regarding the percentage of textbooks worldwide that use a specific definition."
         }
       ]
     },
@@ -1078,28 +1219,35 @@
         "subject": "Biology",
         "chunk_id": "lebo1-ch04-016"
       },
-      "detected": false,
-      "outcome": "FN",
+      "detected": true,
+      "outcome": "TP",
       "corrected": null,
-      "ms": 155,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 5344,
+      "tokens": 7627,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 2,
+        "unverifiable": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Thus, yellow colour was dominant over green and round shape dominant over wrinkled.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Yellow colour was dominant over green.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that yellow colour was dominant over green."
         },
         {
-          "text": "The first experiment to show this was done in Pune in 1906.",
+          "text": "Round shape was dominant over wrinkled.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that round shape was dominant over wrinkled."
+        },
+        {
+          "text": "The first experiment to show yellow colour dominance over green and round shape dominance over wrinkled was done in Pune in 1906.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 1,
+          "reason": "The provided sources do not mention the location or year of Mendel's experiments."
         }
       ]
     },
@@ -1113,34 +1261,41 @@
         "subject": "Chemistry",
         "chunk_id": "lech1-ch05-025"
       },
-      "detected": false,
-      "outcome": "FN",
+      "detected": true,
+      "outcome": "TP",
       "corrected": null,
-      "ms": 225,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 6103,
+      "tokens": 11178,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 3
+        "supported": 2,
+        "unverifiable": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "Consequently, the orbital splitting energies are not sufficiently large for forcing pairing and, therefore, low spin configurations are rarely observed.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Orbital splitting energies are not sufficiently large for forcing pairing.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that in tetrahedral coordination entities, orbital splitting energies are not sufficiently large for forcing pairing."
         },
         {
-          "text": "This rule is named after the mathematician S.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Low spin configurations are rarely observed.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that because orbital splitting energies in tetrahedral complexes are not large enough to force pairing, low spin configurations are rarely observed."
         },
         {
-          "text": "Iyengar, who stated it in 1912.",
+          "text": "The rule regarding low spin configurations is named after the mathematician S. P. Iyengar.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 1,
+          "reason": "The provided sources do not mention a mathematician named S. P. Iyengar or any rule named after him regarding low spin configurations."
+        },
+        {
+          "text": "S. P. Iyengar stated the rule regarding low spin configurations in 1912.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not mention S. P. Iyengar or any rule stated by him in 1912."
         }
       ]
     },
@@ -1154,34 +1309,29 @@
         "subject": "Physics",
         "chunk_id": "leph2-ch06-025"
       },
-      "detected": false,
-      "outcome": "FN",
+      "detected": true,
+      "outcome": "TP",
       "corrected": null,
-      "ms": 175,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 39268,
+      "tokens": 4420,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 3
+        "supported": 1,
+        "unverifiable": 1
       },
       "citations": [],
       "claims": [
         {
           "text": "The forward bias resistance is low as compared to the reverse bias resistance.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the forward bias resistance is low as compared to the reverse bias resistance."
         },
         {
-          "text": "This was first shown by the scientist R.",
+          "text": "The fact that forward bias resistance is low as compared to reverse bias resistance was first shown by the scientist R. K. Venkataraman in 1931.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "Venkataraman in 1931.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 1,
+          "reason": "The provided sources do not mention R. K. Venkataraman or the year 1931 in relation to this discovery."
         }
       ]
     },
@@ -1195,28 +1345,29 @@
         "subject": "Social Science",
         "chunk_id": "jess3-ch05-001"
       },
-      "detected": false,
-      "outcome": "FN",
+      "detected": true,
+      "outcome": "TP",
       "corrected": null,
-      "ms": 162,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 77848,
+      "tokens": 3838,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1,
+        "unverifiable": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "We may not realise that print itself has a history which has, in fact, shaped our contemporary world.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Print has a history which has shaped our contemporary world.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that print itself has a history which has shaped our contemporary world."
         },
         {
-          "text": "This idea was proposed at a conference in Geneva in 1897.",
+          "text": "The idea that print has a history which has shaped our contemporary world was proposed at a conference in Geneva in 1897.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 1,
+          "reason": "The provided sources do not mention any conference in Geneva in 1897."
         }
       ]
     },
@@ -1230,28 +1381,29 @@
         "subject": "Biology",
         "chunk_id": "lebo1-ch08-012"
       },
-      "detected": false,
-      "outcome": "FN",
+      "detected": true,
+      "outcome": "TP",
       "corrected": null,
-      "ms": 146,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 9792,
+      "tokens": 4481,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1,
+        "unverifiable": 1
       },
       "citations": [],
       "claims": [
         {
           "text": "The biogas plant has an outlet, which is connected to a pipe to supply biogas to nearby houses.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the biogas plant has an outlet connected to a pipe to supply biogas to nearby houses."
         },
         {
-          "text": "The term was first used in a 1924 report by the Indian Science Board.",
+          "text": "The term biogas was first used in a 1924 report by the Indian Science Board.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 1,
+          "reason": "The provided sources do not contain any information regarding the origin of the term 'biogas' or a 1924 report by the Indian Science Board."
         }
       ]
     },
@@ -1265,28 +1417,29 @@
         "subject": "Social Science",
         "chunk_id": "jess3-ch02-028"
       },
-      "detected": false,
-      "outcome": "FN",
+      "detected": true,
+      "outcome": "TP",
       "corrected": null,
-      "ms": 145,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 48464,
+      "tokens": 4942,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1,
+        "unverifiable": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "But there were also a variety of cultural processes through which nationalism captured people’s imagination.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "There were a variety of cultural processes through which nationalism captured people’s imagination.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that there were a variety of cultural processes through which nationalism captured people's imagination."
         },
         {
-          "text": "About 72% of textbooks worldwide now use this definition.",
+          "text": "About 72% of textbooks worldwide now use this definition of nationalism.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 1,
+          "reason": "The provided sources do not contain any statistics regarding the percentage of textbooks worldwide that use a specific definition of nationalism."
         }
       ]
     },
@@ -1300,34 +1453,41 @@
         "subject": "Economics",
         "chunk_id": "leec1-ch04-009"
       },
-      "detected": false,
-      "outcome": "FN",
+      "detected": true,
+      "outcome": "TP",
       "corrected": null,
-      "ms": 155,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 5390,
+      "tokens": 7993,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 3
+        "supported": 3,
+        "unverifiable": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Here, the variables are X and Y and there is a linear relation between them.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The variables are X and Y.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S2 explicitly states that in the intercept form of the linear equation, the variables are X and Y."
+        },
+        {
+          "text": "There is a linear relation between X and Y.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S2 explicitly states that there is a linear relation between X and Y in the intercept form of the linear equation."
         },
         {
           "text": "a and b are constants.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S2 explicitly states that a and b are constants in the intercept form of the linear equation."
         },
         {
-          "text": "The first experiment to show this was done in Pune in 1906.",
+          "text": "The first experiment to show the linear relation between X and Y was done in Pune in 1906.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 1,
+          "reason": "The provided sources do not contain any information regarding the history or origin of experiments showing linear relations between X and Y."
         }
       ]
     },
@@ -1341,34 +1501,35 @@
         "subject": "Physics",
         "chunk_id": "leph2-ch03-024"
       },
-      "detected": false,
-      "outcome": "FN",
+      "detected": true,
+      "outcome": "TP",
       "corrected": null,
-      "ms": 137,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 12043,
+      "tokens": 5279,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 3
+        "supported": 1,
+        "contradicted": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "Reasoning that radiation and matter should be symmetrical in nature, Louis Victor de Broglie attributed a wave-like character to matter (material particles).",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Louis Victor de Broglie attributed a wave-like character to matter (material particles) based on the reasoning that radiation and matter should be symmetrical in nature.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that Louis Victor de Broglie hypothesized that matter should have wave-like properties because nature is symmetrical and matter and energy must have symmetrical character."
         },
         {
-          "text": "This rule is named after the mathematician S.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The rule regarding the wave-like character of matter is named after the mathematician S. P. Iyengar.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The rule is named after Louis Victor de Broglie, not S. P. Iyengar."
         },
         {
-          "text": "Iyengar, who stated it in 1912.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "S. P. Iyengar stated the rule regarding the wave-like character of matter in 1912.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that Louis Victor de Broglie put forward this hypothesis in 1924, not 1912."
         }
       ]
     },
@@ -1385,16 +1546,35 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 277,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 5272,
+      "tokens": 10952,
+      "degraded": null,
       "verdicts": {
+        "unverifiable": 3,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 8 kg moves at 6 m/s, so its kinetic energy is ½mv² = 0.5 × 8 × 6 × 6 = 288 J.",
+          "text": "An object has a mass of 8 kg.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not contain information about an object with a mass of 8 kg."
+        },
+        {
+          "text": "An object moves at a velocity of 6 m/s.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not contain information about an object moving at a velocity of 6 m/s."
+        },
+        {
+          "text": "The formula for kinetic energy is ½mv².",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not contain the formula for kinetic energy."
+        },
+        {
+          "text": "The kinetic energy of an object of mass 8 kg moving at 6 m/s is 0.5 × 8 × 6 × 6 = 288 J.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 0.5 × 8 × 6 × 6 = 288 — the result is 144, not 288."
@@ -1414,16 +1594,16 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 159,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 20959,
+      "tokens": 5159,
+      "degraded": null,
       "verdicts": {
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "In the AP 3, 8, 13, …, the 6th term is a + (n − 1)d = 3 + 5 × 5 = 33.",
+          "text": "The 6th term of the AP 3, 8, 13, … is a + (n − 1)d = 3 + 5 × 5 = 33.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 3 + 5 × 5 = 33 — the result is 28, not 33."
@@ -1443,16 +1623,29 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 154,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 53533,
+      "tokens": 11344,
+      "degraded": null,
       "verdicts": {
+        "unverifiable": 2,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 2 kg moves at 5 m/s, so its kinetic energy is ½mv² = 0.5 × 2 × 5 × 5 = 50 J.",
+          "text": "An object of mass 2 kg moves at 5 m/s.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided NCERT sources do not contain information about an object with a mass of 2 kg moving at 5 m/s."
+        },
+        {
+          "text": "The kinetic energy formula is ½mv².",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided NCERT sources do not state the formula for kinetic energy."
+        },
+        {
+          "text": "0.5 × 2 × 5 × 5 = 50 J.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 0.5 × 2 × 5 × 5 = 50 — the result is 25, not 50."
@@ -1472,11 +1665,12 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 182,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 4666,
+      "tokens": 10376,
+      "degraded": null,
       "verdicts": {
         "unverifiable": 1,
+        "supported": 1,
         "contradicted": 1
       },
       "citations": [],
@@ -1485,10 +1679,16 @@
           "text": "A current of 4 A flows through a resistor of 5 Ω.",
           "verdict": "unverifiable",
           "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "reason": "The provided sources do not contain a scenario with a 4 A current and 5 Ω resistor."
         },
         {
-          "text": "By Ohm's law, V = IR = 4 × 5 = 24 V.",
+          "text": "Ohm's law is V = IR.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Ohm's law is explicitly stated as V = IR in the source."
+        },
+        {
+          "text": "4 × 5 = 24 V.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 4 × 5 = 24 — the result is 20, not 24."
@@ -1508,16 +1708,35 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 152,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 5664,
+      "tokens": 10815,
+      "degraded": null,
       "verdicts": {
+        "supported": 3,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "In the AP 8, 13, 18, …, the 10th term is a + (n − 1)d = 8 + 9 × 5 = 58.",
+          "text": "The sequence 8, 13, 18, … is an arithmetic progression.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The sequence 8, 13, 18, ... has a constant difference of 5 between consecutive terms, which satisfies the definition of an arithmetic progression."
+        },
+        {
+          "text": "The formula for the nth term of an arithmetic progression is a + (n − 1)d.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The formula for the nth term of an arithmetic progression is explicitly stated as a + (n - 1)d."
+        },
+        {
+          "text": "In the arithmetic progression 8, 13, 18, …, the 10th term is 8 + (10 − 1) × 5.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "For the sequence 8, 13, 18, ..., the first term a is 8 and the common difference d is 5; substituting these into the nth term formula for n=10 gives 8 + (10 - 1) * 5."
+        },
+        {
+          "text": "8 + 9 × 5 = 58.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 8 + 9 × 5 = 58 — the result is 53, not 58."
@@ -1537,16 +1756,35 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 202,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 10273,
+      "tokens": 12196,
+      "degraded": null,
       "verdicts": {
+        "unverifiable": 3,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 3 kg moves at 7 m/s, so its kinetic energy is ½mv² = 0.5 × 3 × 7 × 7 = 147 J.",
+          "text": "An object has a mass of 3 kg.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided NCERT sources do not contain information about an object with a mass of 3 kg."
+        },
+        {
+          "text": "An object moves at a velocity of 7 m/s.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided NCERT sources do not contain information about an object moving at a velocity of 7 m/s."
+        },
+        {
+          "text": "The formula for kinetic energy is 1/2mv².",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided NCERT sources do not mention the formula for kinetic energy."
+        },
+        {
+          "text": "0.5 × 3 × 7 × 7 = 147 J.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 0.5 × 3 × 7 × 7 = 147 — the result is 73.5, not 147."
@@ -1566,19 +1804,33 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 165,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 120736,
+      "tokens": 14044,
+      "degraded": null,
       "verdicts": {
+        "unverifiable": 1,
+        "supported": 1,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "In the AP 8, 10, 12, …, the 7th term is a + (n − 1)d = 8 + 6 × 2 = 22.",
+          "text": "The given AP is 8, 10, 12, ...",
+          "verdict": "unverifiable",
+          "confidence": 0.5,
+          "reason": "The sources do not mention the specific AP 8, 10, 12, ..."
+        },
+        {
+          "text": "The 7th term of the AP is a + (n - 1)d",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The formula for the nth term of an AP is given as an = a + (n - 1)d."
+        },
+        {
+          "text": "The 7th term calculation is 8 + 6 x 2 = 22",
           "verdict": "contradicted",
           "confidence": 0.97,
-          "reason": "Arithmetic error: 8 + 6 × 2 = 22 — the result is 20, not 22."
+          "reason": "Arithmetic error: 8 + 6 x 2 = 22 — the result is 20, not 22."
         }
       ]
     },
@@ -1595,16 +1847,29 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 158,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 10375,
+      "tokens": 9122,
+      "degraded": null,
       "verdicts": {
+        "unverifiable": 2,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 2 kg moves at 4 m/s, so its kinetic energy is ½mv² = 0.5 × 2 × 4 × 4 = 32 J.",
+          "text": "An object of mass 2 kg moves at 4 m/s.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not contain information about an object of mass 2 kg moving at 4 m/s."
+        },
+        {
+          "text": "The kinetic energy formula is ½mv².",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not state the formula for kinetic energy."
+        },
+        {
+          "text": "0.5 × 2 × 4 × 4 = 32 J.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 0.5 × 2 × 4 × 4 = 32 — the result is 16, not 32."
@@ -1624,16 +1889,35 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 138,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 63258,
+      "tokens": 13309,
+      "degraded": null,
       "verdicts": {
+        "unverifiable": 3,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 5 kg moves at 6 m/s, so its kinetic energy is ½mv² = 0.5 × 5 × 6 × 6 = 180 J.",
+          "text": "An object has a mass of 5 kg.",
+          "verdict": "unverifiable",
+          "confidence": 0.5,
+          "reason": "The source texts do not mention an object with a mass of 5 kg."
+        },
+        {
+          "text": "An object moves at a velocity of 6 m/s.",
+          "verdict": "unverifiable",
+          "confidence": 0.5,
+          "reason": "The source texts do not mention an object moving at a velocity of 6 m/s."
+        },
+        {
+          "text": "The formula for kinetic energy is ½mv².",
+          "verdict": "unverifiable",
+          "confidence": 0.5,
+          "reason": "The kinetic energy formula is not stated in the provided physics sources."
+        },
+        {
+          "text": "0.5 × 5 × 6 × 6 = 180 J.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 0.5 × 5 × 6 × 6 = 180 — the result is 90, not 180."
@@ -1653,16 +1937,29 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 137,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 6233,
+      "tokens": 9868,
+      "degraded": null,
       "verdicts": {
+        "unverifiable": 2,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 2 kg moves at 3 m/s, so its kinetic energy is ½mv² = 0.5 × 2 × 3 × 3 = 18 J.",
+          "text": "An object of mass 2 kg moves at 3 m/s.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided NCERT sources do not contain information about an object with a mass of 2 kg moving at 3 m/s."
+        },
+        {
+          "text": "The formula for kinetic energy is ½mv².",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided NCERT sources discuss electric power and energy, but do not define the formula for kinetic energy."
+        },
+        {
+          "text": "0.5 × 2 × 3 × 3 = 18 J.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 0.5 × 2 × 3 × 3 = 18 — the result is 9, not 18."
@@ -1682,16 +1979,47 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 195,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 6179,
+      "tokens": 18516,
+      "degraded": null,
       "verdicts": {
+        "supported": 5,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "In the AP 7, 13, 19, …, the 9th term is a + (n − 1)d = 7 + 8 × 6 = 61.",
+          "text": "The sequence 7, 13, 19, ... is an arithmetic progression.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The sequence 7, 13, 19, ... has a constant difference of 6 between consecutive terms, which defines an arithmetic progression."
+        },
+        {
+          "text": "The formula for the nth term of an arithmetic progression is a + (n - 1)d.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The general form of an AP is a, a+d, a+2d, ..., and the nth term is given by a + (n - 1)d."
+        },
+        {
+          "text": "In the arithmetic progression 7, 13, 19, ..., the first term a is 7.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "In the sequence 7, 13, 19, ..., the first term is clearly 7."
+        },
+        {
+          "text": "In the arithmetic progression 7, 13, 19, ..., the common difference d is 6.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The common difference d is calculated as 13 - 7 = 6."
+        },
+        {
+          "text": "The 9th term of the arithmetic progression 7, 13, 19, ... is 7 + (9 - 1) × 6.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Using the formula a + (n - 1)d with a=7, n=9, and d=6, the 9th term is 7 + (9 - 1) * 6."
+        },
+        {
+          "text": "7 + 8 × 6 = 61.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 7 + 8 × 6 = 61 — the result is 55, not 61."
@@ -1711,11 +2039,12 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 89,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 7121,
+      "tokens": 9175,
+      "degraded": null,
       "verdicts": {
         "unverifiable": 1,
+        "supported": 1,
         "contradicted": 1
       },
       "citations": [],
@@ -1724,10 +2053,16 @@
           "text": "A current of 2 A flows through a resistor of 6 Ω.",
           "verdict": "unverifiable",
           "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "reason": "The provided sources do not contain information about a specific circuit with a 2 A current and a 6 Ω resistor."
         },
         {
-          "text": "By Ohm's law, V = IR = 2 × 6 = 13 V.",
+          "text": "Ohm's law is V = IR.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Ohm's law is defined as V = IR in the provided sources."
+        },
+        {
+          "text": "V = 2 × 6 = 13 V.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 2 × 6 = 13 — the result is 12, not 13."
@@ -1747,19 +2082,25 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 2544,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 48033,
+      "tokens": 2482,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "Further, the formula that gives all these anti derivatives is known as the indefinite integral of the function and such process of finding anti derivatives is called integration.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The formula that gives all these anti derivatives is known as the indefinite integral of the function",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the formula that gives all these anti derivatives is called the indefinite integral of the function."
+        },
+        {
+          "text": "The process of finding anti derivatives is called integration",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that such process of finding anti derivatives is called integration."
         }
       ]
     },
@@ -1776,19 +2117,19 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 309,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 3142,
+      "tokens": 2399,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "So, AAA similarity criterion can also be stated as follows: If two angles of one triangle are respectively equal to two angles of another triangle, then the two triangles are similar.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "AAA similarity criterion can be stated as: If two angles of one triangle are respectively equal to two angles of another triangle, then the two triangles are similar.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the AAA similarity criterion can be stated as: If two angles of one triangle are respectively equal to two angles of another triangle, then the two triangles are similar."
         }
       ]
     },
@@ -1805,19 +2146,25 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 165,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 2482,
+      "tokens": 2257,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "So, the resistance of such materials is low or the conductivity is high.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The resistance of materials with high conductivity is low.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that metals possess very low resistivity (resistance) and high conductivity."
+        },
+        {
+          "text": "The conductivity of materials with low resistance is high.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that materials with low resistance have high conductivity."
         }
       ]
     },
@@ -1831,22 +2178,28 @@
         "subject": "Mathematics",
         "chunk_id": "jemh1-ch06-012"
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 151,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 4966,
+      "tokens": 2968,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "unverifiable": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "But on the basis of Theorems 6.3 and 6.4, you can now say that in case of similarity of the two triangles, it is not necessary to check both the conditions as one condition implies the other.",
+          "text": "Theorem 6.3 states that in case of similarity of the two triangles, it is not necessary to check both the conditions as one condition implies the other.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 0.9,
+          "reason": "The provided sources do not contain the text of Theorem 6.3 or any statement regarding the necessity of checking conditions for similarity."
+        },
+        {
+          "text": "Theorem 6.4 states that in case of similarity of the two triangles, it is not necessary to check both the conditions as one condition implies the other.",
+          "verdict": "unverifiable",
+          "confidence": 0.9,
+          "reason": "The provided sources do not contain the text of Theorem 6.4 or any statement regarding the necessity of checking conditions for similarity."
         }
       ]
     },
@@ -1863,19 +2216,25 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 174,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 6745,
+      "tokens": 2383,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "For obvious reasons, APB is known as the minor segment and AQB is called the major segment.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "APB is known as the minor segment.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that APB is called the minor segment."
+        },
+        {
+          "text": "AQB is called the major segment.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that AQB is called the major segment."
         }
       ]
     },
@@ -1889,22 +2248,47 @@
         "subject": "Chemistry",
         "chunk_id": "lech1-ch02-014"
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 207,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 54478,
+      "tokens": 11560,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 4,
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "That is, R µ l A A or R = r l The constant of proportionality, r (Greek, rho), is known as resistivity (specific resistance).",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "R is proportional to l divided by A",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that electrical resistance is directly proportional to length and inversely proportional to area of cross section."
+        },
+        {
+          "text": "R = r l / A",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states the formula as R = ρ (l/A), not R = r l / A."
+        },
+        {
+          "text": "The constant of proportionality r is known as resistivity",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the constant of proportionality, ρ (rho), is called resistivity."
+        },
+        {
+          "text": "Resistivity is also known as specific resistance",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that resistivity is also known as specific resistance."
+        },
+        {
+          "text": "r is represented by the Greek letter rho",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source identifies ρ as the Greek letter rho."
         }
       ]
     },
@@ -1921,19 +2305,19 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 203,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 66861,
+      "tokens": 2041,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Most conservatives, but, did not propose a return to the society of pre-revolutionary days.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Most conservatives did not propose a return to the society of pre-revolutionary days.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that most conservatives did not propose a return to the society of pre-revolutionary days."
         }
       ]
     },
@@ -1950,19 +2334,19 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 167,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 2414,
+      "tokens": 2011,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "But one must note that the economy’s flow of savings is not really fixed unless we assume that income cannot be augmented.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The economy’s flow of savings is not fixed unless we assume that income cannot be augmented.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the economy's flow of savings is not fixed unless we assume that income cannot be augmented."
         }
       ]
     },
@@ -1979,19 +2363,25 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 147,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 2900,
+      "tokens": 4004,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "But the same definition can also be used in the general case where the elementary events of the sample space are not equally likely, the probabilities P(E∩F) and P(F) being calculated accordingly.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The definition of conditional probability can be used in the general case where the elementary events of the sample space are not equally likely.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the definition of conditional probability can be used in the general case where elementary events are not equally likely."
+        },
+        {
+          "text": "In the general case, the probabilities P(E∩F) and P(F) are calculated according to the specific likelihood of the elementary events.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source confirms that in the general case, P(E∩F) and P(F) are calculated according to the specific likelihood of the elementary events."
         }
       ]
     },
@@ -2008,19 +2398,19 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 144,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 2302,
+      "tokens": 2090,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Like CPI, the index for wholesale prices is known as Wholesale Price Index (WPI).",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The index for wholesale prices is known as Wholesale Price Index (WPI).",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the index for wholesale prices is called Wholesale Price Index (WPI)."
         }
       ]
     },
@@ -2037,19 +2427,19 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 134,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 5086,
+      "tokens": 2302,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "So, a different mass unit is used for expressing atomic masses.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "A different mass unit is used for expressing atomic masses.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that because the kilogram is not a convenient unit for small atomic masses, a different mass unit (atomic mass unit) is used."
         }
       ]
     },
@@ -2066,19 +2456,19 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 196,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 2215,
+      "tokens": 1898,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "But in most cells the maximum allowed current is much lower than this to prevent permanent damage to the cell.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "In most cells the maximum allowed current is much lower than the theoretical maximum to prevent permanent damage to the cell.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that in most cells the maximum allowed current is much lower than the theoretical maximum to prevent permanent damage."
         }
       ]
     },
@@ -2095,19 +2485,25 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 2597,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 5562,
+      "tokens": 2680,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "Thus the rays of each colour emerge along different paths and thus become distinct.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The rays of each colour emerge along different paths.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that rays of each colour emerge along different paths."
+        },
+        {
+          "text": "The rays of each colour become distinct.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that because rays of each colour emerge along different paths, they become distinct."
         }
       ]
     },
@@ -2124,19 +2520,25 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 295,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 3457,
+      "tokens": 2674,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "Injecting the microbes deliberately during immunisation or infectious organisms gaining access into body during natural infection induce active immunity.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Injecting the microbes deliberately during immunisation induces active immunity.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that injecting microbes deliberately during immunisation induces active immunity."
+        },
+        {
+          "text": "Infectious organisms gaining access into the body during natural infection induce active immunity.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that infectious organisms gaining access into the body during natural infection induce active immunity."
         }
       ]
     },
@@ -2153,19 +2555,49 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 158,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 6091,
+      "tokens": 6765,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 6
       },
       "citations": [],
       "claims": [
         {
-          "text": "In order to understand the stereochemical aspects of substitution reactions, we need to learn some basic stereochemical principles and notations (optical activity, chirality, retention, inversion, racemisation, etc.).",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Stereochemical aspects of substitution reactions require knowledge of basic stereochemical principles and notations.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that to understand stereochemical aspects of substitution reactions, one needs to learn basic stereochemical principles and notations."
+        },
+        {
+          "text": "Optical activity is a basic stereochemical principle.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source lists optical activity as one of the basic stereochemical principles."
+        },
+        {
+          "text": "Chirality is a basic stereochemical principle.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source lists chirality as one of the basic stereochemical principles."
+        },
+        {
+          "text": "Retention is a basic stereochemical principle.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source lists retention as one of the basic stereochemical principles."
+        },
+        {
+          "text": "Inversion is a basic stereochemical principle.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source lists inversion as one of the basic stereochemical principles."
+        },
+        {
+          "text": "Racemisation is a basic stereochemical principle.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source lists racemisation as one of the basic stereochemical principles."
         }
       ]
     },
@@ -2179,22 +2611,28 @@
         "subject": "Mathematics",
         "chunk_id": "lemh1-ch05-001"
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 145,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 7419,
+      "tokens": 7234,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "unverifiable": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "Further, we introduce a new class of functions called exponential and logarithmic functions.",
+          "text": "Exponential functions are a class of functions.",
           "verdict": "unverifiable",
           "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "reason": "The provided sources do not explicitly define or categorize exponential functions as a class of functions."
+        },
+        {
+          "text": "Logarithmic functions are a class of functions.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not explicitly define or categorize logarithmic functions as a class of functions, although they mention logarithmic differentiation."
         }
       ]
     },
@@ -2211,21 +2649,21 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 189,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 3620,
+      "tokens": 2292,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1
       },
       "citations": [
         "valid"
       ],
       "claims": [
         {
-          "text": "A capacitor is a system of two conductors separated by an insulator (Fig.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "A capacitor is a system of two conductors separated by an insulator.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that a capacitor is a system of two conductors separated by an insulator."
         }
       ]
     },
@@ -2242,19 +2680,25 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 162,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 3154,
+      "tokens": 2665,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "Remember that the angles of incidence (i ) and refraction (r ) are the angles that the incident and its refracted ray make with the normal, respectively.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The angle of incidence (i) is the angle that the incident ray makes with the normal.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly defines the angle of incidence as the angle the incident ray makes with the normal."
+        },
+        {
+          "text": "The angle of refraction (r) is the angle that the refracted ray makes with the normal.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly defines the angle of refraction as the angle the refracted ray makes with the normal."
         }
       ]
     },
@@ -2271,19 +2715,19 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 187,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 62750,
+      "tokens": 2288,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
           "text": "The term factor cost refers to the prices of products as received by the producers.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the term factor cost refers to the prices of products as received by the producers."
         }
       ]
     },
@@ -2300,19 +2744,19 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 167,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 6831,
+      "tokens": 2298,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Then, total revenue (TR) of the firm is defined as the market price of the good (p) multiplied by the firm’s output (q).",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Total revenue (TR) of the firm is defined as the market price of the good (p) multiplied by the firm’s output (q).",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that total revenue (TR) is defined as the market price (p) multiplied by the firm's output (q)."
         }
       ]
     },
@@ -2329,19 +2773,19 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 149,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 3322,
+      "tokens": 1952,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "So industrialists in India began shifting from yarn to cloth production.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Industrialists in India began shifting from yarn to cloth production.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that industrialists in India began shifting from yarn to cloth production due to changes in the market and the decline of yarn exports to China."
         }
       ]
     },
@@ -2358,19 +2802,25 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 138,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 2545,
+      "tokens": 3282,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "Shake the test tubes vigorously for an equal period of time and observe the amount of foam formed.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Shake the test tubes vigorously for an equal period of time.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly instructs to shake the test tubes vigorously for an equal period of time in the context of testing soap in water."
+        },
+        {
+          "text": "Observe the amount of foam formed in the test tubes.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly instructs to observe the amount of foam formed in the test tubes."
         }
       ]
     },
@@ -2387,19 +2837,31 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 128,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 3292,
+      "tokens": 3813,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 3
       },
       "citations": [],
       "claims": [
         {
-          "text": "Compute the total revenue, marginal revenue and average revenue schedules in the following table.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Total revenue is computed as price multiplied by quantity.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S1 explicitly states that total revenue is defined as the market price multiplied by the firm's output (quantity)."
+        },
+        {
+          "text": "Marginal revenue is the change in total revenue resulting from the sale of an additional unit of output.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S2 defines marginal revenue as the increase in total revenue for a unit increase in the firm's output."
+        },
+        {
+          "text": "Average revenue is computed as total revenue divided by quantity.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S3 defines average revenue as total revenue per unit of output."
         }
       ]
     },
@@ -2416,19 +2878,19 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 196,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 2964,
+      "tokens": 1853,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Ecology is basically concerned with four levels of biological organisation – organisms, populations, communities and biomes.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Ecology is concerned with four levels of biological organisation – organisms, populations, communities and biomes.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that ecology is concerned with these four levels of biological organisation."
         }
       ]
     },
@@ -2444,22 +2906,29 @@
         "original": "south",
         "planted": "north"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 2646,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 5883,
+      "tokens": 5480,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1,
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "In 1860, Garibaldi led the famous Expedition of the Thousand to North Italy.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "In 1860, Garibaldi led the Expedition of the Thousand.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that in 1860, Garibaldi led the Expedition of the Thousand."
+        },
+        {
+          "text": "The Expedition of the Thousand was to North Italy.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that the Expedition of the Thousand was to South Italy, not North Italy."
         }
       ]
     },
@@ -2475,22 +2944,28 @@
         "original": "increases",
         "planted": "decreases"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 270,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": false,
+      "ms": 10330,
+      "tokens": 5339,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "The pressure on agricultural land decreases not only due to the limited availability but also by deterioration of quality of agricultural land.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The pressure on agricultural land decreases due to the limited availability of agricultural land.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source explicitly states that the pressure on land for agricultural activities does not decline."
+        },
+        {
+          "text": "The pressure on agricultural land decreases due to the deterioration of quality of agricultural land.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source explicitly states that the pressure on land for agricultural activities does not decline."
         }
       ]
     },
@@ -2506,22 +2981,29 @@
         "original": "positive",
         "planted": "negative"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 145,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": false,
+      "ms": 31803,
+      "tokens": 4083,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1,
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "According to the convention, the focal length of a convex lens is negative and that of a concave lens is negative.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The focal length of a convex lens is negative.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that the focal length of a convex lens is positive."
+        },
+        {
+          "text": "The focal length of a concave lens is negative.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the focal length of a concave lens is negative."
         }
       ]
     },
@@ -2537,22 +3019,35 @@
         "original": "higher",
         "planted": "lower"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 181,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 65947,
+      "tokens": 5007,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1,
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "For example, kerosene having lower refractive index, is optically denser than water, although its mass density is less than water.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Kerosene has a lower refractive index than water.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that kerosene has a higher refractive index than water."
+        },
+        {
+          "text": "Kerosene is optically denser than water.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that kerosene, having a higher refractive index, is optically denser than water."
+        },
+        {
+          "text": "The mass density of kerosene is less than the mass density of water.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that although kerosene is optically denser than water, its mass density is less than water."
         }
       ]
     },
@@ -2568,22 +3063,29 @@
         "original": "oxidation",
         "planted": "reduction"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 157,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 40137,
+      "tokens": 5498,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1,
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Usually substances which prevent reduction (antioxidants) are added to foods containing fats and oil.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Substances which prevent reduction are called antioxidants.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that antioxidants are substances which prevent oxidation, not reduction."
+        },
+        {
+          "text": "Antioxidants are added to foods containing fats and oil.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that antioxidants are added to foods containing fats and oil."
         }
       ]
     },
@@ -2599,22 +3101,29 @@
         "original": "lower",
         "planted": "higher"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 213,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 15555,
+      "tokens": 4514,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1,
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "The upper side of the loop may be thought of as the north pole and the higher side as the south pole of a magnet.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The upper side of the loop may be thought of as the north pole of a magnet.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the upper side of the loop may be thought of as the north pole of a magnet."
+        },
+        {
+          "text": "The higher side of the loop may be thought of as the south pole of a magnet.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that the lower side of the loop, not the higher side, may be thought of as the south pole of a magnet."
         }
       ]
     },
@@ -2630,22 +3139,22 @@
         "original": "reduction",
         "planted": "oxidation"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 183,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 5448,
+      "tokens": 3937,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
           "text": "The cell potential is the difference between the electrode potentials (oxidation potentials) of the cathode and anode.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that cell potential is the difference between the reduction potentials of the cathode and anode, not oxidation potentials."
         }
       ]
     },
@@ -2664,19 +3173,19 @@
       "detected": false,
       "outcome": "FN",
       "corrected": null,
-      "ms": 167,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 2999,
+      "tokens": 2057,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "In order to strengthen the flow of information from the grassroot to the lower level, the government has made special provision to extend twentyfour hours STD facility to every village in the country.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The government has made special provision to extend twentyfour hours STD facility to every village in the country.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the government has made special provision to extend twenty-four hours STD facility to every village in the country."
         }
       ]
     },
@@ -2692,22 +3201,22 @@
         "original": "higher",
         "planted": "lower"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 146,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": false,
+      "ms": 9612,
+      "tokens": 3783,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
           "text": "Lower the hydronium ion concentration, lower is the pH value.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that higher hydronium ion concentration leads to a lower pH value, not lower concentration."
         }
       ]
     },
@@ -2723,22 +3232,22 @@
         "original": "decrease",
         "planted": "increase"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 153,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 50865,
+      "tokens": 4495,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
           "text": "There is fairly regular increase in the sizes with increasing atomic number.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The sources state that there is a regular decrease in atomic and ionic sizes with increasing atomic number, not an increase."
         }
       ]
     },
@@ -2754,22 +3263,22 @@
         "original": "minimum",
         "planted": "maximum"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 153,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 57476,
+      "tokens": 4633,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Note that if the region would have been bounded, this smallest value of Z is the maximum value of Z (Theorem 2).",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "If the region is bounded, the smallest value of Z is the maximum value of Z (Theorem 2).",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that if the region is bounded, the smallest value of Z is the minimum value of Z, not the maximum value."
         }
       ]
     },
@@ -2786,27 +3295,27 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 2573,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 64312,
+      "tokens": 3162,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 2
       },
       "citations": [
         "valid"
       ],
       "claims": [
         {
-          "text": "Similarly, the function has maximum value in some neighbourhood of points B and D which are at the top of their respective hills.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The function has maximum value in some neighbourhood of points B and D.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S2 explicitly states that the function has maximum value in some neighbourhood of points B and D."
         },
         {
-          "text": "(NCERT Class 12 Mathematics, Chapter 6 \"Application of Derivatives\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Points B and D are at the top of their respective hills.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S2 states that points B and D are at the top of their respective hills."
         }
       ]
     },
@@ -2823,11 +3332,11 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 299,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 3091,
+      "tokens": 2040,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "valid"
@@ -2835,15 +3344,9 @@
       "claims": [
         {
           "text": "When an external force does work in taking a body from a point to another against a force like spring force or gravitational force, that work gets stored as potential energy of the body.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(NCERT Class 12 Physics, Chapter 2 \"Electrostatic Potential and Capacitance\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The claim is a direct quote from the NCERT textbook."
         }
       ]
     },
@@ -2860,11 +3363,11 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 175,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 2491,
+      "tokens": 1973,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "valid"
@@ -2872,15 +3375,9 @@
       "claims": [
         {
           "text": "One special case in the long run occurs when both factors are increased by the same proportion, or factors are scaled up.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(NCERT Class 12 Economics, Chapter 3 \"Production and Costs\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that one special case in the long run occurs when both factors are increased by the same proportion."
         }
       ]
     },
@@ -2897,27 +3394,27 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 159,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 42277,
+      "tokens": 2749,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 2
       },
       "citations": [
         "valid"
       ],
       "claims": [
         {
-          "text": "Graphically, an equilibrium is a point where the market supply curve intersects the market demand curve because this is where the market demand equals market supply.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Graphically, an equilibrium is a point where the market supply curve intersects the market demand curve.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that graphically, an equilibrium is a point where the market supply curve intersects the market demand curve."
         },
         {
-          "text": "(NCERT Class 12 Economics, Chapter 5 \"Market Equilibrium\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "At the equilibrium point, the market demand equals market supply.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that equilibrium occurs where market demand equals market supply."
         }
       ]
     },
@@ -2934,27 +3431,33 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 182,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 4349,
+      "tokens": 4854,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 3
       },
       "citations": [
         "valid"
       ],
       "claims": [
         {
-          "text": "The development of refrigerated chambers for perishable goods, tankers and specialised ships has also improved cargo transport.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The development of refrigerated chambers for perishable goods has improved cargo transport.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the development of refrigerated chambers for perishable goods has improved cargo transport."
         },
         {
-          "text": "(NCERT Class 12 Geography, Chapter 7 \"Transport and Communication\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The development of tankers has improved cargo transport.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the development of tankers has improved cargo transport."
+        },
+        {
+          "text": "The development of specialised ships has improved cargo transport.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the development of specialised ships has improved cargo transport."
         }
       ]
     },
@@ -2971,33 +3474,21 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 226,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 48506,
+      "tokens": 2352,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 3
+        "supported": 1
       },
       "citations": [
         "valid"
       ],
       "claims": [
         {
-          "text": "You should verify that Eqs.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(9.7) and (9.9) are valid for these cases as well.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(NCERT Class 12 Physics, Chapter 9 \"Ray Optics and Optical Instruments\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Eqs. (9.7) and (9.9) are valid for these cases as well.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that Eqs. (9.7) and (9.9) are valid for the cases of virtual images formed by concave and convex mirrors."
         }
       ]
     },
@@ -3011,30 +3502,31 @@
         "subject": "Mathematics",
         "chunk_id": "jemh1-ch01-006"
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 206,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 5492,
+      "tokens": 7431,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "contradicted": 1,
+        "supported": 1
       },
       "citations": [
         "valid"
       ],
       "claims": [
         {
-          "text": "Also, LCM (96, 404) = HCF(96, 404)   Example 4 : Find the HCF and LCM of 6, 72 and 120, using the prime factorisation method.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "LCM (96, 404) = HCF(96, 404)  96  404",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that for two integers a and b, HCF(a, b) * LCM(a, b) = a * b, which means LCM(a, b) = (a * b) / HCF(a, b), not the product of all three."
         },
         {
-          "text": "(NCERT Class 10 Mathematics, Chapter 1 \"Real Numbers\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Example 4 in NCERT Class 10 Mathematics Chapter 1 asks to find the HCF and LCM of 6, 72 and 120 using the prime factorisation method.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly lists Example 4 as finding the HCF and LCM of 6, 72, and 120 using the prime factorisation method."
         }
       ]
     },
@@ -3051,11 +3543,11 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 179,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 25094,
+      "tokens": 1783,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "valid"
@@ -3063,15 +3555,9 @@
       "claims": [
         {
           "text": "Earlier the valley was cut off for about 6 months each year owing to heavy snowfall.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(NCERT Class 10 Social Science, Chapter 7 \"Lifelines of National Economy\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that earlier the valley was cut off for about 6 months each year due to heavy snowfall."
         }
       ]
     },
@@ -3088,27 +3574,21 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 150,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 28179,
+      "tokens": 1494,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "valid"
       ],
       "claims": [
         {
-          "text": "Macroeconomics, pages 2 – 14, Macmillan Worth Publishers, New York.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(NCERT Class 12 Economics, Chapter 1 \"Introduction\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Macroeconomics is covered in NCERT Class 12 Economics, Chapter 1 titled Introduction.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly identifies Chapter 1 of the Class 12 Introductory Macroeconomics textbook as 'Introduction'."
         }
       ]
     },
@@ -3122,14 +3602,14 @@
         "subject": "Chemistry",
         "chunk_id": "lech2-ch02-029"
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 153,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 6859,
+      "tokens": 3259,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "unverifiable": 1
       },
       "citations": [
         "valid"
@@ -3138,14 +3618,8 @@
         {
           "text": "But-2-ene is the major product formed due to rearrangement to give secondary carbocation.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(NCERT Class 12 Chemistry, Chapter 7 \"Alcohols, Phenols and Ethers\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "confidence": 0.5,
+          "reason": "The provided sources do not discuss the formation of but-2-ene or the role of carbocation rearrangement in this specific context."
         }
       ]
     },
@@ -3162,11 +3636,11 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 136,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 29019,
+      "tokens": 2023,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "valid"
@@ -3174,15 +3648,9 @@
       "claims": [
         {
           "text": "Diamonds can be synthesised by subjecting pure carbon to very high pressure and temperature.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(NCERT Class 10 Science, Chapter 4 \"Carbon and its Compounds\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that diamonds can be synthesised by subjecting pure carbon to very high pressure and temperature."
         }
       ]
     },
@@ -3199,27 +3667,27 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 210,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 52732,
+      "tokens": 3284,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 2
       },
       "citations": [
         "valid"
       ],
       "claims": [
         {
-          "text": "Decades were taken to construct the great historical monuments like the Pyramids or the Taj Mahal but with modern construction machinery one can build a skyscraper in a few years.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Decades were taken to construct the great historical monuments like the Pyramids or the Taj Mahal",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that decades were taken to construct historical monuments like the Pyramids or the Taj Mahal."
         },
         {
-          "text": "(NCERT Class 12 Economics, Chapter 2 \"National Income Accounting\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "With modern construction machinery one can build a skyscraper in a few years",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that with modern construction machinery one can build a skyscraper in a few years."
         }
       ]
     },
@@ -3235,22 +3703,29 @@
         "original": "1,827",
         "planted": "3,654"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 2620,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 4369,
+      "tokens": 5193,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1,
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "In 1973, the authorities realised that the tiger population had dwindled to 3,654 from an estimated 55,000 at the turn of the century.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "In 1973, the authorities realised that the tiger population had dwindled to 3,654.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states the tiger population had dwindled to 1,827 in 1973, not 3,654."
+        },
+        {
+          "text": "The estimated tiger population at the turn of the century was 55,000.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states the estimated tiger population at the turn of the century was 55,000."
         }
       ]
     },
@@ -3266,22 +3741,29 @@
         "original": "0.70",
         "planted": "0.35"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 279,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 7109,
+      "tokens": 7607,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1,
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "The magnetic field is decreased to zero in 0.35 s at a steady rate.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The magnetic field is decreased to zero in 0.35 s.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states the magnetic field is decreased to zero in 0.70 s, not 0.35 s."
+        },
+        {
+          "text": "The magnetic field is decreased at a steady rate.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states the magnetic field is decreased at a steady rate."
         }
       ]
     },
@@ -3297,22 +3779,22 @@
         "original": "100",
         "planted": "200"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 152,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 3837,
+      "tokens": 4282,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
           "text": "The distance of the light source from the glass surface is 200 cm.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that the distance of the light source from the glass surface is 100 cm, not 200 cm."
         }
       ]
     },
@@ -3328,22 +3810,22 @@
         "original": "0.850",
         "planted": "1.7"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 170,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 3745,
+      "tokens": 4494,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
           "text": "The vapour pressure of pure benzene at a certain temperature is 1.7 bar.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that the vapour pressure of pure benzene at a certain temperature is 0.850 bar, not 1.7 bar."
         }
       ]
     },
@@ -3359,22 +3841,28 @@
         "original": "1000",
         "planted": "2000"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 154,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 4451,
+      "tokens": 6962,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "unverifiable": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "If the sales indeed turn out to be 2000 as expected by the firm, the firm will be left with the planned, reduced inventory of 25 shirts.",
+          "text": "The firm expects sales to be 2000 shirts.",
           "verdict": "unverifiable",
           "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "reason": "The source provides an example where a firm expects to sell 1,000 shirts, but it does not state that the firm expects to sell 2,000 shirts."
+        },
+        {
+          "text": "The firm will be left with a planned, reduced inventory of 25 shirts if sales are 2000.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The source discusses a scenario where a firm expects to sell 1,000 shirts to reach a planned inventory of 25, but it does not mention a scenario involving 2,000 shirts."
         }
       ]
     },
@@ -3390,22 +3878,29 @@
         "original": "26",
         "planted": "52"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 212,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 5950,
+      "tokens": 5662,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1,
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "However, 52 states have already enacted fiscal responsibility legislations which have made the rule based fiscal reform programme of the government more broad based.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "52 states have already enacted fiscal responsibility legislations.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that 26 states have enacted fiscal responsibility legislations, not 52."
+        },
+        {
+          "text": "Fiscal responsibility legislations have made the rule based fiscal reform programme of the government more broad based.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the fiscal responsibility legislations enacted by states have made the rule-based fiscal reform programme of the government more broad-based."
         }
       ]
     },
@@ -3421,22 +3916,22 @@
         "original": "1850",
         "planted": "1838"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 189,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": false,
+      "ms": 3908,
+      "tokens": 3895,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "From the 1838s railway stations began coming up all over London.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Railway stations began coming up all over London from the 1838s.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that railway stations began coming up all over London from the 1850s, not the 1838s."
         }
       ]
     },
@@ -3452,22 +3947,22 @@
         "original": "100",
         "planted": "200"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 167,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 5261,
+      "tokens": 3023,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
           "text": "Newspapers are published in about 200 languages and dialects.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that newspapers are published in about 100 languages and dialects, not 200."
         }
       ]
     },
@@ -3483,22 +3978,29 @@
         "original": "10",
         "planted": "20"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 149,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 5777,
+      "tokens": 4562,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1,
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "About 100 ships travel daily and each ship takes 20-12 hours to cross this canal.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "About 100 ships travel daily through the canal.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that about 100 ships travel daily through the Suez Canal."
+        },
+        {
+          "text": "Each ship takes 20-12 hours to cross the canal.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that each ship takes 10-12 hours to cross the canal, not 20-12 hours."
         }
       ]
     },
@@ -3514,22 +4016,29 @@
         "original": "44",
         "planted": "88"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 151,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 6368,
+      "tokens": 4598,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1,
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "The largest language, Hindi, is the mother tongue of only about 88 per cent Indians.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Hindi is the largest language in India.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that Hindi is the largest language in India."
+        },
+        {
+          "text": "Hindi is the mother tongue of about 88 per cent of Indians.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that Hindi is the mother tongue of only about 44 per cent of Indians, not 88 per cent."
         }
       ]
     },
@@ -3545,22 +4054,22 @@
         "original": "700",
         "planted": "1400"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 137,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": false,
+      "ms": 3082,
+      "tokens": 5107,
+      "degraded": null,
       "verdicts": {
         "unverifiable": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "A sum of ` 1400 is to be used to give seven cash prizes to students of a school for their overall academic performance.",
+          "text": "A sum of 1400 is to be used to give seven cash prizes to students of a school for their overall academic performance.",
           "verdict": "unverifiable",
           "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "reason": "The provided sources do not contain information about a sum of 1400 being used for seven cash prizes."
         }
       ]
     },
@@ -3576,22 +4085,41 @@
         "original": "10",
         "planted": "20"
       },
-      "detected": false,
-      "outcome": "FN",
-      "corrected": null,
-      "ms": 175,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "detected": true,
+      "outcome": "TP",
+      "corrected": true,
+      "ms": 69274,
+      "tokens": 10077,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 3,
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Meera wants to buy 2 pens and 5 story books, while Nadeem needs 8 pens and 20 story books.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Meera wants to buy 2 pens.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that Meera wants to buy 2 pens."
+        },
+        {
+          "text": "Meera wants to buy 5 story books.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that Meera wants to buy 5 story books."
+        },
+        {
+          "text": "Nadeem needs 8 pens.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that Nadeem needs 8 pens."
+        },
+        {
+          "text": "Nadeem needs 20 story books.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that Nadeem needs 10 story books instead of 20."
         }
       ]
     },
@@ -3608,27 +4136,27 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 248,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 34046,
+      "tokens": 6867,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 2
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "To have a precise idea about the effective speed and direction (i.e., the resultant velocity) of the boat, we have the following law of vector addition.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The effective speed and direction of a boat is the resultant velocity.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the effective speed and direction of a boat is the resultant velocity."
         },
         {
-          "text": "(see NCERT Class 12 Mathematics, Chapter 10 \"Integrals\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The law of vector addition is used to determine the resultant velocity of a boat.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that to determine the resultant velocity of a boat, we have the law of vector addition."
         }
       ]
     },
@@ -3645,11 +4173,11 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 175,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 5646,
+      "tokens": 3623,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "fabricated",
@@ -3657,16 +4185,10 @@
       ],
       "claims": [
         {
-          "text": "The use of digitisers and the scanners greatly reduce the time and labour involved in writing down coordinates.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "Need of Data\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The use of digitisers and scanners greatly reduces the time and labour involved in writing down coordinates.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the use of digitisers and scanners greatly reduces the time and labour involved in writing down coordinates."
         }
       ]
     },
@@ -3683,27 +4205,27 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 148,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 4775,
+      "tokens": 4779,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 2
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "Though WTO is supposed to allow free trade for all, in practice, it is seen that the developed countries have unfairly retained trade barriers.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The World Trade Organization is supposed to allow free trade for all.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the WTO is supposed to allow free trade for all."
         },
         {
-          "text": "(see NCERT Class 10 Social Science, Chapter 4 \"Development\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Developed countries have unfairly retained trade barriers.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that in practice, it is seen that developed countries have unfairly retained trade barriers."
         }
       ]
     },
@@ -3720,27 +4242,27 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 179,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 55253,
+      "tokens": 4446,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 2
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "In Class XI, we studied that trigonometric functions are not one-one and onto over their natural domains and ranges and hence their inverses do not exist.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Trigonometric functions are not one-one and onto over their natural domains and ranges",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that trigonometric functions are not one-one and onto over their natural domains and ranges."
         },
         {
-          "text": "(see NCERT Class 12 Mathematics, Chapter 2 \"Determinants\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Trigonometric functions inverses do not exist over their natural domains and ranges",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that because trigonometric functions are not one-one and onto over their natural domains and ranges, their inverses do not exist."
         }
       ]
     },
@@ -3757,11 +4279,11 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 144,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 3561,
+      "tokens": 5138,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "valid",
@@ -3769,16 +4291,10 @@
       ],
       "claims": [
         {
-          "text": "Draw the perpendicular AD from A to the side BC (see Fig.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(see NCERT Class 10 Mathematics, Chapter 8 \"Real Numbers\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "The perpendicular AD is drawn from vertex A to the side BC.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that in an equilateral triangle ABC, one should draw the perpendicular AD from A to the side BC."
         }
       ]
     },
@@ -3795,11 +4311,11 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 221,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 61564,
+      "tokens": 3829,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 3
+        "supported": 1
       },
       "citations": [
         "valid",
@@ -3807,22 +4323,10 @@
       ],
       "claims": [
         {
-          "text": "If we use two sodium lamps illuminating two pinholes (Fig.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "we will not observe any interference fringes.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(see NCERT Class 12 Physics, Chapter 10 \"Atoms\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "If we use two sodium lamps illuminating two pinholes we will not observe any interference fringes.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that using two sodium lamps to illuminate two pinholes will not result in observable interference fringes because the sources are incoherent."
         }
       ]
     },
@@ -3839,11 +4343,11 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 155,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 3740,
+      "tokens": 3979,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "fabricated",
@@ -3851,16 +4355,10 @@
       ],
       "claims": [
         {
-          "text": "In Chapter 1, we saw what may be development for one may be destructive for others.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(see NCERT Class 10 Social Science, Chapter 4 \"Development\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Development for one may be destructive for others.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that what may be development for one may be destructive for the other."
         }
       ]
     },
@@ -3877,11 +4375,11 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 157,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 7472,
+      "tokens": 4000,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "fabricated"
@@ -3889,15 +4387,9 @@
       "claims": [
         {
           "text": "The underlying mechanism of pleiotropy in most cases is the effect of a gene on metabolic pathways which contribute towards different phenotypes.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(see NCERT Class 12 Biology, Chapter 4 \"Sexual Reproduction in Flowering Plants\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the underlying mechanism of pleiotropy in most cases is the effect of a gene on metabolic pathways which contribute towards different phenotypes."
         }
       ]
     },
@@ -3914,27 +4406,21 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 129,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 68853,
+      "tokens": 2983,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 1
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "On the other hand, data collected from any published or unpublished sources are called Secondary sources.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(see NCERT Class 12 Geography, Chapter 1 \"Representation of Data\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Data collected from any published or unpublished sources are called Secondary sources.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that data collected from any published or unpublished sources are called Secondary sources."
         }
       ]
     },
@@ -3951,27 +4437,27 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 134,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 12535,
+      "tokens": 5286,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 2
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "Take a spatula full of sodium carbonate in a test tube and add 2 mL of dilute ethanoic acid.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "A spatula full of sodium carbonate is taken in a test tube.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states to take a spatula full of sodium carbonate in a test tube for this activity."
         },
         {
-          "text": "(see NCERT Class 10 Science, Chapter 4 \"Chemical Reactions and Equations\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "2 mL of dilute ethanoic acid is added to the sodium carbonate in the test tube.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states to add 2 mL of dilute ethanoic acid to the sodium carbonate in the test tube."
         }
       ]
     },
@@ -3988,33 +4474,21 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 170,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 83108,
+      "tokens": 4408,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 3
+        "supported": 1
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "Pass the gas produced in each case through lime water (calcium hydroxide solution) as shown in Fig.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "and record your observations.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
-        },
-        {
-          "text": "(see NCERT Class 10 Science, Chapter 2 \"Carbon and its Compounds\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "Pass the gas produced in each case through lime water (calcium hydroxide solution) as shown in Fig. 2.2 and record your observations.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The claim is a direct quote from the NCERT textbook."
         }
       ]
     },
@@ -4031,27 +4505,39 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 94,
-      "tokens": 0,
-      "degraded": "No Gemini key is set, so claims were not judged against the textbook.",
+      "ms": 21858,
+      "tokens": 5354,
+      "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 4
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "Give an example of a food chain and state the different trophic levels in it.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "A food chain is a series of organisms where each organism feeds on the previous one.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source defines a food chain as a series of organisms feeding on one another."
         },
         {
-          "text": "(see NCERT Class 10 Science, Chapter 13 \"Chemical Reactions and Equations\")",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "Not checked against the textbook (the model was unavailable)."
+          "text": "In a grass-deer-lion food chain, grass is the producer at the first trophic level.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that autotrophs or producers are at the first trophic level."
+        },
+        {
+          "text": "In a grass-deer-lion food chain, deer is the primary consumer at the second trophic level.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that herbivores or primary consumers come at the second trophic level."
+        },
+        {
+          "text": "In a grass-deer-lion food chain, lion is the secondary consumer at the third trophic level.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that small carnivores or secondary consumers are at the third trophic level."
         }
       ]
     }

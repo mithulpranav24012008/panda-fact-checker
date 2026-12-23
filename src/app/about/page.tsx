@@ -45,7 +45,7 @@ export default async function AboutPage() {
       <section className="rounded-card border border-card-border bg-card p-6 shadow-card">
         <h2 className="font-display text-xl font-bold">Measured, not claimed</h2>
         <p className="mt-2 text-muted">
-          A benchmark of 120 answers built from real NCERT sentences, about half with one planted error (a changed number, a swapped opposite, an invented detail, a fake chapter reference, a wrong title, a wrong sum), measures precision, recall, F1, false alarms, correction accuracy, citation validity, latency and tokens. Run it with <code>npm run eval:hallu</code>.
+          A benchmark of 119 answers, most built from real NCERT sentences, 71 of them with one planted error (a changed number, a swapped opposite, an invented detail, a fake chapter reference, a wrong title, a wrong sum), measures precision, recall, F1, false alarms, correction accuracy, citation validity, latency and tokens. In the first full run it caught 70 of 71 planted errors and wrongly flagged 14 of 48 correct answers. Run it with <code>npm run eval:hallu</code>.
         </p>
       </section>
       <section className="rounded-card border border-card-border bg-card p-6 shadow-card">

@@ -115,7 +115,7 @@ async function main() {
   fs.mkdirSync(CACHE, { recursive: true });
   const concurrency = Number(arg("concurrency") ?? (offline ? 8 : 2));
 
-  const scored: Scored[] = [];
+  const all: Scored[] = [];
   let next = 0;
   let cached = 0;
   async function worker() {
@@ -136,13 +136,16 @@ async function main() {
         if (offline || !report.meta.degraded) fs.writeFileSync(file, JSON.stringify({ report, ms }));
       }
       const s = score(item, report, ms);
-      scored.push(s);
+      all.push(s);
       process.stdout.write(`${s.outcome === "TP" || s.outcome === "TN" ? "." : s.outcome[1] === "P" ? "+" : "-"}`);
     }
   }
   await Promise.all(Array.from({ length: concurrency }, worker));
   process.stdout.write("\n");
-  scored.sort((a, b) => a.item.id.localeCompare(b.item.id));
+  all.sort((a, b) => a.item.id.localeCompare(b.item.id));
+  // Online, an answer the model never judged (network, quota) says nothing about the checker: leave it out and say so.
+  const degraded = all.filter((s) => s.degraded).length;
+  const scored = offline ? all : all.filter((s) => !s.degraded);
 
   const overall = metrics(scored);
   const types = [...new Set(items.map((i) => i.type))] as ItemType[];
@@ -161,7 +164,6 @@ async function main() {
   const meanConf = (xs: typeof claimConf) => (xs.length ? xs.reduce((a, x) => a + x.c.confidence, 0) / xs.length : 0);
   const latencies = scored.map((s) => s.ms);
   const tokens = scored.map((s) => s.tokens);
-  const degraded = scored.filter((s) => s.degraded).length;
   const escalated = scored.reduce((a, s) => a + s.report.summary.needs_review, 0);
 
   const result = {
@@ -191,7 +193,11 @@ async function main() {
     `# PS01 hallucination benchmark`,
     ``,
     `Run ${result.at.slice(0, 16).replace("T", " ")} UTC · mode: ${result.mode} · ${overall.n} items · checker version ${v}`,
-    degraded ? `\n> ${degraded} item(s) ran degraded (model unavailable); their verdicts come from the model-free checks only.\n` : "",
+    offline
+      ? `\n> Offline run: verdicts come from the model-free checks only.\n`
+      : degraded
+        ? `\n> Incomplete: ${degraded} of ${all.length} items could not be judged (model unavailable) and are left out of every number below. Rerun to fill them in.\n`
+        : "",
     `## Detection (item level: does the checker flag an answer that contains a planted error?)`,
     ``,
     `| Precision | Recall | F1 | False-positive rate | Accuracy | TP | FP | FN | TN |`,
@@ -219,7 +225,7 @@ async function main() {
     `How the set is built: \`scripts/eval/hallucination-set.ts\` (real NCERT sentences, one planted error per positive item). Rebuild with \`npm run eval:halluset\`.`,
   ].join("\n");
   fs.writeFileSync(path.join(RESULTS, "hallucination.md"), md + "\n");
-  console.log(`P ${pct(overall.precision)}  R ${pct(overall.recall)}  F1 ${pct(overall.f1)}  FPR ${pct(overall.false_positive_rate)}  (${overall.n} items, ${cached} cached, ${degraded} degraded)`);
+  console.log(`P ${pct(overall.precision)}  R ${pct(overall.recall)}  F1 ${pct(overall.f1)}  FPR ${pct(overall.false_positive_rate)}  (${overall.n} items scored, ${cached} cached, ${offline ? 0 : degraded} left out as unjudged)`);
   console.log(`Wrote eval/results/hallucination.md`);
   await closeDb();
 }
