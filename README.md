@@ -1,5 +1,7 @@
 # Panda Fact Checker · PS01
 
+**Live site:** https://panda-fact-checker.vercel.app (choose "Continue as demo teacher"; no password needed). It runs on Gemini's free daily limit; when that is used up, claims are marked *not checked*.
+
 **An agent that fact-checks AI-generated answers about CBSE Class 10 and 12 content against the NCERT textbooks.** Paste an answer from any AI tool. The agent:
 
 1. splits it into single factual claims;
