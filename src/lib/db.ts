@@ -15,7 +15,9 @@ export interface Db {
   close(): Promise<void>;
 }
 
-let current: Promise<Db> | null = null;
+// Kept on globalThis: in `next dev` pages and route handlers can load this module separately, and two PGlite
+// instances on one folder do not see each other's writes (a profile saved by the API looks missing to a page).
+const shared = globalThis as typeof globalThis & { __ptcDb?: Promise<Db> | null };
 
 /** Folder for local files (the offline database, the generated sign-in secret). */
 export function dataDir(): string {
@@ -23,8 +25,8 @@ export function dataDir(): string {
 }
 
 export function db(): Promise<Db> {
-  current ??= open();
-  return current;
+  shared.__ptcDb ??= open();
+  return shared.__ptcDb;
 }
 
 /** First row or null. */
@@ -43,8 +45,8 @@ export async function changed(text: string, params: unknown[] = []): Promise<num
 
 /** Close and forget the connection (tests). */
 export async function closeDb(): Promise<void> {
-  const d = current;
-  current = null;
+  const d = shared.__ptcDb;
+  shared.__ptcDb = null;
   if (d) await (await d).close();
 }
 

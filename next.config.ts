@@ -50,7 +50,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   // Native modules (ONNX runtime for local embeddings, PGlite): load from node_modules at runtime instead of bundling.
-  serverExternalPackages: ["@huggingface/transformers", "onnxruntime-node", "@electric-sql/pglite"],
+  serverExternalPackages: ["@huggingface/transformers", "onnxruntime-node", "@electric-sql/pglite", "@electric-sql/pglite-pgvector"],
   // Server functions read the prompts at runtime. Leave out local data (the database is Supabase when deployed)
   // and the ONNX runtime builds for other systems, so each function stays well under Vercel's size limit.
   // The ONNX runtime is loaded with a dynamic require that tracing cannot follow, so its Linux x64 build is added by hand.

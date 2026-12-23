@@ -13,6 +13,8 @@ const LINKS = [
   { href: "/questions", label: "Book questions", hi: "पुस्तक के प्रश्न" },
   { href: "/history", label: "History", hi: "इतिहास" },
   { href: "/notes", label: "Notes", hi: "नोट्स" },
+  { href: "/check", label: "Fact check", hi: "तथ्य जाँच" },
+  { href: "/review", label: "Review", hi: "समीक्षा" },
   { href: "/about", label: "About", hi: "परिचय" },
   { href: "/settings", label: "Settings", hi: "सेटिंग्स" },
 ];

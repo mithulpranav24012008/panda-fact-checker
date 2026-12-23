@@ -6,11 +6,33 @@ import type { SearchHit } from "../lib/search/types";
 import { claimsOf, type Claim, type Kit } from "./schema";
 import { sourceBlocks } from "./retrieve";
 
+/**
+ * How a claim relates to the textbook sources:
+ * - supported: every fact in it is in the sources (or follows directly from them);
+ * - contradicted: the sources state something different (a wrong number, name, definition…);
+ * - unverifiable: the sources neither confirm nor deny it.
+ */
+export type ClaimVerdict = "supported" | "contradicted" | "unverifiable";
+
+/** Below this confidence a verdict is treated as uncertain and sent to a person to check. */
+export const REVIEW_CONFIDENCE = 0.6;
+
+export interface ClaimCheck {
+  claim: Claim;
+  verdict: ClaimVerdict;
+  /** The checker's confidence in its verdict, 0–1. */
+  confidence: number;
+  reason: string;
+}
+
 export interface Verification {
   /** Source ids the kit cited that were not among the retrieved sources (removed from the kit). */
   badIds: string[];
   claims: Claim[];
-  unsupported: { claim: Claim; reason: string }[];
+  /** One verdict per claim, in order (empty when the check was skipped). */
+  checks: ClaimCheck[];
+  /** Claims that are contradicted or unverifiable. */
+  unsupported: { claim: Claim; reason: string; verdict?: ClaimVerdict; confidence?: number }[];
   /** Share of factual claims that are unsupported (0 when there are none). */
   unsupportedRatio: number;
   /** True when the grounding check itself could not run (e.g. quota), so the result is unknown. */
@@ -50,14 +72,38 @@ export function dropBadIds(kit: Kit | object, allowed: Set<string>): string[] {
   return [...bad];
 }
 
-const VerdictSchema = z.object({
-  results: z.array(z.object({ index: z.number(), supported: z.boolean(), reason: z.string() })),
+export const VerdictSchema = z.object({
+  results: z.array(
+    z.object({
+      index: z.number(),
+      verdict: z.enum(["supported", "contradicted", "unverifiable"]),
+      confidence: z.number().min(0).max(1),
+      reason: z.string(),
+    }),
+  ),
 });
+export type RawVerdict = z.infer<typeof VerdictSchema>["results"][number];
+
+/** Clamp a model-given confidence into 0–1 (models sometimes answer 85 for 0.85). */
+export function normaliseConfidence(c: number): number {
+  if (!Number.isFinite(c)) return 0.5;
+  const v = c > 1 ? c / 100 : c;
+  return Math.min(1, Math.max(0, Math.round(v * 100) / 100));
+}
+
+/** Turn raw verdicts into one check per claim. A claim the model skipped is unverifiable with low confidence. */
+export function toChecks(claims: Claim[], verdicts: RawVerdict[]): ClaimCheck[] {
+  return claims.map((claim, i) => {
+    const v = verdicts.find((x) => x.index === i);
+    if (!v) return { claim, verdict: "unverifiable", confidence: 0.3, reason: "The checker gave no verdict for this claim." };
+    return { claim, verdict: v.verdict, confidence: normaliseConfidence(v.confidence), reason: v.reason };
+  });
+}
 
 let verifyPrompt: string | null = null;
 
 /** Ask the fast model which claims are not supported by the sources. */
-async function checkClaims(claims: Claim[], sources: SearchHit[], model: string): Promise<{ index: number; supported: boolean; reason: string }[]> {
+async function checkClaims(claims: Claim[], sources: SearchHit[], model: string): Promise<RawVerdict[]> {
   verifyPrompt ??= fs.readFileSync(path.join(process.cwd(), "prompts", "system", "verify.md"), "utf8");
   const list = claims.map((c, i) => `${i}. [cites: ${c.source_ids.join(", ") || "none"}] ${c.text}`).join("\n");
   // A stalled call must not hang the request: give up after 30 s (the kit is then marked "not fully checked").
@@ -102,21 +148,26 @@ export async function verifyKit(kit: Kit, sources: SearchHit[]): Promise<Verific
 
 /** Check a list of cited claims against the sources (used for kits and session plans). */
 export async function checkGrounding(claims: Claim[], sources: SearchHit[], badIds: string[] = []): Promise<Verification> {
-  if (claims.length === 0) return { badIds, claims, unsupported: [], unsupportedRatio: 0, skipped: false };
+  if (claims.length === 0) return { badIds, claims, checks: [], unsupported: [], unsupportedRatio: 0, skipped: false };
   // Claims with no valid citation are unsupported by definition.
   const uncited = claims.filter((c) => c.source_ids.length === 0);
-  let verdicts: { index: number; supported: boolean; reason: string }[];
+  let verdicts: RawVerdict[];
   try {
     verdicts = await checkWithFallback(claims, sources);
   } catch (err) {
     console.warn(`[verify] grounding check skipped: ${(err as Error).message?.slice(0, 100)}`);
-    return { badIds, claims, unsupported: uncited.map((claim) => ({ claim, reason: "no valid source cited" })), unsupportedRatio: uncited.length / claims.length, skipped: true };
+    return { badIds, claims, checks: [], unsupported: uncited.map((claim) => ({ claim, reason: "no valid source cited" })), unsupportedRatio: uncited.length / claims.length, skipped: true };
   }
-  const unsupported = verdicts
-    .filter((v) => !v.supported && claims[v.index])
-    .map((v) => ({ claim: claims[v.index], reason: v.reason }));
-  for (const c of uncited) if (!unsupported.some((u) => u.claim === c)) unsupported.push({ claim: c, reason: "no valid source cited" });
-  return { badIds, claims, unsupported, unsupportedRatio: unsupported.length / claims.length, skipped: false };
+  return summarise(claims, toChecks(claims, verdicts), uncited, badIds);
+}
+
+/** Collect the contradicted and unverifiable claims (plus uncited ones) from per-claim checks. */
+export function summarise(claims: Claim[], checks: ClaimCheck[], uncited: Claim[], badIds: string[]): Verification {
+  const unsupported: Verification["unsupported"] = checks
+    .filter((c) => c.verdict !== "supported")
+    .map((c) => ({ claim: c.claim, reason: c.reason, verdict: c.verdict, confidence: c.confidence }));
+  for (const c of uncited) if (!unsupported.some((u) => u.claim === c)) unsupported.push({ claim: c, reason: "no valid source cited", verdict: "unverifiable", confidence: 0.9 });
+  return { badIds, claims, checks, unsupported, unsupportedRatio: unsupported.length / claims.length, skipped: false };
 }
 
 /** Numbers that appear in a text: Latin and Devanagari digits, decimals. Single digits are ignored (list markers, "one"). */

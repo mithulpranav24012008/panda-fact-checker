@@ -8,7 +8,7 @@ import { pick, taIf } from "../lib/ui-text";
 import type { Kit } from "./schema";
 import type { AgentRequest, AgentResponse, ClarifyResponse, KitResponse, Warning } from "./types";
 import { understand } from "./understand";
-import { numberMismatch, verifyKit } from "./verify";
+import { REVIEW_CONFIDENCE, numberMismatch, verifyKit } from "./verify";
 
 /** Regenerate once when more than this share of factual claims is unsupported. */
 const MAX_UNSUPPORTED = 0.25;
@@ -129,6 +129,7 @@ export async function runAgent(req: AgentRequest): Promise<AgentResponse> {
   let regenerated = false;
   const kits: KitResponse["kits"] = {};
   const grounding: KitResponse["meta"]["grounding"] = {};
+  const review: NonNullable<KitResponse["meta"]["review"]> = [];
   const usedSources = new Map<string, SearchHit>();
 
   await Promise.all(
@@ -146,7 +147,15 @@ export async function runAgent(req: AgentRequest): Promise<AgentResponse> {
       }
       kits[lang] = gen.kit;
       modelUsed = gen.model;
-      grounding[lang] = { claims: check.claims.length, unsupported: check.skipped ? null : check.unsupported.length };
+      for (const c of check.checks) {
+        if (c.verdict === "unverifiable" || c.confidence < REVIEW_CONFIDENCE) review.push({ claim: c.claim.text, verdict: c.verdict, confidence: c.confidence, reason: c.reason });
+      }
+      grounding[lang] = {
+        claims: check.claims.length,
+        unsupported: check.skipped ? null : check.unsupported.length,
+        contradicted: check.skipped ? null : check.checks.filter((c) => c.verdict === "contradicted").length,
+        uncertain: check.skipped ? null : check.checks.filter((c) => c.confidence < REVIEW_CONFIDENCE).length,
+      };
       // A fallback model is a normal path, not a problem for the teacher: the kit footer names the model.
       if (check.badIds.length) warnings.push({ code: "bad_source_ids", message: taIf(lang, "Some citations pointed to sources that were not retrieved and were removed."), details: check.badIds });
       if (check.unsupported.length) {
@@ -159,7 +168,7 @@ export async function runAgent(req: AgentRequest): Promise<AgentResponse> {
               `${check.unsupported.length} कथन पुस्तक के स्रोतों से पूरी तरह समर्थित नहीं हैं। कक्षा में उपयोग से पहले इन्हें जाँच लें।`,
               `${check.unsupported.length} கூற்றுகள் நூலின் ஆதாரங்களால் முழுமையாக உறுதிப்படுத்தப்படவில்லை. வகுப்பில் பயன்படுத்தும் முன் சரிபாருங்கள்.`,
             ),
-          details: check.unsupported.map((x) => `[${lang}] ${x.claim.text.slice(0, 200)} — ${x.reason}`),
+          details: check.unsupported.map((x) => `[${lang}] ${x.verdict ?? "unverifiable"}${x.confidence != null ? ` (${Math.round(x.confidence * 100)}% sure)` : ""}: ${x.claim.text.slice(0, 200)} — ${x.reason}`),
         });
       }
       if (check.skipped) warnings.push({ code: "partial", message: taIf(lang, "The grounding check could not run (busy or quota), so this kit was not fully checked.") });
@@ -195,7 +204,7 @@ export async function runAgent(req: AgentRequest): Promise<AgentResponse> {
     kits,
     sources: sources.length ? sources : ordered.slice(0, 5).map(toSourceRef),
     warnings,
-    meta: { model: modelUsed, ms: Date.now() - t0, retrieval: retrieved.mode, regenerated, grounding },
+    meta: { model: modelUsed, ms: Date.now() - t0, retrieval: retrieved.mode, regenerated, grounding, review },
   };
 }
 

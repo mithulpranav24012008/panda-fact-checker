@@ -6,6 +6,7 @@ import { crossSiteBlocked } from "@/lib/api/same-origin";
 import { QuotaExhaustedError } from "@/lib/gemini/client";
 import { sessionFromRequest } from "@/lib/auth/session";
 import { saveKit } from "@/lib/history";
+import { addReviewItems } from "@/factcheck/review";
 
 /** POST /api/query — ask the agent. Body: { query, language?, filters?, previous? }. */
 export async function POST(request: Request) {
@@ -42,6 +43,10 @@ export async function POST(request: Request) {
   try {
     const res = await runAgent(parsed.data);
     const historyId = res.kind === "kit" ? await saveKit(session.id, parsed.data.query, res) : null;
+    // Uncertain claims in the kit go to the teacher's review queue (a failure here must not lose the kit).
+    if (res.kind === "kit" && res.meta.review?.length) {
+      await addReviewItems(session.id, res.meta.review.map((r) => ({ source: "kit" as const, ref: historyId, ...r }))).catch((e) => console.warn("[query] review queue:", (e as Error).message));
+    }
     // Log without the question text or anything personal.
     console.log(`[query ${requestId}] ${res.kind} in ${Date.now() - t0} ms`);
     const body = res.kind === "kit" ? { ...res, query: parsed.data.query, ...(historyId ? { history_id: historyId } : {}) } : res;

@@ -26,7 +26,10 @@
     "research:check": "tsx scripts/research/check-quotes.ts",
     "questions:import": "tsx --env-file-if-exists=.env.local scripts/questions/import-answers.ts",
     "lp:token": "tsx --env-file-if-exists=.env.local scripts/integration/sign-token.ts",
-    "db:load": "tsx --env-file-if-exists=.env.local scripts/db/load-content.ts"
+    "db:load": "tsx --env-file-if-exists=.env.local scripts/db/load-content.ts",
+    "eval:halluset": "tsx scripts/eval/hallucination-set.ts",
+    "eval:hallu": "tsx --env-file-if-exists=.env.local scripts/eval/hallucination.ts",
+    "check": "tsx --env-file-if-exists=.env.local scripts/factcheck/check.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.4",

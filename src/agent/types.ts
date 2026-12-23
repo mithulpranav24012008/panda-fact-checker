@@ -72,8 +72,13 @@ export interface KitResponse {
     ms: number;
     retrieval: string;
     regenerated: boolean;
-    /** Per language: factual claims checked and how many were unsupported (null when the check could not run). */
-    grounding: Partial<Record<"en" | "hi" | "ta", { claims: number; unsupported: number | null }>>;
+    /**
+     * Per language: factual claims checked, how many were not supported (contradicted or unverifiable),
+     * how many the sources contradict, and how many verdicts were uncertain (null when the check could not run).
+     */
+    grounding: Partial<Record<"en" | "hi" | "ta", { claims: number; unsupported: number | null; contradicted?: number | null; uncertain?: number | null }>>;
+    /** Claims a person should check: unverifiable, or a verdict below the confidence threshold. */
+    review?: { claim: string; verdict: "supported" | "contradicted" | "unverifiable"; confidence: number; reason: string }[];
   };
 }
 

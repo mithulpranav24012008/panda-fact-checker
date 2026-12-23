@@ -1,3 +1,28 @@
+# Panda Fact Checker · PS01
+
+**An agent that fact-checks AI-generated answers about CBSE school content against the NCERT textbooks**: it splits an answer into claims, finds textbook evidence for each, marks every claim *supported*, *contradicted* or *can't verify* with a confidence score, recomputes written arithmetic, catches made-up textbook references, writes a corrected answer with citations, and sends the claims it is unsure about to a person.
+
+Built for **PS01: Autonomous Hallucination Detection and Fact Verification Agent** (LearningPanda National AI Agent Hackathon, Track 1), on top of [Panda Teacher Companion](https://github.com/mithulpranav24012008/learning-panda-teachers-helper) by team **Render Nest**, which supplies the indexed books (18,976 NCERT passages, hybrid keyword + vector search) and the teacher app. Full write-up: [docs/ps01.md](docs/ps01.md).
+
+| PS01 asks for | Where it is |
+|---|---|
+| Extract individual factual claims | `src/factcheck/agent.ts` → `prompts/system/factcheck-extract.md` (sentence split when no model) |
+| Retrieve evidence from documents | hybrid search over the NCERT books for each claim (`src/lib/search`) |
+| Supported / contradicted / unverifiable | `prompts/system/factcheck-judge.md`; also used for the app's own kits (`src/agent/verify.ts`) |
+| Fabricated citations, maths inconsistencies | `src/factcheck/citations.ts` (chapters, titles, examples, exercises, figures, pages checked against the catalog), `src/factcheck/math.ts` (recomputes calculations); no model needed |
+| Corrected answer with evidence | `prompts/system/factcheck-correct.md`, cites [S1], [S2] …; falls back to in-place fixes |
+| Confidence per claim | 0–1 on every verdict; below 0.6 counts as uncertain |
+| Escalate uncertain claims | review queue (`src/factcheck/review.ts`, `/review` page, `review_items` table); kits feed it too |
+| Precision, recall, F1, citation validity, false positives, latency, cost | `npm run eval:halluset` + `npm run eval:hallu` → [eval/results/hallucination.md](eval/results/hallucination.md) |
+
+Try it: sign in, open **Fact check**, press *Try a sample with mistakes*, then **Check facts**. Or from the terminal:
+
+```bash
+npm run check -- "The SI unit of resistance is the volt. 3 + 6 = 8. See NCERT Class 10 Science, Chapter 15 'Electricity'."
+```
+
+---
+
 # Panda Teacher Companion
 
 **Teaching kits for any CBSE Class 10 or 12 topic, in English and हिन्दी, grounded in the NCERT textbooks.**
