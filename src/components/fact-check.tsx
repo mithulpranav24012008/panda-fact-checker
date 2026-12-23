@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { apiFetch } from "@/lib/client/api";
-import { pick } from "@/lib/ui-text";
+import { outcomeOf, type Outcome } from "@/lib/check-outcome";
+import { pick, taIf } from "@/lib/ui-text";
 import type { CheckReport, CheckedClaim } from "@/factcheck/agent";
 import type { ClaimVerdict } from "@/factcheck/verdicts";
 import type { SourceRef } from "@/factcheck/sources";
@@ -89,12 +90,27 @@ export function FactCheck({ language, subjects }: { language: string; subjects: 
 function ReportView({ report, language }: { report: Report; language: string }) {
   const L = (en: string, hi: string) => pick(language, en, hi);
   const s = report.summary;
+  const outcome = outcomeOf(s);
+  const headline: Record<Outcome, string> = {
+    problems: L("Problems found: check the claims marked below before using this answer.", "समस्याएँ मिलीं: इस उत्तर का उपयोग करने से पहले नीचे चिह्नित दावों की जाँच करें।"),
+    not_checked: L("This answer has not been checked. Do not rely on it yet.", "इस उत्तर की जाँच नहीं हुई है। अभी इस पर भरोसा न करें।"),
+    partly_checked: L("Only some claims were checked. Look at the ones marked below before using this answer.", "केवल कुछ दावों की जाँच हुई। इस उत्तर का उपयोग करने से पहले नीचे चिह्नित दावे देखें।"),
+    unconfirmed: L("No mistakes found, but some claims could not be confirmed in the NCERT textbooks.", "कोई गलती नहीं मिली, लेकिन कुछ दावों की पुष्टि NCERT पुस्तकों से नहीं हो सकी।"),
+    no_claims: L("No facts to check were found in this answer.", "इस उत्तर में जाँचने योग्य कोई तथ्य नहीं मिला।"),
+    all_supported: L("Every claim checked is supported by the NCERT textbook.", "जाँचा गया हर दावा NCERT पुस्तक से समर्थित है।"),
+  };
+  const headlineTone =
+    outcome === "problems"
+      ? "border-danger/40 bg-danger/10 text-danger"
+      : outcome === "all_supported"
+        ? "border-success/40 bg-success/10 text-success"
+        : "border-warning/50 bg-warning/10 text-warning";
   return (
     <div className="flex flex-col gap-5">
-      {report.meta.degraded && <p className="rounded-card border border-warning/50 bg-warning/10 p-4 text-sm">{report.meta.degraded}</p>}
+      {report.meta.degraded && <p className="rounded-card border border-warning/50 bg-warning/10 p-4 text-sm">{taIf(language, report.meta.degraded)}</p>}
 
       <section aria-label={L("Summary", "सारांश")} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label={L("Claims checked", "जाँचे गए दावे")} value={s.claims} />
+        <Stat label={L("Claims checked", "जाँचे गए दावे")} value={s.claims - s.unchecked} />
         <Stat label={L("Supported", "समर्थित")} value={s.supported} tone="success" />
         <Stat label={L("Contradicted", "विरोधाभासी")} value={s.contradicted} tone="danger" />
         <Stat label={L("Can't verify", "जाँच नहीं हो सकी")} value={s.unverifiable} tone="warning" hint={s.unchecked ? L(`${s.unchecked} not checked`, `${s.unchecked} जाँचे नहीं गए`) : undefined} />
@@ -104,10 +120,8 @@ function ReportView({ report, language }: { report: Report; language: string }) 
         <Stat label={L("Time", "समय")} value={`${(report.meta.latency_ms.total / 1000).toFixed(1)} s`} hint={`${(report.meta.tokens.input + report.meta.tokens.output).toLocaleString("en-IN")} ${L("tokens", "टोकन")}`} />
       </section>
 
-      <p className={`rounded-card border p-4 font-semibold ${s.hallucination_detected ? "border-danger/40 bg-danger/10 text-danger" : "border-success/40 bg-success/10 text-success"}`}>
-        {s.hallucination_detected
-          ? L("Problems found: check the claims marked below before using this answer.", "समस्याएँ मिलीं: इस उत्तर का उपयोग करने से पहले नीचे चिह्नित दावों की जाँच करें।")
-          : L("Every claim checked is supported by the NCERT textbook.", "जाँचा गया हर दावा NCERT पुस्तक से समर्थित है।")}
+      <p className={`rounded-card border p-4 font-semibold ${headlineTone}`}>
+        {headline[outcome]}
         {report.review_added > 0 && (
           <>
             {" "}
@@ -158,7 +172,7 @@ function ReportView({ report, language }: { report: Report; language: string }) 
         </section>
       )}
 
-      {report.corrected && (
+      {report.corrected && (s.unchecked < s.claims || report.corrected.changes.length > 0) && (
         <section className="flex flex-col gap-3 rounded-card border border-card-border bg-card p-5 shadow-card">
           <h2 className="font-display text-xl font-bold text-ink">{L("Corrected answer", "सुधारा गया उत्तर")}</h2>
           <p className="whitespace-pre-wrap leading-relaxed text-ink">{report.corrected.text}</p>

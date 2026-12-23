@@ -6,6 +6,7 @@ import { rateLimit } from "@/lib/api/rate-limit";
 import { QuotaExhaustedError } from "@/lib/gemini/client";
 import { MAX_ANSWER_CHARS, checkAnswer } from "@/factcheck/agent";
 import { addReviewItems } from "@/factcheck/review";
+import { degradedNote } from "@/lib/check-outcome";
 
 const Body = z
   .object({
@@ -41,7 +42,9 @@ export async function POST(request: Request) {
         .map((c) => ({ source: "check" as const, claim: c.text, verdict: c.verdict, confidence: c.confidence, reason: c.reason, evidence: c.evidence })),
     );
     console.log(`[check] ${report.summary.claims} claims, ${report.meta.latency_ms.total} ms, ${report.meta.tokens.input + report.meta.tokens.output} tokens`);
-    return Response.json({ ...report, review_added });
+    if (report.meta.degraded) console.warn(`[check] degraded: ${report.meta.degraded}`);
+    const meta = { ...report.meta, degraded: report.meta.degraded && degradedNote(report.meta.degraded) };
+    return Response.json({ ...report, meta, review_added });
   } catch (err) {
     if (err instanceof QuotaExhaustedError) return json(503, "quota_exhausted", "Today's free AI quota is used up. Try again tomorrow.");
     console.error("[check] failed:", (err as Error).message);
