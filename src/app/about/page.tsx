@@ -9,8 +9,8 @@ export const metadata: Metadata = { title: "About · Panda Fact Checker" };
 const STEPS = [
   { title: "Split into claims", body: "Gemini breaks the answer into single, checkable facts: definitions, numbers, names, cause and effect, calculations. Without a model, sentences are used." },
   { title: "Find textbook evidence", body: "Each claim is searched in 18,976 passages from the CBSE Class 10 and 12 NCERT books, by keywords and by meaning (pgvector), and the best passages are kept." },
-  { title: "Judge every claim", body: "Each claim is marked supported, contradicted or can't verify, with a confidence from 0 to 1 and the passages that decide it. The judge may not use its own knowledge." },
-  { title: "Check sums and references", body: "Written calculations are recomputed, and chapter, title, example, exercise, figure and page references are looked up in the books. No model is needed for this." },
+  { title: "Judge every claim", body: "Each claim is marked supported, contradicted or can't verify, with a confidence from 0 to 1 and the passages that decide it. The judge is told not to use its own knowledge." },
+  { title: "Check sums and references", body: "Written calculations are recomputed, and chapter, title, example, exercise and figure references are looked up in the books. No model is needed for this." },
   { title: "Correct the answer", body: "Contradicted facts and wrong sums are fixed, made-up references removed, and unverifiable claims flagged, with [S1], [S2] citations to the passages." },
   { title: "Ask a person when unsure", body: "Claims the textbook does not cover, or verdicts under 60% confidence, go to the Review queue, where the teacher gives the final verdict." },
 ];
@@ -52,7 +52,7 @@ export default async function AboutPage() {
         <h2 className="font-display text-xl font-bold">Limits</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
           <li>Evidence comes only from the NCERT and CBSE books indexed here. A true fact that is not in them is marked “can&apos;t verify”, by design.</li>
-          <li>The confidence score is the model&apos;s own estimate; the Review queue shows how often teachers agree with it.</li>
+          <li>The confidence score is the model&apos;s own estimate; the Review queue shows how often teachers agree with the verdicts it was unsure about.</li>
           <li>Many Hindi-medium pages were read from scans (OCR), so Hindi evidence may carry small recognition errors.</li>
         </ul>
       </section>

@@ -71,8 +71,8 @@ export function validDeviceId(v: string | undefined): v is string {
 
 /**
  * Session for a demo teacher. A teacher is a name in one browser (device id): signing in again in the
- * same browser with the same name returns the same teacher and their saved kits, while the same name
- * typed in another browser is a different teacher, so nobody can open someone else's history by name.
+ * same browser with the same name returns the same teacher and their review queue, while the same name
+ * typed in another browser is a different teacher, so nobody can open someone else's queue by name.
  */
 export async function createTeacherSession(name: string, device: string): Promise<Session> {
   const clean = name.replace(/\s+/g, " ").trim().slice(0, 60) || "Demo Teacher";
@@ -100,9 +100,6 @@ export const cookieOptions = {
 
 /** Read the session from the request's cookies (for route handlers). */
 export function sessionFromRequest(request: Request): Session | null {
-  // Embedded pages (iframes on LearningPanda) cannot use cookies, so they send "Authorization: Session <value>".
-  const header = request.headers.get("authorization")?.match(/^Session\s+(\S+)$/);
-  if (header) return decodeSession(header[1]);
   const cookie = request.headers.get("cookie") ?? "";
   const m = cookie.match(new RegExp(`(?:^|;\\s*)${SESSION_COOKIE}=([^;]+)`));
   return decodeSession(m ? decodeURIComponent(m[1]) : undefined);

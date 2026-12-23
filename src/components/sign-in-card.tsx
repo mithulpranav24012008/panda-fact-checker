@@ -80,8 +80,8 @@ export function SignInCard() {
       {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       <p className="text-xs text-muted">
         {L(
-          "Demo sign-in has no password and is meant for running the project locally and for judging. Only your name is stored, on this computer, tied to this browser. No student data is collected.",
-          "डेमो साइन-इन में पासवर्ड नहीं है; यह प्रोजेक्ट को अपने कंप्यूटर पर चलाने और मूल्यांकन के लिए है। केवल आपका नाम इसी कंप्यूटर पर, इसी ब्राउज़र से जुड़ा सहेजा जाता है। विद्यार्थियों का कोई डेटा नहीं लिया जाता।",
+          "Demo sign-in has no password and is meant for running the project locally and for judging. We store your name, classes, subjects, language and review queue, tied to this browser. No student data is collected.",
+          "डेमो साइन-इन में पासवर्ड नहीं है; यह प्रोजेक्ट को अपने कंप्यूटर पर चलाने और मूल्यांकन के लिए है। हम आपका नाम, कक्षाएँ, विषय, भाषा और समीक्षा सूची सहेजते हैं, जो इसी ब्राउज़र से जुड़ी रहती हैं। विद्यार्थियों का कोई डेटा नहीं लिया जाता।",
         )}
       </p>
     </form>

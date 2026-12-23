@@ -199,22 +199,10 @@ export async function verifyCitation(p: ParsedCitation, catalog: Catalog, scope?
       : { text: p.text, status: "unclear", reason: `Figure ${p.figure} was not found in the indexed books.` };
   }
 
-  // Pages: the chapter's chunks must cover the page.
-  if (p.page != null && chapterNo != null && specific) {
-    const c = pool[0];
-    const row = await many<{ lo: number | null; hi: number | null }>(
-      "SELECT min(page_start) AS lo, max(coalesce(page_end, page_start)) AS hi FROM chunks WHERE book_code = $1 AND chapter = $2",
-      [c.book.book_code, c.appChapter],
-    );
-    const { lo, hi } = row[0] ?? {};
-    if (lo != null && hi != null && (p.page < lo - 1 || p.page > hi + 1)) {
-      return { text: p.text, status: "fabricated", reason: `Chapter ${c.printed} of ${c.book.title} is on pages ${lo}–${hi}, not page ${p.page}.`, resolved: resolved(c) };
-    }
-  }
-
+  // Printed page numbers are not in the index (it holds positions in each chapter's PDF), so a page is never judged.
   if (chapterNo != null && specific) {
     const c = pool[0];
-    return { text: p.text, status: "valid", reason: `Chapter ${c.printed} of ${c.book.title} is "${c.title}".`, resolved: resolved(c) };
+    return { text: p.text, status: "valid", reason: `Chapter ${c.printed} of ${c.book.title} is "${c.title}".${p.page != null ? " The page number was not checked." : ""}`, resolved: resolved(c) };
   }
   return { text: p.text, status: "unclear", reason: "The reference does not name a class and subject, so it could match several books." };
 }

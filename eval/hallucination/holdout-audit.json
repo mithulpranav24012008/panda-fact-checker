@@ -1,0 +1,5 @@
+{
+  "note": "Labels of holdout.jsonl audited blind (without the checker's results) before any held-out score was read. Main scores use all 110 items; the 'sure' items are left out only in a second, clearly named score.",
+  "sure": ["valid_citation-09", "valid_citation-04", "supported-09", "paraphrase-07", "swapped_term-07", "wrong_number-06", "wrong_number-09"],
+  "arguable": ["supported-01", "supported-02", "supported-03", "supported-04", "supported-06", "paraphrase-01", "paraphrase-06", "valid_citation-01", "valid_citation-02", "valid_citation-07", "valid_citation-08", "swapped_term-06", "invented_detail-01"]
+}

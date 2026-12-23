@@ -138,6 +138,6 @@ describe("benchmark scoring", () => {
     expect(sentencesOf("Fig. 9.3 shows it. ## A HEADING spliced into a sentence that is long enough to pass. The pollen grains have a two-layered wall, the outer exine and inner intine.")).toEqual([
       "The pollen grains have a two-layered wall, the outer exine and inner intine.",
     ]);
-    expect(Object.values(POSITIVE).filter((x) => x === 1)).toHaveLength(6);
+    expect(Object.values(POSITIVE).filter((x) => x === 1)).toHaveLength(7);
   });
 });

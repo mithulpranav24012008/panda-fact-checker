@@ -1,8 +1,8 @@
 /**
  * Which edition of each book to offer for the teacher's language. Most NCERT books come in an English and
  * a Hindi edition of the same chapters; the pickers show only the one in the teacher's language (Hindi →
- * Hindi edition; English, Tamil or "both" → English edition, since Tamil kits are written from the English
- * book). A book is still shown when its counterpart in that language does not exist (e.g. Computerised
+ * Hindi edition; English, Tamil or "both" → English edition, since NCERT has no Tamil
+ * edition). A book is still shown when its counterpart in that language does not exist (e.g. Computerised
  * Accounting has no Hindi edition, and the Hindi and Sanskrit language books have no English one).
  */
 export function editionMedium(language: string | undefined | null): "en" | "hi" {

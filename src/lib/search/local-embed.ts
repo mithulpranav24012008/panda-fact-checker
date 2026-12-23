@@ -3,7 +3,7 @@ import path from "node:path";
 /**
  * Local multilingual embeddings (no API, no quota, works offline).
  * Model: multilingual-e5-small (ONNX, quantised), 384 dimensions, supports Hindi and English.
- * The weights (~120 MB) download from Hugging Face on first use into data/models (git-ignored), or /tmp on Vercel.
+ * The weights (~135 MB) download from Hugging Face on first use into data/models (git-ignored), or /tmp on Vercel.
  *
  * e5 models expect a prefix: "query: " for questions and "passage: " for documents.
  */

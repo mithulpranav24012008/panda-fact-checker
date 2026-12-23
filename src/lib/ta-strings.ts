@@ -388,8 +388,8 @@ export const TA: Record<string, string> = {
   "e.g. Mrs. Sharma": "எ.கா. திருமதி சர்மா",
   "Signing in…": "உள்நுழைகிறது…",
   "Continue as demo teacher": "டெமோ ஆசிரியராகத் தொடருங்கள்",
-  "Demo sign-in has no password and is meant for running the project locally and for judging. Only your name is stored, on this computer, tied to this browser. No student data is collected.":
-    "டெமோ உள்நுழைவுக்குக் கடவுச்சொல் இல்லை; இது திட்டத்தை உங்கள் கணினியில் இயக்கவும் மதிப்பீட்டுக்கும் உரியது. உங்கள் பெயர் மட்டும் இந்தக் கணினியில், இந்த உலாவியுடன் இணைத்துச் சேமிக்கப்படும். மாணவர் தரவு எதுவும் சேகரிக்கப்படுவதில்லை.",
+  "Demo sign-in has no password and is meant for running the project locally and for judging. We store your name, classes, subjects, language and review queue, tied to this browser. No student data is collected.":
+    "டெமோ உள்நுழைவுக்குக் கடவுச்சொல் இல்லை; இது உங்கள் கணினியில் இயக்கவும் மதிப்பீட்டிற்கும் மட்டுமே. உங்கள் பெயர், வகுப்புகள், பாடங்கள், மொழி, மீளாய்வுப் பட்டியல் ஆகியவற்றை இந்த உலாவியுடன் இணைத்துச் சேமிக்கிறோம். மாணவர்களின் தரவு எதுவும் சேகரிக்கப்படாது.",
 
   // Test generator: questions by topic
   "whole chapter": "முழு அத்தியாயம்",

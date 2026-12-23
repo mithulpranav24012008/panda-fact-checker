@@ -35,7 +35,7 @@ export async function teacherLang(teacherId: string): Promise<UiLang> {
   return uiOf((await getProfile(teacherId))?.language);
 }
 
-/** The kit language picked on the sign-in page, kept until the first-sign-in question uses it. */
+/** The language picked on the sign-in page, kept until the first-sign-in question uses it. */
 export const LANG_COOKIE = "ptc_lang";
 
 export function signInLanguage(value: string | undefined): "en" | "hi" | "ta" | "both" | undefined {

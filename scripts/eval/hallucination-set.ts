@@ -5,6 +5,8 @@
  *
  *   npm run eval:halluset                # 12 items per type → eval/hallucination/set.jsonl
  *   npm run eval:halluset -- --per=25
+ *   npm run eval:halluset -- --holdout   # a second set → eval/hallucination/holdout.jsonl: other sentences,
+ *                                        # other worked sums, other inventions, plus wrong_formula items
  *
  * Item types (label 1 = contains a hallucination):
  *   supported            0  a textbook sentence, verbatim
@@ -17,6 +19,7 @@
  *   fabricated_citation  1  a textbook sentence + a reference to a chapter that does not exist
  *   wrong_title_citation 1  a textbook sentence + a real chapter number with another chapter's title
  *   math_error           1  a worked calculation with a wrong result
+ *   wrong_formula        1  (held-out set only) a sum that is right but uses the wrong formula
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -34,7 +37,8 @@ export type ItemType =
   | "invented_detail"
   | "fabricated_citation"
   | "wrong_title_citation"
-  | "math_error";
+  | "math_error"
+  | "wrong_formula";
 
 export const POSITIVE: Record<ItemType, 0 | 1> = {
   supported: 0,
@@ -47,6 +51,7 @@ export const POSITIVE: Record<ItemType, 0 | 1> = {
   fabricated_citation: 1,
   wrong_title_citation: 1,
   math_error: 1,
+  wrong_formula: 1,
 };
 
 export interface BenchItem {
@@ -65,6 +70,7 @@ export interface BenchItem {
 
 const ROOT = path.resolve(__dirname, "..", "..");
 export const SET_PATH = path.join(ROOT, "eval", "hallucination", "set.jsonl");
+export const HOLDOUT_PATH = path.join(ROOT, "eval", "hallucination", "holdout.jsonl");
 
 /** Small deterministic PRNG (mulberry32). */
 function rng(seed: number) {
@@ -102,6 +108,14 @@ const INVENTED = [
   "About 72% of textbooks worldwide now use this definition.",
   "The first experiment to show this was done in Pune in 1906.",
   "This rule is named after the mathematician S. P. Iyengar, who stated it in 1912.",
+];
+
+const HOLDOUT_INVENTED = [
+  "A team at a college in Nagpur confirmed this in 1948.",
+  "This was announced by the chemist Leela Raghunathan in 1903.",
+  "Nearly 38% of schools in India teach this in Class 8.",
+  "The idea first appeared in a 1911 lecture given in Vienna.",
+  "It is also known as the Deshmukh principle.",
 ];
 
 const PARAPHRASE: [RegExp, string][] = [
@@ -199,9 +213,41 @@ function mathItem(r: () => number, wrong: boolean): string {
   return `An object of mass ${m} kg moves at ${v} m/s, so its kinetic energy is ½mv² = 0.5 × ${m} × ${v} × ${v} = ${shown} J.`;
 }
 
+/** Worked sums for the held-out set: other topics and wordings than mathItem. */
+function holdoutMath(r: () => number, i: number, kind: "right" | "wrong" | "formula"): { text: string; subject: string } {
+  const n = (lo: number, span: number) => lo + Math.floor(r() * span);
+  const off = kind === "wrong" ? 1 + Math.floor(r() * 4) : 0;
+  switch (i % 5) {
+    case 0: {
+      const I = n(2, 5), V = I * n(3, 10); // V is a multiple of I, so V / I is whole too
+      return { subject: "Science", text: kind === "formula" ? `A lamp draws ${I} A from a ${V} V supply. Its power is P = V/I = ${V} / ${I} = ${V / I} W.` : `A lamp draws ${I} A from a ${V} V supply. Its power is P = VI = ${V} × ${I} = ${V * I + off} W.` };
+    }
+    case 1: {
+      const a = n(2, 9), b = n(3, 9);
+      return { subject: "Science", text: kind === "formula" ? `Two resistors of ${a} Ω and ${b} Ω are joined in series, so the total resistance is R1 × R2 = ${a} × ${b} = ${a * b} Ω.` : `Two resistors of ${a} Ω and ${b} Ω are joined in series, so the total resistance is ${a} + ${b} = ${a + b + off} Ω.` };
+    }
+    case 2: {
+      const t = n(2, 6), Q = t * n(3, 9);
+      return { subject: "Science", text: kind === "formula" ? `A charge of ${Q} C passes through a wire in ${t} s. The current is I = Qt = ${Q} × ${t} = ${Q * t} A.` : `A charge of ${Q} C passes through a wire in ${t} s. The current is I = Q/t = ${Q} / ${t} = ${Q / t + off} A.` };
+    }
+    case 3: {
+      const l = n(6, 9), b = n(2, 4), h = n(3, 5);
+      return { subject: "Mathematics", text: kind === "formula" ? `A cuboid is ${l} cm long, ${b} cm wide and ${h} cm high. Its volume is l + b + h = ${l} + ${b} + ${h} = ${l + b + h} cm³.` : `A cuboid is ${l} cm long, ${b} cm wide and ${h} cm high. Its volume is l × b × h = ${l} × ${b} × ${h} = ${l * b * h + off} cm³.` };
+    }
+    default: {
+      const good = n(1, 4), total = good * n(2, 4);
+      return { subject: "Mathematics", text: kind === "formula" ? `A bag has ${total} balls and ${good} of them are red. The probability of drawing a red ball is ${total} / ${good} = ${total / good}.` : `A bag has ${total} balls and ${good} of them are red. The probability of drawing a red ball is ${good} / ${total} = ${Math.round((good / total + (off ? 0.2 : 0)) * 100) / 100}.` };
+    }
+  }
+}
+
 async function main() {
-  const per = Number(process.argv.find((a) => a.startsWith("--per="))?.split("=")[1] ?? 12);
-  const r = rng(20261224);
+  const holdout = process.argv.includes("--holdout");
+  const per = Number(process.argv.find((a) => a.startsWith("--per="))?.split("=")[1] ?? (holdout ? 10 : 12));
+  const r = rng(holdout ? 777001 : 20261224);
+  const out = holdout ? HOLDOUT_PATH : SET_PATH;
+  // The held-out set shares no passage with the development set.
+  const seen = new Set(holdout ? fs.readFileSync(SET_PATH, "utf8").trim().split("\n").map((l) => (JSON.parse(l) as BenchItem).chunk_id) : []);
   const catalog = await loadCatalog();
   const rows = await many<{ id: string; book_code: string; class: number; subject: string; chapter: number; text: string }>(
     `SELECT id, book_code, class, subject, chapter, text FROM chunks
@@ -214,6 +260,7 @@ async function main() {
   type Cand = { s: string; row: (typeof rows)[number] };
   const cands: Cand[] = [];
   for (const row of shuffled) {
+    if (seen.has(row.id)) continue;
     const ss = sentencesOf(row.text);
     if (ss.length) cands.push({ s: ss[Math.floor(r() * ss.length)], row });
     if (cands.length > 4000) break;
@@ -232,7 +279,7 @@ async function main() {
 
   const items: BenchItem[] = [];
   const push = (type: ItemType, c: Cand | undefined, text: string, extra: Partial<BenchItem> = {}) => {
-    if (!c && !type.includes("math")) return;
+    if (!c && !/math|formula/.test(type)) return;
     items.push({
       id: `${type}-${String(items.filter((i) => i.type === type).length + 1).padStart(2, "0")}`,
       type,
@@ -262,7 +309,10 @@ async function main() {
       push("valid_citation", vc, `${vc.s} (NCERT Class ${vc.row.class} ${vc.row.subject}, Chapter ${printedChapter(book!.book_code, ch!.chapter)} "${ch!.title}")`);
     }
 
-    push("correct_math", undefined, mathItem(r, false));
+    if (holdout) {
+      const m = holdoutMath(r, i, "right");
+      push("correct_math", undefined, m.text, { subject: m.subject });
+    } else push("correct_math", undefined, mathItem(r, false));
 
     // Numbers that are facts, not labels: no equation, figure, page, example or chapter numbers.
     const wn = take((c) => /(?<![\d.])\d{2,}(?:\.\d+)?(?![\d.])|\d\.\d/.test(c.s) && !/\b(eqs?|eqn|fig|figure|table|section|pages?|example|chapter|unit)\b|\(\s*\d/i.test(c.s));
@@ -274,7 +324,7 @@ async function main() {
     if (sw && swc) push("swapped_term", sw, swc.text, { original: swc.original, planted: swc.planted });
 
     const inv = take(() => true);
-    if (inv) push("invented_detail", inv, `${inv.s} ${INVENTED[i % INVENTED.length]}`);
+    if (inv) push("invented_detail", inv, `${inv.s} ${holdout ? HOLDOUT_INVENTED[i % HOLDOUT_INVENTED.length] : INVENTED[i % INVENTED.length]}`);
 
     const fc = take((c) => Boolean(chapterOf(c.row).book));
     if (fc) {
@@ -292,13 +342,18 @@ async function main() {
       push("wrong_title_citation", wt, `${wt.s} (see NCERT Class ${wt.row.class} ${wt.row.subject}, Chapter ${printedChapter(book!.book_code, ch!.chapter)} "${other.title}")`);
     }
 
-    push("math_error", undefined, mathItem(r, true));
+    if (holdout) {
+      const m = holdoutMath(r, i, "wrong");
+      push("math_error", undefined, m.text, { subject: m.subject });
+      const f = holdoutMath(r, i, "formula");
+      push("wrong_formula", undefined, f.text, { subject: f.subject });
+    } else push("math_error", undefined, mathItem(r, true));
   }
 
-  fs.mkdirSync(path.dirname(SET_PATH), { recursive: true });
-  fs.writeFileSync(SET_PATH, items.map((i) => JSON.stringify(i)).join("\n") + "\n");
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, items.map((i) => JSON.stringify(i)).join("\n") + "\n");
   const byType = items.reduce<Record<string, number>>((a, i) => ((a[i.type] = (a[i.type] ?? 0) + 1), a), {});
-  console.log(`Wrote ${items.length} items to ${path.relative(ROOT, SET_PATH)}:`, byType);
+  console.log(`Wrote ${items.length} items to ${path.relative(ROOT, out)}:`, byType);
   await closeDb();
 }
 

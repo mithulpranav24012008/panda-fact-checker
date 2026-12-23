@@ -8,6 +8,10 @@ Each entry notes the evaluation metric it moved, once the eval harness exists (D
 - **Fact check** is the home page. It splits an AI answer into claims and finds NCERT evidence for each. Every claim gets supported, contradicted or can't verify, plus a confidence score. It also recomputes arithmetic, checks textbook references and writes a corrected answer with citations.
 - **Review** queue: unverifiable or low-confidence claims wait for the teacher's verdict, and agreement with the checker is tracked.
 - **Benchmark:** 119 answers, 71 with a planted error. `npm run eval:hallu` reports precision, recall, F1, false-positive rate, recall per error type, correction accuracy, citation validity, latency and tokens. First full run with Gemini: precision 83.3%, recall 98.6%, F1 90.3%, false-positive rate 29.2%. Offline (model-free checks only): precision 100%, recall 50.7%, no false positives.
+- **Fewer false alarms:** made-up values in worked problems are no longer treated as claims; claims with no evidence get a second search over every book; the judge has rules for worked sums and is told when a sum was recomputed. On the 58 answers scored so far, wrong flags fell from 7 to 2 of 25 with all 33 planted errors still caught.
+- **Fixed:** correct printed page numbers were called fabricated. Page numbers are no longer judged.
+- **Held-out benchmark:** 110 new answers, including right sums that use the wrong formula (`--holdout`).
+- Rewrote the security page for this app, corrected the setup steps, and removed leftover embed code and book-question answers.
 - Removed features unrelated to PS01: teaching kits and the workspace, class planner, homework, test generator, book questions page, notes, history, the LearningPanda embed, sign-in bridge and partner API, and the pedagogy research library.
 
 ## 23 Dec 2026 — The whole app runs on Supabase Postgres

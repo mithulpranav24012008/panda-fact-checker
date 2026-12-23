@@ -8,7 +8,7 @@ const LINKS = [
   { href: "/about", en: "About", hi: "परिचय" },
 ];
 
-/** Dark footer in the learningpanda.ai pattern: brand and tagline, links, and the unofficial-entry line. */
+/** Dark footer in the learningpanda.ai pattern: brand and tagline, links, and the hackathon-entry line. */
 export function SiteFooter({ lang = "en" }: { lang?: UiLang }) {
   return (
     <footer className="mt-12 bg-footer text-white/70 print:hidden">

@@ -1,7 +1,6 @@
 /**
- * Content languages: what kits, plans, homework and tests are written in. NCERT publishes these books in
- * English and Hindi (and Urdu), not Tamil, so Tamil material is written from the English edition's pages
- * and checked against them. The interface follows the chosen language (Tamil text: src/lib/ta-strings.ts).
+ * Languages a teacher can choose. NCERT publishes these books in English and Hindi (and Urdu), not Tamil, so
+ * Tamil users see the English editions. The interface follows the chosen language (Tamil text: src/lib/ta-strings.ts).
  * Kept free of server code so the browser can import it.
  */
 export const CONTENT_LANGS = ["en", "hi", "ta"] as const;

@@ -31,7 +31,7 @@ export function filterSql(f: SearchFilters = {}, first = 1): { where: string; pa
   if (f.media?.length) add((n) => `c.medium = ANY(${n}::text[])`, f.media);
   if (f.book_codes?.length) add((n) => `c.book_code = ANY(${n}::text[])`, f.book_codes);
   if (f.chapter != null) add((n) => `c.chapter = ${n}`, f.chapter);
-  // Kits are written in English, Hindi or Tamil, so Urdu-medium pages are only searched when asked for:
+  // Urdu-medium pages are only searched when asked for:
   // an Urdu book, the Urdu subject, the Urdu medium, or a question typed in Urdu.
   const asksUrdu = f.includeUrdu || f.media?.includes("ur") || f.subjects?.includes("Urdu") || f.book_codes?.some((b) => /^[jl]u/.test(b));
   if (!asksUrdu) clauses.push("c.medium != 'ur'");

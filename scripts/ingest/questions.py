@@ -11,8 +11,7 @@ A chapter's questions come from three places in its content.md:
 Each block is split into numbered questions (1., 2., …; numbers must go up). Where the extracted text lost
 the first numbers (e.g. it starts at "10."), the leading text is split at question marks / options.
 
-The text is only used to find and search questions; solutions are written from the PDF page itself
-(src/lib/questions/solve.ts), because the extracted text can lose formulas and figures.
+The text is used to check example and exercise references (src/factcheck/citations.ts).
 
 Usage: python3 -I scripts/ingest/questions.py
 """

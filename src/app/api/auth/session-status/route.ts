@@ -1,8 +1,7 @@
 import { sessionFromRequest } from "@/lib/auth/session";
 
 /**
- * GET /api/auth/session-status — the same shape as LearningPanda's own endpoint ({ loggedIn }), so the two
- * apps can check each other's sign-in state the same way. Adds the teacher's display name when signed in.
+ * GET /api/auth/session-status — whether this browser is signed in, and the teacher's display name.
  */
 export function GET(request: Request) {
   const s = sessionFromRequest(request);

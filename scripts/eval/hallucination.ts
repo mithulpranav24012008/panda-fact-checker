@@ -6,6 +6,8 @@
  *   npm run eval:hallu -- --no-correct       # detection only (faster, fewer tokens)
  *   npm run eval:hallu -- --offline          # model-free checks only (arithmetic + citations), no API calls
  *
+ *   npm run eval:hallu -- --holdout          # the held-out set → eval/results/hallucination-holdout.md
+ *
  * Reports are cached per item in eval/cache/hallucination/ (keyed by the text, prompts, checker code and
  * models), so a rerun costs no API calls until something that changes the answer changes.
  * Writes eval/results/hallucination.md and eval/results/hallucination.json.
@@ -16,7 +18,7 @@ import path from "node:path";
 import { checkAnswer, type CheckReport } from "../../src/factcheck/agent";
 import { models } from "../../src/lib/gemini/client";
 import { closeDb } from "../../src/lib/db";
-import { SET_PATH, type BenchItem, type ItemType } from "./hallucination-set";
+import { HOLDOUT_PATH, SET_PATH, type BenchItem, type ItemType } from "./hallucination-set";
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const CACHE = path.join(ROOT, "eval", "cache", "hallucination");
@@ -107,8 +109,11 @@ async function main() {
   const offline = flag("offline");
   const correct = !flag("no-correct") && !offline;
   if (offline) delete process.env.GEMINI_API_KEY;
-  if (!fs.existsSync(SET_PATH)) throw new Error("Build the set first: npm run eval:halluset");
-  let items: BenchItem[] = fs.readFileSync(SET_PATH, "utf8").trim().split("\n").map((l) => JSON.parse(l));
+  const setPath = flag("holdout") ? HOLDOUT_PATH : SET_PATH;
+  const name = arg("name") ?? (flag("holdout") ? "hallucination-holdout" : "hallucination");
+  if (!/^[\w-]+$/.test(name)) throw new Error("--name may use letters, digits, - and _");
+  if (!fs.existsSync(setPath)) throw new Error("Build the set first: npm run eval:halluset");
+  let items: BenchItem[] = fs.readFileSync(setPath, "utf8").trim().split("\n").map((l) => JSON.parse(l));
   const limit = Number(arg("limit") ?? 0);
   if (limit) items = items.slice(0, limit);
   const v = version(offline, correct);
@@ -186,11 +191,11 @@ async function main() {
   };
 
   fs.mkdirSync(RESULTS, { recursive: true });
-  fs.writeFileSync(path.join(RESULTS, "hallucination.json"), JSON.stringify({ ...result, items: scored.map(({ report, ...s }) => ({ ...s, claims: report.claims.map((c) => ({ text: c.text, verdict: c.verdict, confidence: c.confidence, reason: c.reason })) })) }, null, 2));
+  fs.writeFileSync(path.join(RESULTS, `${name}.json`), JSON.stringify({ ...result, items: scored.map(({ report, ...s }) => ({ ...s, claims: report.claims.map((c) => ({ text: c.text, verdict: c.verdict, confidence: c.confidence, reason: c.reason })) })) }, null, 2));
 
   const misses = scored.filter((s) => s.outcome === "FN" || s.outcome === "FP");
   const md = [
-    `# PS01 hallucination benchmark`,
+    `# PS01 hallucination benchmark${flag("holdout") ? " (held-out set)" : ""}`,
     ``,
     `Run ${result.at.slice(0, 16).replace("T", " ")} UTC · mode: ${result.mode} · ${overall.n} items · checker version ${v}`,
     offline
@@ -224,9 +229,9 @@ async function main() {
     ``,
     `How the set is built: \`scripts/eval/hallucination-set.ts\` (real NCERT sentences, one planted error per positive item). Rebuild with \`npm run eval:halluset\`.`,
   ].join("\n");
-  fs.writeFileSync(path.join(RESULTS, "hallucination.md"), md + "\n");
+  fs.writeFileSync(path.join(RESULTS, `${name}.md`), md + "\n");
   console.log(`P ${pct(overall.precision)}  R ${pct(overall.recall)}  F1 ${pct(overall.f1)}  FPR ${pct(overall.false_positive_rate)}  (${overall.n} items scored, ${cached} cached, ${offline ? 0 : degraded} left out as unjudged)`);
-  console.log(`Wrote eval/results/hallucination.md`);
+  console.log(`Wrote eval/results/${name}.md`);
   await closeDb();
 }
 

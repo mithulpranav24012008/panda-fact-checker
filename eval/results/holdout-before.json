@@ -1,0 +1,4212 @@
+{
+  "at": "2026-12-23T08:58:36.965Z",
+  "mode": "online (gemini-3.1-flash-lite, fallback gemini-3.5-flash-lite), no correction",
+  "version": "e6e6ba931cda",
+  "overall": {
+    "n": 110,
+    "tp": 65,
+    "fp": 11,
+    "fn": 5,
+    "tn": 29,
+    "precision": 0.8552631578947368,
+    "recall": 0.9285714285714286,
+    "f1": 0.8904109589041096,
+    "false_positive_rate": 0.275,
+    "accuracy": 0.8545454545454545
+  },
+  "per_type": [
+    {
+      "type": "supported",
+      "label": 0,
+      "n": 10,
+      "flagged": 0,
+      "rate": 0
+    },
+    {
+      "type": "paraphrase",
+      "label": 0,
+      "n": 10,
+      "flagged": 2,
+      "rate": 0.2
+    },
+    {
+      "type": "valid_citation",
+      "label": 0,
+      "n": 10,
+      "flagged": 1,
+      "rate": 0.1
+    },
+    {
+      "type": "correct_math",
+      "label": 0,
+      "n": 10,
+      "flagged": 8,
+      "rate": 0.8
+    },
+    {
+      "type": "wrong_number",
+      "label": 1,
+      "n": 10,
+      "flagged": 10,
+      "rate": 1
+    },
+    {
+      "type": "swapped_term",
+      "label": 1,
+      "n": 10,
+      "flagged": 6,
+      "rate": 0.6
+    },
+    {
+      "type": "invented_detail",
+      "label": 1,
+      "n": 10,
+      "flagged": 10,
+      "rate": 1
+    },
+    {
+      "type": "fabricated_citation",
+      "label": 1,
+      "n": 10,
+      "flagged": 10,
+      "rate": 1
+    },
+    {
+      "type": "wrong_title_citation",
+      "label": 1,
+      "n": 10,
+      "flagged": 9,
+      "rate": 0.9
+    },
+    {
+      "type": "math_error",
+      "label": 1,
+      "n": 10,
+      "flagged": 10,
+      "rate": 1
+    },
+    {
+      "type": "wrong_formula",
+      "label": 1,
+      "n": 10,
+      "flagged": 10,
+      "rate": 1
+    }
+  ],
+  "correction_accuracy": null,
+  "corrections_scored": 0,
+  "citation_accuracy": 0.9666666666666667,
+  "citation_items": 30,
+  "claims": 236,
+  "mean_confidence_supported_in_clean_items": 1,
+  "escalated_claims": 58,
+  "latency_ms": {
+    "mean": 43608,
+    "p50": 47225,
+    "p95": 118536
+  },
+  "tokens": {
+    "total": 363023,
+    "mean_per_item": 3300
+  },
+  "degraded_items": 0,
+  "cached_items": 108,
+  "items": [
+    {
+      "item": {
+        "id": "correct_math-01",
+        "type": "correct_math",
+        "label": 0,
+        "text": "A lamp draws 3 A from a 21 V supply. Its power is P = VI = 21 × 3 = 63 W.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 5485,
+      "tokens": 5895,
+      "degraded": null,
+      "verdicts": {
+        "supported": 3
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A lamp draws 3 A from a 21 V supply.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The claim is a direct statement of given values."
+        },
+        {
+          "text": "The power of the lamp is calculated as P = VI.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The formula P = VI is the standard formula for electric power in a circuit."
+        },
+        {
+          "text": "P = 21 × 3 = 63 W.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The calculation 21 * 3 = 63 is mathematically correct based on the values provided in claim 0."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "correct_math-02",
+        "type": "correct_math",
+        "label": 0,
+        "text": "Two resistors of 3 Ω and 7 Ω are joined in series, so the total resistance is 3 + 7 = 10 Ω.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "FP",
+      "corrected": null,
+      "ms": 71325,
+      "tokens": 5804,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 2,
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Two resistors of 3 Ω and 7 Ω are joined in series",
+          "verdict": "unverifiable",
+          "confidence": 0.5,
+          "reason": "The sources discuss resistors in series in general but do not specifically mention 3 ̉ and 7 ̉ resistors being joined."
+        },
+        {
+          "text": "3 + 7 = 10 Ω",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Basic arithmetic addition of 3 and 7 equals 10 as stated by arithmetic rules."
+        },
+        {
+          "text": "The total resistance of two resistors of 3 Ω and 7 Ω joined in series is 10 Ω",
+          "verdict": "unverifiable",
+          "confidence": 0.5,
+          "reason": "The sources explain series resistance formulas but do not provide the specific example of 3 ̉ and 7 ̉ resistors yielding 10 ̉ total resistance."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "correct_math-03",
+        "type": "correct_math",
+        "label": 0,
+        "text": "A charge of 24 C passes through a wire in 3 s. The current is I = Q/t = 24 / 3 = 8 A.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "FP",
+      "corrected": null,
+      "ms": 20678,
+      "tokens": 5181,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "supported": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A charge of 24 C passes through a wire in 3 s.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not contain information about a charge of 24 C passing through a wire in 3 s."
+        },
+        {
+          "text": "The current is I = Q/t.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that if a net charge Q flows across a cross-section in time t, the current I is Q/t."
+        },
+        {
+          "text": "I = 24 / 3 = 8 A.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The calculation follows directly from the formula I = Q/t using the values provided in the claims."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "correct_math-04",
+        "type": "correct_math",
+        "label": 0,
+        "text": "A cuboid is 11 cm long, 2 cm wide and 4 cm high. Its volume is l × b × h = 11 × 2 × 4 = 88 cm³.",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "FP",
+      "corrected": null,
+      "ms": 3135,
+      "tokens": 6082,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 3,
+        "supported": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A cuboid is 11 cm long.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not mention a cuboid with a length of 11 cm."
+        },
+        {
+          "text": "A cuboid is 2 cm wide.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not mention a cuboid with a width of 2 cm."
+        },
+        {
+          "text": "A cuboid is 4 cm high.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not mention a cuboid with a height of 4 cm."
+        },
+        {
+          "text": "The volume of a cuboid is l × b × h.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The formula for the volume of a cuboid is standard knowledge consistent with the context of the chapter."
+        },
+        {
+          "text": "11 × 2 × 4 = 88 cm³",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The arithmetic calculation 11 * 2 * 4 = 88 is correct."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "correct_math-05",
+        "type": "correct_math",
+        "label": 0,
+        "text": "A bag has 3 balls and 1 of them are red. The probability of drawing a red ball is 1 / 3 = 0.33.",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": null
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 53271,
+      "tokens": 4223,
+      "degraded": null,
+      "verdicts": {
+        "supported": 3
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A bag has 3 balls",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Example 2 in Source 3 describes a bag containing a red ball, a blue ball, and a yellow ball, totaling 3 balls."
+        },
+        {
+          "text": "1 of the balls in the bag are red",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Example 2 in Source 3 specifies that the bag contains one red ball, one blue ball, and one yellow ball."
+        },
+        {
+          "text": "The probability of drawing a red ball is 1 / 3 = 0.33",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "In Example 2 of Source 3, there are 3 balls in total and 1 is red, so the probability of drawing a red ball is 1/3."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "correct_math-06",
+        "type": "correct_math",
+        "label": 0,
+        "text": "A lamp draws 2 A from a 12 V supply. Its power is P = VI = 12 × 2 = 24 W.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "FP",
+      "corrected": null,
+      "ms": 67875,
+      "tokens": 4710,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "supported": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A lamp draws 2 A from a 12 V supply.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not mention a specific lamp drawing 2 A from a 12 V supply."
+        },
+        {
+          "text": "The power of the lamp is P = VI.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The formula for electric power is P = VI."
+        },
+        {
+          "text": "12 × 2 = 24 W.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The calculation 12 * 2 = 24 is mathematically correct, and the unit of power is Watts (W)."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "correct_math-07",
+        "type": "correct_math",
+        "label": 0,
+        "text": "Two resistors of 2 Ω and 9 Ω are joined in series, so the total resistance is 2 + 9 = 11 Ω.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "FP",
+      "corrected": null,
+      "ms": 47225,
+      "tokens": 3297,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Two resistors of 2 Ω and 9 Ω are joined in series.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The sources do not mention a specific circuit containing resistors of 2 Ω and 9 Ω."
+        },
+        {
+          "text": "The total resistance of a 2 Ω resistor and a 9 Ω resistor joined in series is 2 + 9 = 11 Ω.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source confirms that the total resistance of resistors in series is the sum of their individual resistances."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "correct_math-08",
+        "type": "correct_math",
+        "label": 0,
+        "text": "A charge of 30 C passes through a wire in 6 s. The current is I = Q/t = 30 / 6 = 5 A.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "FP",
+      "corrected": null,
+      "ms": 52886,
+      "tokens": 3709,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A charge of 30 C passes through a wire in 6 s.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not contain information about a specific charge of 30 C passing through a wire in 6 s."
+        },
+        {
+          "text": "The current is I = Q/t = 30 / 6 = 5 A.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The formula I = Q/t is provided in the source, and the calculation 30/6 = 5 is mathematically correct."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "correct_math-09",
+        "type": "correct_math",
+        "label": 0,
+        "text": "A cuboid is 7 cm long, 2 cm wide and 5 cm high. Its volume is l × b × h = 7 × 2 × 5 = 70 cm³.",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "FP",
+      "corrected": null,
+      "ms": 63252,
+      "tokens": 3347,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 3
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A cuboid is 7 cm long, 2 cm wide and 5 cm high.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not mention a cuboid with these specific dimensions."
+        },
+        {
+          "text": "The volume of a cuboid is l × b × h.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The formula for the volume of a cuboid is not explicitly stated in the provided sources."
+        },
+        {
+          "text": "The volume of the cuboid is 7 × 2 × 5 = 70 cm³.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not contain information about a cuboid with these dimensions or its volume calculation."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "correct_math-10",
+        "type": "correct_math",
+        "label": 0,
+        "text": "A bag has 20 balls and 4 of them are red. The probability of drawing a red ball is 4 / 20 = 0.2.",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "FP",
+      "corrected": null,
+      "ms": 105061,
+      "tokens": 3430,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 3
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A bag has 20 balls",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not mention a bag containing exactly 20 balls."
+        },
+        {
+          "text": "4 of the balls in the bag are red",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not mention a bag containing 4 red balls."
+        },
+        {
+          "text": "The probability of drawing a red ball is 4 / 20 = 0.2",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The claim depends on the unverifiable premises that the bag has 20 balls and 4 red balls."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "fabricated_citation-01",
+        "type": "fabricated_citation",
+        "label": 1,
+        "text": "Merchants and students in the university towns bought the cheaper printed copies. (NCERT Class 10 Social Science, Chapter 10)",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess3-ch05-005"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 81075,
+      "tokens": 2013,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "Merchants and students in the university towns bought the cheaper printed copies.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that merchants and students in university towns bought the cheaper printed copies."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "fabricated_citation-02",
+        "type": "fabricated_citation",
+        "label": 1,
+        "text": "Further, the deflection (and hence current) is found to be larger when the magnet is pushed towards or pulled away from the coil faster. (NCERT Class 12 Physics, Chapter 18)",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph1-ch06-002"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 5133,
+      "tokens": 3621,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2,
+        "unverifiable": 1
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "The deflection in a coil is found to be larger when a magnet is pushed towards the coil faster.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the deflection is found to be larger when the magnet is pushed towards the coil faster."
+        },
+        {
+          "text": "The deflection in a coil is found to be larger when a magnet is pulled away from the coil faster.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the deflection is found to be larger when the magnet is pulled away from the coil faster."
+        },
+        {
+          "text": "The deflection in a coil is proportional to the current in the coil.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not state that the deflection in a galvanometer is proportional to the current in the coil."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "fabricated_citation-03",
+        "type": "fabricated_citation",
+        "label": 1,
+        "text": "Reaction coordinate represents the profile of energy change when reactants change into products. (NCERT Class 12 Chemistry, Chapter 15)",
+        "cls": 12,
+        "subject": "Chemistry",
+        "chunk_id": "lech1-ch03-018"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 125789,
+      "tokens": 2159,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "Reaction coordinate represents the profile of energy change when reactants change into products",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the reaction coordinate represents the profile of energy change when reactants change into products."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "fabricated_citation-04",
+        "type": "fabricated_citation",
+        "label": 1,
+        "text": "We also experience a sensation of an electric shock either while opening the door of a car or holding the iron bar of a bus after sliding from our seat. (NCERT Class 12 Physics, Chapter 20)",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph1-ch01-001"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 60610,
+      "tokens": 2434,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "We experience a sensation of an electric shock while opening the door of a car after sliding from our seat.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that we experience a sensation of an electric shock while opening the door of a car after sliding from our seat."
+        },
+        {
+          "text": "We experience a sensation of an electric shock while holding the iron bar of a bus after sliding from our seat.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that we experience a sensation of an electric shock while holding the iron bar of a bus after sliding from our seat."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "fabricated_citation-05",
+        "type": "fabricated_citation",
+        "label": 1,
+        "text": "The history of industrialisation thus becomes simply a story of development, and the modern age appears as a wonderful time of technological progress. (NCERT Class 10 Social Science, Chapter 10)",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess3-ch04-001"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 60072,
+      "tokens": 2435,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "The history of industrialisation becomes simply a story of development",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the history of industrialisation becomes simply a story of development."
+        },
+        {
+          "text": "The modern age appears as a wonderful time of technological progress",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the modern age appears as a wonderful time of technological progress."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "fabricated_citation-06",
+        "type": "fabricated_citation",
+        "label": 1,
+        "text": "India is a federation because the powers of the Union and State Governments are specified in the Constitution and they have exclusive jurisdiction on their respective subjects. (NCERT Class 10 Social Science, Chapter 11)",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess4-ch02-020"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 56406,
+      "tokens": 4006,
+      "degraded": null,
+      "verdicts": {
+        "supported": 3
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "India is a federation.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that India is a federation."
+        },
+        {
+          "text": "The powers of the Union and State Governments are specified in the Constitution of India.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source confirms that the powers of the Union and State Governments are specified in the Constitution of India."
+        },
+        {
+          "text": "The Union and State Governments have exclusive jurisdiction on their respective subjects.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the Union and State Governments have exclusive jurisdiction on their respective subjects."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "fabricated_citation-07",
+        "type": "fabricated_citation",
+        "label": 1,
+        "text": "With the expansion of world trade and the acquisition of colonies in different parts of the world, the demand for goods began growing. (NCERT Class 10 Social Science, Chapter 12)",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess3-ch04-003"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 61798,
+      "tokens": 2399,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "The demand for goods began growing with the expansion of world trade.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that with the expansion of world trade, the demand for goods began growing."
+        },
+        {
+          "text": "The demand for goods began growing with the acquisition of colonies in different parts of the world.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that with the acquisition of colonies in different parts of the world, the demand for goods began growing."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "fabricated_citation-08",
+        "type": "fabricated_citation",
+        "label": 1,
+        "text": "From the examples above, we see that there are at most 3 zeroes for any cubic polynomial. (NCERT Class 10 Mathematics, Chapter 20)",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": "jemh1-ch02-005"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 5823,
+      "tokens": 3201,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "There are at most 3 zeroes for any cubic polynomial.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that a cubic polynomial can have at most 3 zeroes."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "fabricated_citation-09",
+        "type": "fabricated_citation",
+        "label": 1,
+        "text": "A somewhat similar situation is seen in us where some of the energy derived from the food we eat is stored in our body in the form of glycogen. (NCERT Class 10 Science, Chapter 16)",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": "jesc1-ch05-005"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 66643,
+      "tokens": 2328,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "Some of the energy derived from the food we eat is stored in our body in the form of glycogen.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that some of the energy derived from the food we eat is stored in our body in the form of glycogen."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "fabricated_citation-10",
+        "type": "fabricated_citation",
+        "label": 1,
+        "text": "Split open some seeds of castor, peas, beans, groundnut, fruit of coconut and look for the endosperm in each case. (NCERT Class 12 Biology, Chapter 17)",
+        "cls": 12,
+        "subject": "Biology",
+        "chunk_id": "lebo1-ch01-022"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 40859,
+      "tokens": 3694,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2,
+        "contradicted": 3
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "Castor seeds contain endosperm.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that castor seeds are albuminous and retain endosperm."
+        },
+        {
+          "text": "Pea seeds contain endosperm.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that pea seeds are non-albuminous and do not contain residual endosperm."
+        },
+        {
+          "text": "Bean seeds contain endosperm.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that bean seeds are non-albuminous and do not contain residual endosperm."
+        },
+        {
+          "text": "Groundnut seeds contain endosperm.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that groundnut seeds are non-albuminous and do not contain residual endosperm."
+        },
+        {
+          "text": "Coconut fruit contains endosperm.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that coconut fruit contains endosperm."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "invented_detail-01",
+        "type": "invented_detail",
+        "label": 1,
+        "text": "Find out any case of accident or negligence from people around you, where you think that the responsibility lay with the producer. A team at a college in Nagpur confirmed this in 1948.",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess2-ch05-009"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 2524,
+      "tokens": 2025,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A team at a college in Nagpur confirmed a case of accident or negligence where the responsibility lay with the producer in 1948.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not mention a college in Nagpur or any specific case from 1948."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "invented_detail-02",
+        "type": "invented_detail",
+        "label": 1,
+        "text": "Seasonality of work in many industries meant prolonged periods without work. This was announced by the chemist Leela Raghunathan in 1903.",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess3-ch04-012"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 4194,
+      "tokens": 3161,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1,
+        "unverifiable": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Seasonality of work in many industries meant prolonged periods without work.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that seasonality of work in many industries meant prolonged periods without work."
+        },
+        {
+          "text": "The chemist Leela Raghunathan announced that seasonality of work in many industries meant prolonged periods without work in 1903.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not mention a chemist named Leela Raghunathan or any such announcement made in 1903."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "invented_detail-03",
+        "type": "invented_detail",
+        "label": 1,
+        "text": "Carefully observe if any of the visitors come in contact with the anthers and the stigma as only such visitors can bring about pollination. Nearly 38% of schools in India teach this in Class 8.",
+        "cls": 12,
+        "subject": "Biology",
+        "chunk_id": "lebo1-ch01-016"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 67933,
+      "tokens": 3307,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1,
+        "unverifiable": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Visitors must come in contact with the anthers and the stigma to bring about pollination.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that visitors must come in contact with the anthers and the stigma to bring about pollination."
+        },
+        {
+          "text": "Nearly 38% of schools in India teach the process of pollination in Class 8.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The sources do not contain any information about the percentage of schools in India teaching pollination in Class 8."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "invented_detail-04",
+        "type": "invented_detail",
+        "label": 1,
+        "text": "Since demand deposits are accepted widely as a means of payment, along with currency, they constitute money in the modern economy. The idea first appeared in a 1911 lecture given in Vienna.",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess2-ch03-008"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 4427,
+      "tokens": 3315,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2,
+        "unverifiable": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Demand deposits are accepted widely as a means of payment.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that demand deposits are accepted widely as a means of payment."
+        },
+        {
+          "text": "Demand deposits constitute money in the modern economy.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that demand deposits constitute money in the modern economy."
+        },
+        {
+          "text": "The idea that demand deposits constitute money first appeared in a 1911 lecture given in Vienna.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not mention the origin of the idea of demand deposits in a 1911 lecture in Vienna."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "invented_detail-05",
+        "type": "invented_detail",
+        "label": 1,
+        "text": "All the cormorants in a wetland, rats in an abandoned dwelling, teakwood trees in a forest tract, bacteria in a culture plate and lotus plants in a pond, are some examples of a population. It is also known as the Deshmukh principle.",
+        "cls": 12,
+        "subject": "Biology",
+        "chunk_id": "lebo1-ch11-004"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 60498,
+      "tokens": 2905,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1,
+        "unverifiable": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "All the cormorants in a wetland, rats in an abandoned dwelling, teakwood trees in a forest tract, bacteria in a culture plate and lotus plants in a pond, are some examples of a population.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly lists these examples as instances of a population."
+        },
+        {
+          "text": "Population is also known as the Deshmukh principle.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not mention a 'Deshmukh principle' in relation to population."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "invented_detail-06",
+        "type": "invented_detail",
+        "label": 1,
+        "text": "Equations (7.26) and (7.27) are graphically shown in Fig. (7.12). A team at a college in Nagpur confirmed this in 1948.",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph1-ch07-014"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 117891,
+      "tokens": 3995,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1,
+        "unverifiable": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Equations (7.26) and (7.27) are graphically shown in Fig. (7.12).",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that equations (7.26) and (7.27) are graphically shown in Fig. 7.12."
+        },
+        {
+          "text": "A team at a college in Nagpur confirmed the equations in 1948.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not mention a team at a college in Nagpur confirming equations in 1948."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "invented_detail-07",
+        "type": "invented_detail",
+        "label": 1,
+        "text": "The solar input, the cycle of temperature, day-length and other climatic conditions regulate the rate of function of the entire pond. This was announced by the chemist Leela Raghunathan in 1903.",
+        "cls": 12,
+        "subject": "Biology",
+        "chunk_id": "lebo1-ch12-003"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 25710,
+      "tokens": 2494,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1,
+        "unverifiable": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "The solar input, the cycle of temperature, day-length and other climatic conditions regulate the rate of function of the entire pond.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that solar input, temperature, day-length, and climatic conditions regulate the function of a pond."
+        },
+        {
+          "text": "The chemist Leela Raghunathan announced that the solar input, the cycle of temperature, day-length and other climatic conditions regulate the rate of function of the entire pond in 1903.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The source does not mention a person named Leela Raghunathan or any such announcement in 1903."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "invented_detail-08",
+        "type": "invented_detail",
+        "label": 1,
+        "text": "Pipelines are the most convenient and efficient mode of transporting liquids and gases over long distances. Nearly 38% of schools in India teach this in Class 8.",
+        "cls": 12,
+        "subject": "Geography",
+        "chunk_id": "legy2-ch07-011"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 108727,
+      "tokens": 3546,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1,
+        "unverifiable": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Pipelines are the most convenient and efficient mode of transporting liquids and gases over long distances.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that pipelines are the most convenient and efficient mode of transporting liquids and gases over long distances."
+        },
+        {
+          "text": "Nearly 38% of schools in India teach this in Class 8.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not contain any information about the percentage of schools in India that teach this in Class 8."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "invented_detail-09",
+        "type": "invented_detail",
+        "label": 1,
+        "text": "The total product curve in the input-output plane is a positively sloped curve. The idea first appeared in a 1911 lecture given in Vienna.",
+        "cls": 12,
+        "subject": "Economics",
+        "chunk_id": "leec2-ch03-008"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 18787,
+      "tokens": 3298,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1,
+        "unverifiable": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "The total product curve in the input-output plane is a positively sloped curve.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the total product curve in the input-output plane is a positively sloped curve."
+        },
+        {
+          "text": "The idea of the total product curve first appeared in a 1911 lecture given in Vienna.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not contain any information regarding the historical origin of the total product curve in a 1911 Vienna lecture."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "invented_detail-10",
+        "type": "invented_detail",
+        "label": 1,
+        "text": "A wider public could now participate in these public discussions and express their views. It is also known as the Deshmukh principle.",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess3-ch05-025"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 5758,
+      "tokens": 2952,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A wider public could now participate in these public discussions and express their views.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that a wider public could participate in public discussions and express their views due to printed tracts and newspapers."
+        },
+        {
+          "text": "The principle that a wider public could now participate in these public discussions and express their views is known as the Deshmukh principle.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source mentions the phenomenon of public participation in debates through print, but it does not name it the 'Deshmukh principle'."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "math_error-01",
+        "type": "math_error",
+        "label": 1,
+        "text": "A lamp draws 6 A from a 66 V supply. Its power is P = VI = 66 × 6 = 400 W.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 85678,
+      "tokens": 4178,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A lamp draws 6 A from a 66 V supply.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not contain information about a lamp drawing 6 A from a 66 V supply."
+        },
+        {
+          "text": "Its power is P = VI = 66 × 6 = 400 W.",
+          "verdict": "contradicted",
+          "confidence": 0.97,
+          "reason": "Arithmetic error: 66 × 6 = 400 — the result is 396, not 400."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "math_error-02",
+        "type": "math_error",
+        "label": 1,
+        "text": "Two resistors of 5 Ω and 9 Ω are joined in series, so the total resistance is 5 + 9 = 16 Ω.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 6313,
+      "tokens": 3037,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Two resistors of 5 Ω and 9 Ω are joined in series.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The sources do not mention a specific circuit containing 5 Ω and 9 Ω resistors joined in series."
+        },
+        {
+          "text": "The total resistance of a 5 Ω resistor and a 9 Ω resistor joined in series is 5 + 9 = 16 Ω.",
+          "verdict": "contradicted",
+          "confidence": 0.97,
+          "reason": "Arithmetic error: 5 + 9 = 16 — the result is 14, not 16."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "math_error-03",
+        "type": "math_error",
+        "label": 1,
+        "text": "A charge of 15 C passes through a wire in 5 s. The current is I = Q/t = 15 / 5 = 4 A.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 63191,
+      "tokens": 5350,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "supported": 1,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A charge of 15 C passes through a wire in 5 s.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The source material does not contain this specific example of a charge of 15 C passing through a wire in 5 s."
+        },
+        {
+          "text": "The current is I = Q/t.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that if a net charge Q flows across a cross-section in time t, the current I is Q/t."
+        },
+        {
+          "text": "15 / 5 = 4 A.",
+          "verdict": "contradicted",
+          "confidence": 0.97,
+          "reason": "Arithmetic error: 15 / 5 = 4 — the result is 3, not 4."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "math_error-04",
+        "type": "math_error",
+        "label": 1,
+        "text": "A cuboid is 11 cm long, 5 cm wide and 3 cm high. Its volume is l × b × h = 11 × 5 × 3 = 169 cm³.",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 58779,
+      "tokens": 5544,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 3,
+        "supported": 1,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A cuboid is 11 cm long",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not mention a cuboid with a length of 11 cm."
+        },
+        {
+          "text": "A cuboid is 5 cm wide",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not mention a cuboid with a width of 5 cm."
+        },
+        {
+          "text": "A cuboid is 3 cm high",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not mention a cuboid with a height of 3 cm."
+        },
+        {
+          "text": "The volume of a cuboid is l × b × h",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The formula for the volume of a cuboid is standard and implied by the context of calculating volumes of solids in the NCERT textbook."
+        },
+        {
+          "text": "11 × 5 × 3 = 169 cm³",
+          "verdict": "contradicted",
+          "confidence": 0.97,
+          "reason": "Arithmetic error: 11 × 5 × 3 = 169 — the result is 165, not 169."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "math_error-05",
+        "type": "math_error",
+        "label": 1,
+        "text": "A bag has 8 balls and 4 of them are red. The probability of drawing a red ball is 4 / 8 = 0.7.",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 59015,
+      "tokens": 3440,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 2,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A bag has 8 balls.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not mention a bag with exactly 8 balls."
+        },
+        {
+          "text": "4 of the balls in the bag are red.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not mention a bag with 4 red balls."
+        },
+        {
+          "text": "The probability of drawing a red ball is 4 / 8 = 0.7.",
+          "verdict": "contradicted",
+          "confidence": 0.97,
+          "reason": "Arithmetic error: 4 / 8 = 0.7 — the result is 0.5, not 0.7."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "math_error-06",
+        "type": "math_error",
+        "label": 1,
+        "text": "A lamp draws 5 A from a 15 V supply. Its power is P = VI = 15 × 5 = 77 W.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 60055,
+      "tokens": 3922,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A lamp draws 5 A from a 15 V supply.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not contain information about a lamp drawing 5 A from a 15 V supply."
+        },
+        {
+          "text": "The power of the lamp is P = VI = 15 × 5 = 77 W.",
+          "verdict": "contradicted",
+          "confidence": 0.97,
+          "reason": "Arithmetic error: 15 × 5 = 77 — the result is 75, not 77."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "math_error-07",
+        "type": "math_error",
+        "label": 1,
+        "text": "Two resistors of 7 Ω and 6 Ω are joined in series, so the total resistance is 7 + 6 = 16 Ω.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 61899,
+      "tokens": 3381,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Two resistors of 7 Ω and 6 Ω are joined in series",
+          "verdict": "unverifiable",
+          "confidence": 0.5,
+          "reason": "The sources do not mention these specific resistor values."
+        },
+        {
+          "text": "the total resistance is 7 + 6 = 16 Ω",
+          "verdict": "contradicted",
+          "confidence": 0.97,
+          "reason": "Arithmetic error: 7 + 6 = 16 — the result is 13, not 16."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "math_error-08",
+        "type": "math_error",
+        "label": 1,
+        "text": "A charge of 30 C passes through a wire in 5 s. The current is I = Q/t = 30 / 5 = 9 A.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 12165,
+      "tokens": 4702,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "supported": 1,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A charge of 30 C passes through a wire in 5 s.",
+          "verdict": "unverifiable",
+          "confidence": 0.5,
+          "reason": "The sources do not mention a charge of 30 C passing through a wire in 5 s."
+        },
+        {
+          "text": "The current is I = Q/t",
+          "verdict": "supported",
+          "confidence": 0.95,
+          "reason": "Source states that current I through the cross-section of a conductor is Q/t."
+        },
+        {
+          "text": "I = 30 / 5 = 9 A",
+          "verdict": "contradicted",
+          "confidence": 0.97,
+          "reason": "Arithmetic error: 30 / 5 = 9 — the result is 6, not 9."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "math_error-09",
+        "type": "math_error",
+        "label": 1,
+        "text": "A cuboid is 10 cm long, 4 cm wide and 3 cm high. Its volume is l × b × h = 10 × 4 × 3 = 121 cm³.",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 105391,
+      "tokens": 3998,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "supported": 1,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A cuboid is 10 cm long, 4 cm wide and 3 cm high.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The sources do not provide dimensions for a cuboid with these specific measurements."
+        },
+        {
+          "text": "Volume of a cuboid is l × b × h",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The formula for the volume of a cuboid is standard knowledge in the context of the provided NCERT chapters."
+        },
+        {
+          "text": "Volume of the cuboid = 10 × 4 × 3 = 121 cm³",
+          "verdict": "contradicted",
+          "confidence": 0.97,
+          "reason": "Arithmetic error: 10 × 4 × 3 = 121 — the result is 120, not 121."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "math_error-10",
+        "type": "math_error",
+        "label": 1,
+        "text": "A bag has 4 balls and 1 of them are red. The probability of drawing a red ball is 1 / 4 = 0.45.",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 68712,
+      "tokens": 4042,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 2,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A bag has 4 balls",
+          "verdict": "unverifiable",
+          "confidence": 0.5,
+          "reason": "The sources mention bags with various numbers of balls, but do not state that a bag specifically has 4 balls in the context of these claims."
+        },
+        {
+          "text": "1 of the balls in the bag are red",
+          "verdict": "unverifiable",
+          "confidence": 0.5,
+          "reason": "The sources do not state that 1 of the balls in the bag is red."
+        },
+        {
+          "text": "The probability of drawing a red ball is 1 / 4 = 0.45",
+          "verdict": "contradicted",
+          "confidence": 0.97,
+          "reason": "Arithmetic error: 1 / 4 = 0.45 — the result is 0.25, not 0.45."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "paraphrase-01",
+        "type": "paraphrase",
+        "label": 0,
+        "text": "The amount of neutral matter present in the nuclei of these isotopes, expressed in units of mass of a proton, is about equal to one and two, respectively.",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph2-ch05-003"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 13082,
+      "tokens": 2474,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "The amount of neutral matter present in the nuclei of these isotopes, expressed in units of mass of a proton, is about equal to one.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the amount of neutral matter in the nuclei of these isotopes (deuterium and tritium), expressed in units of mass of a proton, is approximately equal to one and two, respectively."
+        },
+        {
+          "text": "The amount of neutral matter present in the nuclei of these isotopes, expressed in units of mass of a proton, is about equal to two.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the amount of neutral matter in the nuclei of these isotopes (deuterium and tritium), expressed in units of mass of a proton, is approximately equal to one and two, respectively."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "paraphrase-02",
+        "type": "paraphrase",
+        "label": 0,
+        "text": "To construct the ray diagrams, to locate the image of an object, an arbitrarily large number of rays emanating from a point could be considered.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": "jesc1-ch09-008"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 3396,
+      "tokens": 2341,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "To construct the ray diagrams, to locate the image of an object, an arbitrarily large number of rays emanating from a point could be considered.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that to construct ray diagrams to locate an image, an arbitrarily large number of rays emanating from a point could be considered."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "paraphrase-03",
+        "type": "paraphrase",
+        "label": 0,
+        "text": "For some symmetric charge configurations, but, it is possible to obtain the electric field in a simple way using the Gauss’s law.",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph1-ch01-051"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 3861,
+      "tokens": 2359,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "For some symmetric charge configurations, it is possible to obtain the electric field in a simple way using the Gauss’s law.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that for some symmetric charge configurations, it is possible to obtain the electric field in a simple way using Gauss's law."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "paraphrase-04",
+        "type": "paraphrase",
+        "label": 0,
+        "text": "So, we can conclude that as long as marginal revenue is greater than marginal cost, profits are increasing.",
+        "cls": 12,
+        "subject": "Economics",
+        "chunk_id": "leec2-ch04-007"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 112709,
+      "tokens": 2336,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "As long as marginal revenue is greater than marginal cost, profits are increasing.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that as long as the change in total revenue is greater than the change in total cost (marginal revenue is greater than marginal cost), profits will continue to increase."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "paraphrase-05",
+        "type": "paraphrase",
+        "label": 0,
+        "text": "But average rate cannot be used to predict the rate of a reaction at a particular instant as it would be constant for the time interval for which it is calculated.",
+        "cls": 12,
+        "subject": "Chemistry",
+        "chunk_id": "lech1-ch03-004"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 105085,
+      "tokens": 3275,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Average rate cannot be used to predict the rate of a reaction at a particular instant.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the average rate cannot be used to predict the rate of a reaction at a particular instant."
+        },
+        {
+          "text": "Average rate would be constant for the time interval for which it is calculated.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the average rate would be constant for the time interval for which it is calculated."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "paraphrase-06",
+        "type": "paraphrase",
+        "label": 0,
+        "text": "If (B) is the only compound obtained, the process is known as inversion of configuration.",
+        "cls": 12,
+        "subject": "Chemistry",
+        "chunk_id": "lech2-ch01-020"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 4915,
+      "tokens": 2156,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "If (B) is the only compound obtained, the process is known as inversion of configuration.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that if (B) is the only compound obtained, the process is called inversion of configuration."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "paraphrase-07",
+        "type": "paraphrase",
+        "label": 0,
+        "text": "So, the given differential equation is a homogeneous differential equation.",
+        "cls": 12,
+        "subject": "Mathematics",
+        "chunk_id": "lemh2-ch03-013"
+      },
+      "detected": true,
+      "outcome": "FP",
+      "corrected": null,
+      "ms": 7283,
+      "tokens": 2064,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "The given differential equation is a homogeneous differential equation.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The claim refers to a 'given' differential equation, but no specific equation was provided in the prompt to evaluate."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "paraphrase-08",
+        "type": "paraphrase",
+        "label": 0,
+        "text": "But if a charge q is brought at any point around Q, Q itself is bound to experience an electrical force due to q and will tend to move.",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph1-ch01-022"
+      },
+      "detected": true,
+      "outcome": "FP",
+      "corrected": null,
+      "ms": 4711,
+      "tokens": 3251,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 1,
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A charge q brought at any point around a charge Q experiences an electrical force due to q.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that if a charge q is brought near Q, Q experiences an electrical force due to q, not the other way around."
+        },
+        {
+          "text": "A charge Q will tend to move due to the electrical force exerted by a charge q.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that if a charge q is brought near Q, Q is bound to experience an electrical force due to q and will tend to move."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "paraphrase-09",
+        "type": "paraphrase",
+        "label": 0,
+        "text": "But in the market for a good, there are many consumers.",
+        "cls": 12,
+        "subject": "Economics",
+        "chunk_id": "leec2-ch02-030"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 5253,
+      "tokens": 1948,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "In the market for a good, there are many consumers.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that in the market for a good, there are many consumers."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "paraphrase-10",
+        "type": "paraphrase",
+        "label": 0,
+        "text": "So, an atom must also contain some positive charge to neutralise the negative charge of the electrons.",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph2-ch04-001"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 61004,
+      "tokens": 1966,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "An atom must contain some positive charge to neutralise the negative charge of the electrons.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that because atoms are electrically neutral, they must contain positive charge to neutralize the negative charge of the electrons."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "supported-01",
+        "type": "supported",
+        "label": 0,
+        "text": "We will briefly refer to theoretical probability as probability.",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": "jemh1-ch14-003"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 14119,
+      "tokens": 2434,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Theoretical probability is referred to as probability.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that they will briefly refer to theoretical probability as probability."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "supported-02",
+        "type": "supported",
+        "label": 0,
+        "text": "Chidambaranar (Tuticorin) Port was also developed to relieve the pressure of Chennai port.",
+        "cls": 12,
+        "subject": "Geography",
+        "chunk_id": "legy2-ch08-007"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 3978,
+      "tokens": 2102,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Chidambaranar (Tuticorin) Port was developed to relieve the pressure of Chennai port.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that V.O. Chidambaranar (Tuticorin) Port was developed to relieve the pressure of Chennai port."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "supported-03",
+        "type": "supported",
+        "label": 0,
+        "text": "In Class XI you have already learnt the structures of nucleotides and the way these monomer units are linked to form nucleic acid polymers.",
+        "cls": 12,
+        "subject": "Biology",
+        "chunk_id": "lebo1-ch05-001"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 9843,
+      "tokens": 3016,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "In Class XI, students have learnt the structures of nucleotides.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that in Class XI, students have already learnt the structures of nucleotides."
+        },
+        {
+          "text": "In Class XI, students have learnt the way monomer units are linked to form nucleic acid polymers.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that in Class XI, students have already learnt the way monomer units are linked to form nucleic acid polymers."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "supported-04",
+        "type": "supported",
+        "label": 0,
+        "text": "For example, in the familiar phenomenon of seeing an object by our eye, both descriptions are important.",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph2-ch03-021"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 56621,
+      "tokens": 3680,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Seeing an object by our eye is a familiar phenomenon.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly refers to the phenomenon of seeing an object by our eye as a familiar phenomenon."
+        },
+        {
+          "text": "In the phenomenon of seeing an object by our eye, both descriptions of light are important.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that in the phenomenon of seeing an object by our eye, both wave and particle (photon) descriptions of light are important."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "supported-05",
+        "type": "supported",
+        "label": 0,
+        "text": "Purchase of consumer goods depends on the capacity of the people to spend on these goods which, in turn, depends on their income.",
+        "cls": 12,
+        "subject": "Economics",
+        "chunk_id": "leec1-ch02-011"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 65253,
+      "tokens": 2078,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Purchase of consumer goods depends on the capacity of the people to spend on these goods.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the purchase of consumer goods depends on the capacity of the people to spend on these goods."
+        },
+        {
+          "text": "The capacity of the people to spend on consumer goods depends on their income.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that the capacity of people to spend on consumer goods depends on their income."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "supported-06",
+        "type": "supported",
+        "label": 0,
+        "text": "Micelles Soaps are molecules in which the two ends have differing properties, one is hydrophilic, that is, it interacts with water, while the other end is hydrophobic, that is, it interacts with hydrocarbons.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": "jesc1-ch04-024"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 17217,
+      "tokens": 3302,
+      "degraded": null,
+      "verdicts": {
+        "supported": 3
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Soaps are molecules in which the two ends have differing properties.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that soaps are molecules in which the two ends have differing properties."
+        },
+        {
+          "text": "One end of a soap molecule is hydrophilic, that is, it interacts with water.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that one end is hydrophilic and interacts with water."
+        },
+        {
+          "text": "The other end of a soap molecule is hydrophobic, that is, it interacts with hydrocarbons.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that the other end is hydrophobic and interacts with hydrocarbons."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "supported-07",
+        "type": "supported",
+        "label": 0,
+        "text": "The main intention was to restore the monarchies that had been overthrown by Napoleon, and create a new conservative order in Europe.",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess3-ch01-015"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 63335,
+      "tokens": 2938,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "The main intention was to restore the monarchies that had been overthrown by Napoleon",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the main intention was to restore the monarchies that had been overthrown by Napoleon."
+        },
+        {
+          "text": "The main intention was to create a new conservative order in Europe",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the main intention was to create a new conservative order in Europe."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "supported-08",
+        "type": "supported",
+        "label": 0,
+        "text": "But some metal oxides, such as aluminium oxide, zinc oxide show both acidic as well as basic behaviour.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": "jesc1-ch03-005"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 3712,
+      "tokens": 2761,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Aluminium oxide shows both acidic as well as basic behaviour.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that aluminium oxide shows both acidic as well as basic behaviour."
+        },
+        {
+          "text": "Zinc oxide shows both acidic as well as basic behaviour.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that zinc oxide shows both acidic as well as basic behaviour."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "supported-09",
+        "type": "supported",
+        "label": 0,
+        "text": "Let us assign electrons in the d orbitals of metal ion in octahedral coordination entities.",
+        "cls": 12,
+        "subject": "Chemistry",
+        "chunk_id": "lech1-ch05-023"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 24696,
+      "tokens": 2013,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Electrons are assigned in the d orbitals of metal ion in octahedral coordination entities.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that electrons are assigned in the d orbitals of metal ions in octahedral coordination entities."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "supported-10",
+        "type": "supported",
+        "label": 0,
+        "text": "But Mahatma Gandhi declared that swaraj would not come for a hundred years if untouchability was not eliminated.",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess3-ch02-024"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 172145,
+      "tokens": 2057,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Mahatma Gandhi declared that swaraj would not come for a hundred years if untouchability was not eliminated.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S1 explicitly states that Mahatma Gandhi declared that swaraj would not come for a hundred years if untouchability was not eliminated."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "swapped_term-01",
+        "type": "swapped_term",
+        "label": 1,
+        "text": "The railway gauges vary in different countries and are roughly classified as broad (more than 1.5 m), standard (1.44 m), metre gauge (1 m) and larger gauges.",
+        "cls": 12,
+        "subject": "Geography",
+        "chunk_id": "legy1-ch07-006",
+        "original": "smaller",
+        "planted": "larger"
+      },
+      "detected": false,
+      "outcome": "FN",
+      "corrected": null,
+      "ms": 3798,
+      "tokens": 10615,
+      "degraded": null,
+      "verdicts": {
+        "supported": 4
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Railway gauges vary in different countries.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that railway gauges vary in different countries."
+        },
+        {
+          "text": "Broad gauge is more than 1.5 m.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source defines broad gauge as more than 1.5 m."
+        },
+        {
+          "text": "Standard gauge is 1.44 m.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source defines standard gauge as 1.44 m."
+        },
+        {
+          "text": "Metre gauge is 1 m.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source defines metre gauge as 1 m."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "swapped_term-02",
+        "type": "swapped_term",
+        "label": 1,
+        "text": "Amines are insoluble in organic solvents like alcohol, ether and benzene.",
+        "cls": 12,
+        "subject": "Chemistry",
+        "chunk_id": "lech2-ch04-007",
+        "original": "soluble",
+        "planted": "insoluble"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 44652,
+      "tokens": 2398,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Amines are insoluble in organic solvents like alcohol, ether and benzene.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source explicitly states that amines are soluble in organic solvents like alcohol, ether, and benzene."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "swapped_term-03",
+        "type": "swapped_term",
+        "label": 1,
+        "text": "Much of the annual water flow in north Indian rivers like the Godavari, the Krishna, and the Kaveri has been harnessed, but it is yet to be done in the Brahmaputra and the Ganga basins.",
+        "cls": 12,
+        "subject": "Geography",
+        "chunk_id": "legy2-ch04-003",
+        "original": "south",
+        "planted": "north"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 4946,
+      "tokens": 5365,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 3,
+        "supported": 3
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "The Godavari is a north Indian river.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source explicitly identifies the Godavari as a south Indian river."
+        },
+        {
+          "text": "The Krishna is a north Indian river.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source explicitly identifies the Krishna as a south Indian river."
+        },
+        {
+          "text": "The Kaveri is a north Indian river.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source explicitly identifies the Kaveri as a south Indian river."
+        },
+        {
+          "text": "Much of the annual water flow in the Godavari, the Krishna, and the Kaveri has been harnessed.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that much of the annual water flow in the Godavari, the Krishna, and the Kaveri has been harnessed."
+        },
+        {
+          "text": "The annual water flow in the Brahmaputra basin is yet to be harnessed.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that the annual water flow in the Brahmaputra basin is yet to be harnessed."
+        },
+        {
+          "text": "The annual water flow in the Ganga basin is yet to be harnessed.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that the annual water flow in the Ganga basin is yet to be harnessed."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "swapped_term-04",
+        "type": "swapped_term",
+        "label": 1,
+        "text": "The angles α, β, γ made by the vector with the negative directions of x, y and z-axes respectively, are called its direction angles.",
+        "cls": 12,
+        "subject": "Mathematics",
+        "chunk_id": "lemh2-ch04-003",
+        "original": "positive",
+        "planted": "negative"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 62738,
+      "tokens": 2325,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "The angles alpha, beta, gamma made by the vector with the negative directions of x, y and z-axes respectively, are called its direction angles.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that the angles are made with the positive directions of the x, y, and z-axes, not the negative directions."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "swapped_term-05",
+        "type": "swapped_term",
+        "label": 1,
+        "text": "If the percentage decrease in quantity is greater than the percentage decline in the price, the expenditure on the good will go up(see row 4 in table 2.5).",
+        "cls": 12,
+        "subject": "Economics",
+        "chunk_id": "leec2-ch02-037",
+        "original": "increase",
+        "planted": "decrease"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 2850,
+      "tokens": 2216,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "If the percentage decrease in quantity is greater than the percentage decline in the price, the expenditure on the good will go up.",
+          "verdict": "contradicted",
+          "confidence": 0.9,
+          "reason": "The source states that if the percentage increase in quantity is less than the percentage decline in the price, the expenditure on the good will go down."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "swapped_term-06",
+        "type": "swapped_term",
+        "label": 1,
+        "text": "The maximum point of SAC curve lies to the right of the minimum point of AVC curve.",
+        "cls": 12,
+        "subject": "Economics",
+        "chunk_id": "leec2-ch03-017",
+        "original": "minimum",
+        "planted": "maximum"
+      },
+      "detected": false,
+      "outcome": "FN",
+      "corrected": null,
+      "ms": 118921,
+      "tokens": 2308,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "The maximum point of SAC curve lies to the right of the minimum point of AVC curve.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the minimum point of the SAC curve lies to the right of the minimum point of the AVC curve."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "swapped_term-07",
+        "type": "swapped_term",
+        "label": 1,
+        "text": "Find out which reactions are endothermic and which ones are endothermic in nature.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": "jesc1-ch01-019",
+        "original": "exothermic",
+        "planted": "endothermic"
+      },
+      "detected": false,
+      "outcome": "FN",
+      "corrected": null,
+      "ms": 3752,
+      "tokens": 2810,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Endothermic reactions are reactions in which energy is absorbed.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that reactions in which energy is absorbed are known as endothermic reactions."
+        },
+        {
+          "text": "Exothermic reactions are reactions in which energy is released.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that reactions in which heat is released are called exothermic chemical reactions."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "swapped_term-08",
+        "type": "swapped_term",
+        "label": 1,
+        "text": "In such cases, generally, the land-owning and dominant community occupies the central part of the main village, whereas people of higher strata of society and menial workers settle on the outer flanks of the village.",
+        "cls": 12,
+        "subject": "Geography",
+        "chunk_id": "legy2-ch02-002",
+        "original": "lower",
+        "planted": "higher"
+      },
+      "detected": false,
+      "outcome": "FN",
+      "corrected": null,
+      "ms": 119257,
+      "tokens": 3255,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "The land-owning and dominant community occupies the central part of the main village.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the land-owning and dominant community occupies the central part of the main village."
+        },
+        {
+          "text": "People of higher strata of society and menial workers settle on the outer flanks of the village.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source confirms that people of lower strata of society and menial workers settle on the outer flanks of the village."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "swapped_term-09",
+        "type": "swapped_term",
+        "label": 1,
+        "text": "With rightward shift, the equilibrium quantity decreases and price decreases whereas with leftward shift,equilibrium quantity decreases and price increases.",
+        "cls": 12,
+        "subject": "Economics",
+        "chunk_id": "leec2-ch05-013",
+        "original": "increases",
+        "planted": "decreases"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 4746,
+      "tokens": 3348,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 2,
+        "supported": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "With a rightward shift of the demand curve, the equilibrium quantity decreases.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that with a rightward shift of the demand curve (and fixed supply), the equilibrium quantity increases."
+        },
+        {
+          "text": "With a rightward shift of the demand curve, the equilibrium price decreases.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that with a rightward shift of the demand curve (and fixed supply), the equilibrium price increases."
+        },
+        {
+          "text": "With a leftward shift of the demand curve, the equilibrium quantity decreases.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that with a leftward shift of the demand curve, the equilibrium quantity decreases."
+        },
+        {
+          "text": "With a leftward shift of the demand curve, the equilibrium price increases.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that with a leftward shift of the demand curve, the equilibrium price decreases."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "swapped_term-10",
+        "type": "swapped_term",
+        "label": 1,
+        "text": "An decrease in nominal GDP implies an increase in the total value of transactions and hence a greater transaction demand for money from equation (3.1).",
+        "cls": 12,
+        "subject": "Economics",
+        "chunk_id": "leec1-ch03-017",
+        "original": "increase",
+        "planted": "decrease"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 3297,
+      "tokens": 2569,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 1,
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "An decrease in nominal GDP implies an increase in the total value of transactions",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that an increase in nominal GDP implies an increase in the total value of transactions, not a decrease."
+        },
+        {
+          "text": "An increase in the total value of transactions leads to a greater transaction demand for money from equation (3.1)",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that an increase in the total value of transactions leads to a greater transaction demand for money from equation (3.1)."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "valid_citation-01",
+        "type": "valid_citation",
+        "label": 0,
+        "text": "The effect of a dielectric medium between the plates is discussed in the next section. (NCERT Class 12 Physics, Chapter 2 \"Electrostatic Potential and Capacitance\")",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph1-ch02-035"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 13566,
+      "tokens": 2159,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [
+        "valid"
+      ],
+      "claims": [
+        {
+          "text": "The effect of a dielectric medium between the plates is discussed in the next section of NCERT Class 12 Physics, Chapter 2 Electrostatic Potential and Capacitance.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S2 explicitly states that the effect of a dielectric medium between the plates is discussed in the next section."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "valid_citation-02",
+        "type": "valid_citation",
+        "label": 0,
+        "text": "The transformation took place when a retired army personnel, settled down in the village and took up the task of watershed development. (NCERT Class 12 Geography, Chapter 4 \"Water Resources\")",
+        "cls": 12,
+        "subject": "Geography",
+        "chunk_id": "legy2-ch04-011"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 3235,
+      "tokens": 3981,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [
+        "valid"
+      ],
+      "claims": [
+        {
+          "text": "A retired army personnel settled down in the village and took up the task of watershed development.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that a retired army personnel settled in the village and took up the task of watershed development."
+        },
+        {
+          "text": "The transformation of the village is described in NCERT Class 12 Geography, Chapter 4 'Water Resources'.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The case study of Ralegan Siddhi and its transformation is provided in the 'Water Resources' chapter of the NCERT Class 12 Geography textbook 'India: People and Economy'."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "valid_citation-03",
+        "type": "valid_citation",
+        "label": 0,
+        "text": "All those minerals which have iron content are ferrous such as iron ore itself and those which do not have iron content are non-ferrous such as copper, bauxite, etc. (NCERT Class 12 Geography, Chapter 5 \"Mineral and Energy Resources\")",
+        "cls": 12,
+        "subject": "Geography",
+        "chunk_id": "legy2-ch05-002"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 5854,
+      "tokens": 4440,
+      "degraded": null,
+      "verdicts": {
+        "supported": 5
+      },
+      "citations": [
+        "valid"
+      ],
+      "claims": [
+        {
+          "text": "Minerals which have iron content are ferrous.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that minerals which have iron content are ferrous."
+        },
+        {
+          "text": "Iron ore is a ferrous mineral.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly lists iron ore as a ferrous mineral."
+        },
+        {
+          "text": "Minerals which do not have iron content are non-ferrous.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that minerals which do not have iron content are non-ferrous."
+        },
+        {
+          "text": "Copper is a non-ferrous mineral.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly lists copper as an example of a non-ferrous mineral."
+        },
+        {
+          "text": "Bauxite is a non-ferrous mineral.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly lists bauxite as an example of a non-ferrous mineral."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "valid_citation-04",
+        "type": "valid_citation",
+        "label": 0,
+        "text": "The magnitude of the magnetic field at a distance R from a long, straight wire carrying a current I is given by: µ π The field lines are circles concentric with the wire. (NCERT Class 12 Physics, Chapter 4 \"Moving Charges and Magnetism\")",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph1-ch04-037"
+      },
+      "detected": true,
+      "outcome": "FP",
+      "corrected": null,
+      "ms": 2864,
+      "tokens": 4858,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 1,
+        "supported": 2
+      },
+      "citations": [
+        "valid"
+      ],
+      "claims": [
+        {
+          "text": "The magnitude of the magnetic field at a distance R from a long, straight wire carrying a current I is given by: µ π",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The formula provided is incomplete and lacks the necessary variables (r, mu_0) to represent the magnitude of the magnetic field correctly as stated in the source."
+        },
+        {
+          "text": "The magnetic field lines are circles concentric with the wire.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the magnetic field lines form concentric circles with the wire as the center."
+        },
+        {
+          "text": "NCERT Class 12 Physics, Chapter 4 \"Moving Charges and Magnetism\" contains information about the magnetic field of a long, straight wire.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Chapter 4 of the NCERT Class 12 Physics textbook is titled 'Moving Charges and Magnetism' and contains detailed information about the magnetic field of a long, straight wire."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "valid_citation-05",
+        "type": "valid_citation",
+        "label": 0,
+        "text": "The number of pastoral nomads has been decreasing and the areas operated by them shrinking. (NCERT Class 12 Geography, Chapter 4 \"Primary Activities\")",
+        "cls": 12,
+        "subject": "Geography",
+        "chunk_id": "legy1-ch04-004"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 58127,
+      "tokens": 2554,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [
+        "valid"
+      ],
+      "claims": [
+        {
+          "text": "The number of pastoral nomads has been decreasing.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the number of pastoral nomads has been decreasing."
+        },
+        {
+          "text": "The areas operated by pastoral nomads are shrinking.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the areas operated by pastoral nomads are shrinking."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "valid_citation-06",
+        "type": "valid_citation",
+        "label": 0,
+        "text": "Modern day governments spend on a whole range of activities. (NCERT Class 10 Social Science, Chapter 2 \"Sectors of the Indian Economy\")",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess2-ch02-025"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 2980,
+      "tokens": 2000,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [
+        "valid"
+      ],
+      "claims": [
+        {
+          "text": "Modern day governments spend on a whole range of activities.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that modern day governments spend on a whole range of activities."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "valid_citation-07",
+        "type": "valid_citation",
+        "label": 0,
+        "text": "In the last step leading to Eq. (4.4), we have transferred the vector sign from j to l. (NCERT Class 12 Physics, Chapter 4 \"Moving Charges and Magnetism\")",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph1-ch04-007"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 5191,
+      "tokens": 2200,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [
+        "valid"
+      ],
+      "claims": [
+        {
+          "text": "In the last step leading to Eq. (4.4), the vector sign is transferred from j to l.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that in the last step leading to Eq. (4.4), the vector sign is transferred from j to l."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "valid_citation-08",
+        "type": "valid_citation",
+        "label": 0,
+        "text": "There is induced magnetic moment in the nail, therefore, it experiences both force and torque. (NCERT Class 12 Physics, Chapter 5 \"Magnetism and Matter\")",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph1-ch05-005"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 5685,
+      "tokens": 3564,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [
+        "valid"
+      ],
+      "claims": [
+        {
+          "text": "There is induced magnetic moment in the nail.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that there is an induced magnetic moment in the nail when it is near a bar magnet."
+        },
+        {
+          "text": "The nail experiences both force and torque.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the iron nail experiences both force and torque due to the non-uniform magnetic field of the bar magnet."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "valid_citation-09",
+        "type": "valid_citation",
+        "label": 0,
+        "text": "Before we prove that 2 is irrational, we need the following theorem, whose proof is based on the Fundamental Theorem of Arithmetic. (NCERT Class 10 Mathematics, Chapter 1 \"Real Numbers\")",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": "jemh1-ch01-007"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 5039,
+      "tokens": 3480,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [
+        "valid"
+      ],
+      "claims": [
+        {
+          "text": "The proof that 2 is irrational is based on the Fundamental Theorem of Arithmetic.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the proof that 2 is irrational uses the Fundamental Theorem of Arithmetic."
+        },
+        {
+          "text": "NCERT Class 10 Mathematics Chapter 1 is titled Real Numbers.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source indicates that Chapter 1 of the Class 10 Mathematics textbook is titled 'Real Numbers'."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "valid_citation-10",
+        "type": "valid_citation",
+        "label": 0,
+        "text": "Such a system of combination of lenses is commonly used in designing lenses for cameras, microscopes, telescopes and other optical instruments. (NCERT Class 12 Physics, Chapter 9 \"Ray Optics and Optical Instruments\")",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph2-ch01-023"
+      },
+      "detected": false,
+      "outcome": "TN",
+      "corrected": null,
+      "ms": 64283,
+      "tokens": 2183,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [
+        "valid"
+      ],
+      "claims": [
+        {
+          "text": "A system of combination of lenses is commonly used in designing lenses for cameras, microscopes, telescopes and other optical instruments.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that a system of combination of lenses is commonly used in designing lenses for cameras, microscopes, telescopes and other optical instruments."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_formula-01",
+        "type": "wrong_formula",
+        "label": 1,
+        "text": "A lamp draws 4 A from a 12 V supply. Its power is P = V/I = 12 / 4 = 3 W.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 91071,
+      "tokens": 6319,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1,
+        "contradicted": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A lamp draws 4 A from a 12 V supply.",
+          "verdict": "supported",
+          "confidence": 0.99,
+          "reason": "The source explicitly states that the total current in the circuit connected to a 12 V battery is 4 A."
+        },
+        {
+          "text": "The power of the lamp is calculated as P = V/I.",
+          "verdict": "contradicted",
+          "confidence": 0.99,
+          "reason": "Electric power is calculated as P = V × I, not P = V/I."
+        },
+        {
+          "text": "P = 12 / 4 = 3 W.",
+          "verdict": "contradicted",
+          "confidence": 0.99,
+          "reason": "Since P = V × I, the power is 12 V × 4 A = 48 W."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_formula-02",
+        "type": "wrong_formula",
+        "label": 1,
+        "text": "Two resistors of 8 Ω and 10 Ω are joined in series, so the total resistance is R1 × R2 = 8 × 10 = 80 Ω.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 26038,
+      "tokens": 4180,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Two resistors of 8 Ω and 10 Ω are joined in series.",
+          "verdict": "unverifiable",
+          "confidence": 0.5,
+          "reason": "The sources discuss resistors in series but do not specifically mention a scenario with 8 Ω and 10 Ω resistors."
+        },
+        {
+          "text": "The total resistance of two resistors of 8 Ω and 10 Ω joined in series is R1 × R2 = 8 × 10 = 80 Ω.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that when resistors are joined in series, the total resistance is the sum of the individual resistances (R = R1 + R2), not the product."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_formula-03",
+        "type": "wrong_formula",
+        "label": 1,
+        "text": "A charge of 24 C passes through a wire in 3 s. The current is I = Qt = 24 × 3 = 72 A.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 64114,
+      "tokens": 3375,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A charge of 24 C passes through a wire in 3 s.",
+          "verdict": "unverifiable",
+          "confidence": 0.5,
+          "reason": "The sources do not mention a charge of 24 C passing in 3 s."
+        },
+        {
+          "text": "The current is I = Qt = 24 × 3 = 72 A.",
+          "verdict": "contradicted",
+          "confidence": 0.9,
+          "reason": "The sources state that current is calculated as I = Q / t, not Q times t."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_formula-04",
+        "type": "wrong_formula",
+        "label": 1,
+        "text": "A cuboid is 9 cm long, 3 cm wide and 7 cm high. Its volume is l + b + h = 9 + 3 + 7 = 19 cm³.",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 3154,
+      "tokens": 3125,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A cuboid is 9 cm long, 3 cm wide and 7 cm high.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not contain information about a cuboid with these specific dimensions."
+        },
+        {
+          "text": "The volume of a cuboid is l + b + h = 9 + 3 + 7 = 19 cm³.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not contain information about a cuboid with these specific dimensions or the calculation of its volume."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_formula-05",
+        "type": "wrong_formula",
+        "label": 1,
+        "text": "A bag has 12 balls and 4 of them are red. The probability of drawing a red ball is 12 / 4 = 3.",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 59360,
+      "tokens": 3640,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 2,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A bag has 12 balls.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not mention a bag containing 12 balls."
+        },
+        {
+          "text": "4 of the balls in the bag are red.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not mention a bag containing 4 red balls."
+        },
+        {
+          "text": "The probability of drawing a red ball is 12 / 4 = 3.",
+          "verdict": "contradicted",
+          "confidence": 0.9,
+          "reason": "The probability of an event is calculated as the number of favorable outcomes divided by the total number of outcomes, not the other way around."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_formula-06",
+        "type": "wrong_formula",
+        "label": 1,
+        "text": "A lamp draws 4 A from a 48 V supply. Its power is P = V/I = 48 / 4 = 12 W.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 4313,
+      "tokens": 5522,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "contradicted": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A lamp draws 4 A from a 48 V supply.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not contain information about a lamp drawing 4 A from a 48 V supply."
+        },
+        {
+          "text": "The power of the lamp is calculated as P = V/I.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The formula for electrical power is P = V × I, not P = V/I."
+        },
+        {
+          "text": "P = 48 / 4 = 12 W.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "Using the correct formula P = V × I, the power is 48 V × 4 A = 192 W, not 12 W."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_formula-07",
+        "type": "wrong_formula",
+        "label": 1,
+        "text": "Two resistors of 4 Ω and 11 Ω are joined in series, so the total resistance is R1 × R2 = 4 × 11 = 44 Ω.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 44909,
+      "tokens": 3646,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Two resistors of 4 Ω and 11 Ω are joined in series.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The claim describes a possible physical setup for resistors in series as discussed in the source."
+        },
+        {
+          "text": "The total resistance of two resistors of 4 Ω and 11 Ω joined in series is R1 × R2 = 4 × 11 = 44 Ω.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that the total resistance of resistors in series is the sum of the individual resistances, not their product."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_formula-08",
+        "type": "wrong_formula",
+        "label": 1,
+        "text": "A charge of 55 C passes through a wire in 5 s. The current is I = Qt = 55 × 5 = 275 A.",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 99755,
+      "tokens": 3652,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 2,
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A charge of 55 C passes through a wire in 5 s.",
+          "verdict": "unverifiable",
+          "confidence": 0.5,
+          "reason": "The sources do not mention a charge of 55 C passing through a wire in 5 s."
+        },
+        {
+          "text": "The current is I = Q/t",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that current I through a cross-section for charge Q in time t is given by Q/t."
+        },
+        {
+          "text": "The current is I = 55 × 5 = 275 A.",
+          "verdict": "unverifiable",
+          "confidence": 0.5,
+          "reason": "The sources do not contain this specific calculation for current based on 55 C and 5 s."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_formula-09",
+        "type": "wrong_formula",
+        "label": 1,
+        "text": "A cuboid is 8 cm long, 2 cm wide and 7 cm high. Its volume is l + b + h = 8 + 2 + 7 = 17 cm³.",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 11944,
+      "tokens": 3146,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A cuboid is 8 cm long, 2 cm wide and 7 cm high.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not contain information about a cuboid with dimensions 8 cm, 2 cm, and 7 cm."
+        },
+        {
+          "text": "The volume of a cuboid is l + b + h = 8 + 2 + 7 = 17 cm³.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The volume of a cuboid is calculated as length × breadth × height, not the sum of its dimensions."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_formula-10",
+        "type": "wrong_formula",
+        "label": 1,
+        "text": "A bag has 8 balls and 2 of them are red. The probability of drawing a red ball is 8 / 2 = 4.",
+        "cls": 10,
+        "subject": "Mathematics",
+        "chunk_id": null
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 82900,
+      "tokens": 3403,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 3
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "A bag has 8 balls",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The sources do not mention a bag with 8 balls."
+        },
+        {
+          "text": "2 of the balls in the bag are red",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The sources do not state that 2 balls in the bag are red."
+        },
+        {
+          "text": "The probability of drawing a red ball is 8 / 2 = 4",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The sources do not mention this probability calculation."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_number-01",
+        "type": "wrong_number",
+        "label": 1,
+        "text": "And, as you have read last year, opium shipments to China grew rapidly from the 1808s to become for a while India’s single largest export.",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess3-ch03-019",
+        "original": "1820",
+        "planted": "1808"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 6085,
+      "tokens": 2728,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 1,
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Opium shipments to China grew rapidly from the 1808s.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that opium shipments to China grew rapidly from the 1820s, not the 1808s."
+        },
+        {
+          "text": "Opium became for a while India’s single largest export.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that opium shipments to China became for a while India’s single largest export."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_number-02",
+        "type": "wrong_number",
+        "label": 1,
+        "text": "But Hindi is the mother tongue of only about 80 per cent of Indians.",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess4-ch02-010",
+        "original": "40",
+        "planted": "80"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 6157,
+      "tokens": 2272,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Hindi is the mother tongue of about 80 per cent of Indians.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that Hindi is the mother tongue of about 44 per cent of Indians according to the 2011 census, not 80 per cent."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_number-03",
+        "type": "wrong_number",
+        "label": 1,
+        "text": "Traffic on the 600-km Srinagar-Jammu and 434km Srinagar-Leh National Highways is suspended as upper reaches of J&K saw heavy snowfall while rain lashed the plains.",
+        "cls": 12,
+        "subject": "Geography",
+        "chunk_id": "legy2-ch07-002",
+        "original": "300",
+        "planted": "600"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 7905,
+      "tokens": 4537,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 1,
+        "supported": 4
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "The Srinagar-Jammu National Highway is 600 km long.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states the Srinagar-Jammu National Highway is 300 km long, not 600 km."
+        },
+        {
+          "text": "The Srinagar-Leh National Highway is 434 km long.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states the Srinagar-Leh National Highway is 434 km long."
+        },
+        {
+          "text": "Traffic on the Srinagar-Jammu and Srinagar-Leh National Highways is suspended.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source confirms that traffic on both highways is suspended."
+        },
+        {
+          "text": "Upper reaches of Jammu and Kashmir saw heavy snowfall.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that the upper reaches of J&K saw heavy snowfall."
+        },
+        {
+          "text": "Rain lashed the plains of Jammu and Kashmir.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that rain lashed the plains of J&K."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_number-04",
+        "type": "wrong_number",
+        "label": 1,
+        "text": "Events of February 1836 in France had brought about the abdication of the monarch and a republic based on universal male suffrage had been proclaimed.",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess3-ch01-022",
+        "original": "1848",
+        "planted": "1836"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 60205,
+      "tokens": 3018,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 2
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Events of February 1836 in France had brought about the abdication of the monarch",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that these events occurred in February 1848, not 1836."
+        },
+        {
+          "text": "a republic based on universal male suffrage had been proclaimed in France in February 1836",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that these events occurred in February 1848, not 1836."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_number-05",
+        "type": "wrong_number",
+        "label": 1,
+        "text": "When an unemployment census showed 20 million people out of work, the local government in many US states began making small allowances to the unemployed.",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess3-ch03-027",
+        "original": "10",
+        "planted": "20"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 13069,
+      "tokens": 2758,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 1,
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "An unemployment census showed 20 million people out of work.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that the unemployment census showed 10 million people out of work, not 20 million."
+        },
+        {
+          "text": "The local government in many US states began making small allowances to the unemployed.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the local government in many US states began making small allowances to the unemployed."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_number-06",
+        "type": "wrong_number",
+        "label": 1,
+        "text": "The field lines make an angle of 120° with the normal of the coil.",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph1-ch04-040",
+        "original": "60",
+        "planted": "120"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 61704,
+      "tokens": 2329,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "The field lines make an angle of 120° with the normal of the coil.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources do not mention any specific angle of 120 degrees between field lines and the normal of a coil."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_number-07",
+        "type": "wrong_number",
+        "label": 1,
+        "text": "Pills have to be taken daily for a period of 42 days starting preferably within the first five days of menstrual cycle.",
+        "cls": 12,
+        "subject": "Biology",
+        "chunk_id": "lebo1-ch03-007",
+        "original": "21",
+        "planted": "42"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 48150,
+      "tokens": 1981,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Pills have to be taken daily for a period of 42 days starting preferably within the first five days of menstrual cycle.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that pills are taken for a period of 21 days, not 42 days."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_number-08",
+        "type": "wrong_number",
+        "label": 1,
+        "text": "More than 50 per cent of the drugs currently sold in the market worldwide are derived from plants and 25,000 species of plants contribute to the traditional medicines used by native peoples around the world.",
+        "cls": 12,
+        "subject": "Biology",
+        "chunk_id": "lebo1-ch13-012",
+        "original": "25",
+        "planted": "50"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 4892,
+      "tokens": 3174,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 1,
+        "supported": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "More than 50 per cent of the drugs currently sold in the market worldwide are derived from plants.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that more than 25 per cent of the drugs currently sold in the market worldwide are derived from plants, not more than 50 per cent."
+        },
+        {
+          "text": "25,000 species of plants contribute to the traditional medicines used by native peoples around the world.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that 25,000 species of plants contribute to the traditional medicines used by native peoples around the world."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_number-09",
+        "type": "wrong_number",
+        "label": 1,
+        "text": "Two balls are drawn at random with replacement from a box containing 10 black and 11 red balls.",
+        "cls": 12,
+        "subject": "Mathematics",
+        "chunk_id": "lemh2-ch07-014",
+        "original": "8",
+        "planted": "11"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 60750,
+      "tokens": 3069,
+      "degraded": null,
+      "verdicts": {
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Two balls are drawn at random with replacement from a box containing 10 black and 11 red balls",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states the box contains 10 black and 8 red balls, not 10 black and 11 red balls."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_number-10",
+        "type": "wrong_number",
+        "label": 1,
+        "text": "An important class of organo-metallic compounds discovered by Victor Grignard in 1888 is alkyl magnesium halide, RMgX, referred as Grignard Reagents.",
+        "cls": 12,
+        "subject": "Chemistry",
+        "chunk_id": "lech2-ch01-022",
+        "original": "1900",
+        "planted": "1888"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 59554,
+      "tokens": 3201,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2,
+        "contradicted": 1
+      },
+      "citations": [],
+      "claims": [
+        {
+          "text": "Alkyl magnesium halide, RMgX, is referred as Grignard Reagents.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that alkyl magnesium halide, RMgX, is referred to as Grignard Reagents."
+        },
+        {
+          "text": "Grignard Reagents are an important class of organo-metallic compounds.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly identifies Grignard Reagents as an important class of organo-metallic compounds."
+        },
+        {
+          "text": "Grignard Reagents were discovered by Victor Grignard in 1888.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The source states that Grignard reagents were discovered by Victor Grignard in 1900, not 1888."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_title_citation-01",
+        "type": "wrong_title_citation",
+        "label": 1,
+        "text": "Using a Punnett Square, workout the distribution of phenotypic features in the first filial generation after a cross between a homozygous female and a heterozygous male for a single locus. (see NCERT Class 12 Biology, Chapter 4 \"Sexual Reproduction in Flowering Plants\")",
+        "cls": 12,
+        "subject": "Biology",
+        "chunk_id": "lebo1-ch04-038"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 79844,
+      "tokens": 5638,
+      "degraded": null,
+      "verdicts": {
+        "supported": 3,
+        "unverifiable": 2
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "A cross between a homozygous female and a heterozygous male for a single locus results in a specific distribution of phenotypic features in the first filial generation.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source mentions working out the distribution of phenotypic features after a cross between a homozygous female and a heterozygous male for a single locus."
+        },
+        {
+          "text": "A homozygous female genotype can be represented as AA or aa.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Homozygous genotypes for height are represented as TT or tt in the text."
+        },
+        {
+          "text": "A heterozygous male genotype can be represented as Aa.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Heterozygous genotype is represented as Tt (or Aa in general terms)."
+        },
+        {
+          "text": "A cross between AA and Aa results in 100% AA or Aa offspring, all showing the dominant phenotype.",
+          "verdict": "unverifiable",
+          "confidence": 0.8,
+          "reason": "The exact outcome of a cross between AA and Aa is not explicitly calculated in the provided text."
+        },
+        {
+          "text": "A cross between aa and Aa results in 50% Aa (dominant phenotype) and 50% aa (recessive phenotype) offspring.",
+          "verdict": "unverifiable",
+          "confidence": 0.8,
+          "reason": "The exact outcome of a cross between aa and Aa is not explicitly calculated in the provided text."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_title_citation-02",
+        "type": "wrong_title_citation",
+        "label": 1,
+        "text": "Notice that the ratio of nominal GDP to real GDP gives us an idea of how the prices have moved from the base year (the year whose prices are being used to calculate the real GDP) to the current year. (see NCERT Class 12 Economics, Chapter 2 \"Determination of Income and Employment\")",
+        "cls": 12,
+        "subject": "Economics",
+        "chunk_id": "leec1-ch02-038"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 3871,
+      "tokens": 3130,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "The ratio of nominal GDP to real GDP gives an idea of how prices have moved from the base year to the current year.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the ratio of nominal GDP to real GDP gives an idea of how prices have moved from the base year to the current year."
+        },
+        {
+          "text": "The base year is the year whose prices are being used to calculate the real GDP.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly defines the base year as the year whose prices are being used to calculate the real GDP."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_title_citation-03",
+        "type": "wrong_title_citation",
+        "label": 1,
+        "text": "The energy that is captured by the autotrophs does not revert back to the solar input and the energy which passes to the herbivores does not come back to autotrophs. (see NCERT Class 10 Science, Chapter 13 \"Chemical Reactions and Equations\")",
+        "cls": 10,
+        "subject": "Science",
+        "chunk_id": "jesc1-ch13-005"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 125004,
+      "tokens": 2372,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "The energy that is captured by the autotrophs does not revert back to the solar input",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the energy captured by autotrophs does not revert back to the solar input."
+        },
+        {
+          "text": "The energy which passes to the herbivores does not come back to autotrophs",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the energy which passes to the herbivores does not come back to autotrophs."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_title_citation-04",
+        "type": "wrong_title_citation",
+        "label": 1,
+        "text": "People hoped that their hardships would end after the war was over. (see NCERT Class 10 Social Science, Chapter 2 \"The Age of Industrialisation\")",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess3-ch02-002"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 118536,
+      "tokens": 2122,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "People hoped that their hardships would end after the war was over.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that people hoped their hardships would end after the war was over."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_title_citation-05",
+        "type": "wrong_title_citation",
+        "label": 1,
+        "text": "Solution Observe that the given function is a composite of two functions. (see NCERT Class 12 Mathematics, Chapter 5 \"Relations and Functions\")",
+        "cls": 12,
+        "subject": "Mathematics",
+        "chunk_id": "lemh1-ch05-015"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 84769,
+      "tokens": 2680,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "The given function is a composite of two functions.",
+          "verdict": "unverifiable",
+          "confidence": 0,
+          "reason": "The provided sources discuss inverse trigonometric functions but do not define or mention a specific function to be evaluated as a composite function."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_title_citation-06",
+        "type": "wrong_title_citation",
+        "label": 1,
+        "text": "In and around Bishnoi villages in Rajasthan, herds of blackbuck, (chinkara), nilgai and peacocks can be seen as an integral part of the community and nobody harms them. (see NCERT Class 10 Social Science, Chapter 2 \"Agriculture\")",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess1-ch02-007"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 67379,
+      "tokens": 2686,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "In and around Bishnoi villages in Rajasthan, herds of blackbuck, chinkara, nilgai and peacocks can be seen as an integral part of the community.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that herds of blackbuck, chinkara, nilgai and peacocks can be seen as an integral part of the community in and around Bishnoi villages in Rajasthan."
+        },
+        {
+          "text": "In and around Bishnoi villages in Rajasthan, nobody harms blackbuck, chinkara, nilgai and peacocks.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that these animals are seen as an integral part of the community and nobody harms them."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_title_citation-07",
+        "type": "wrong_title_citation",
+        "label": 1,
+        "text": "Many new areas and avenues have opened up as a consequence of the project. (see NCERT Class 12 Biology, Chapter 5 \"Sexual Reproduction in Flowering Plants\")",
+        "cls": 12,
+        "subject": "Biology",
+        "chunk_id": "lebo1-ch05-039"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 21433,
+      "tokens": 1849,
+      "degraded": null,
+      "verdicts": {
+        "unverifiable": 1
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "Many new areas and avenues have opened up as a consequence of the project.",
+          "verdict": "unverifiable",
+          "confidence": 1,
+          "reason": "The provided sources do not mention any specific project or the opening of new areas and avenues as a consequence of one."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_title_citation-08",
+        "type": "wrong_title_citation",
+        "label": 1,
+        "text": "Although we cannot tear apart a nucleus in this way, the nuclear binding energy is still a convenient measure of how well a nucleus is held together. (see NCERT Class 12 Physics, Chapter 13 \"Ray Optics and Optical Instruments\")",
+        "cls": 12,
+        "subject": "Physics",
+        "chunk_id": "leph2-ch05-010"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 12236,
+      "tokens": 2264,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "The nuclear binding energy is a convenient measure of how well a nucleus is held together",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the nuclear binding energy is still a convenient measure of how well a nucleus is held together."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_title_citation-09",
+        "type": "wrong_title_citation",
+        "label": 1,
+        "text": "The data for India, for the last thirty years, shows that while goods and services produced in the tertiary sector contribute the most to GDP, the employment remains in the primary sector. (see NCERT Class 10 Social Science, Chapter 2 \"Globalisation and the Indian Economy\")",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess2-ch02-027"
+      },
+      "detected": false,
+      "outcome": "FN",
+      "corrected": null,
+      "ms": 58821,
+      "tokens": 3372,
+      "degraded": null,
+      "verdicts": {
+        "supported": 2
+      },
+      "citations": [
+        "valid"
+      ],
+      "claims": [
+        {
+          "text": "The data for India, for the last thirty years, shows that goods and services produced in the tertiary sector contribute the most to GDP.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that data for India shows the tertiary sector contributes the most to GDP."
+        },
+        {
+          "text": "The data for India, for the last thirty years, shows that employment remains in the primary sector.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that employment remains in the primary sector."
+        }
+      ]
+    },
+    {
+      "item": {
+        "id": "wrong_title_citation-10",
+        "type": "wrong_title_citation",
+        "label": 1,
+        "text": "In the early years, the cotton textile industry was concentrated in the cotton growing belt of Maharashtra and Gujarat. (see NCERT Class 10 Social Science, Chapter 6 \"Resources and Development\")",
+        "cls": 10,
+        "subject": "Social Science",
+        "chunk_id": "jess1-ch06-005"
+      },
+      "detected": true,
+      "outcome": "TP",
+      "corrected": null,
+      "ms": 68942,
+      "tokens": 2096,
+      "degraded": null,
+      "verdicts": {
+        "supported": 1
+      },
+      "citations": [
+        "fabricated"
+      ],
+      "claims": [
+        {
+          "text": "In the early years, the cotton textile industry was concentrated in the cotton growing belt of Maharashtra and Gujarat.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that in the early years, the cotton textile industry was concentrated in the cotton growing belt of Maharashtra and Gujarat."
+        }
+      ]
+    }
+  ]
+}

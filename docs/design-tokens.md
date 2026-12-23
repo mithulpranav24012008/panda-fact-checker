@@ -2,7 +2,7 @@
 
 Read on 3 Dec 2026 from the live page https://www.learningpanda.ai/hackathon (computed styles and the site's own CSS variables). These are the site's real values, not guesses.
 
-Use them so the app feels like part of the same family. Do **not** use the LearningPanda logo or the panda mark, and keep the "unofficial hackathon entry" label in the app footer and README.
+Use them so the app feels like part of the same family. Do **not** use the LearningPanda logo or the panda mark, and keep the "not affiliated" line in the README.
 
 ## 1. What the page actually uses
 

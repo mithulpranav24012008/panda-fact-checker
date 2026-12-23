@@ -8,7 +8,7 @@
  *
  * Why local: the Gemini free tier allows 1,000 embedding requests per day per model, and each chunk
  * counts as one request, so ~19,000 chunks would take ~19 days. The local model needs a one-time
- * download (~120 MB) and then runs offline.
+ * download (~135 MB) and then runs offline.
  */
 import fs from "node:fs";
 import path from "node:path";

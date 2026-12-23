@@ -93,6 +93,9 @@ const CorrectSchema = z.object({ corrected: z.string(), changes: z.array(z.strin
 export const MAX_ANSWER_CHARS = 8000;
 const EVIDENCE_PER_CLAIM = 3;
 const MAX_SOURCES = 18;
+/** The second look searches every book, so it takes more passages per claim. */
+const SECOND_LOOK_PER_CLAIM = 4;
+const SECOND_LOOK_SOURCES = 14;
 
 /** Split into sentences without a model (fallback when Gemini is unavailable). */
 export function sentenceClaims(text: string): { text: string; kind: "fact" | "calculation" | "definition" }[] {
@@ -112,12 +115,18 @@ async function evidenceFor(claim: string, filters: SearchFilters): Promise<Searc
   return search(claim, { filters: { ...filters, subjects: undefined }, limit: EVIDENCE_PER_CLAIM, withText: true });
 }
 
+/** The claim as the judge sees it: models misjudge arithmetic, so say when the sums in it were recomputed and hold. */
+function forJudge(text: string): string {
+  const sums = checkArithmetic(text);
+  return sums.length > 0 && sums.every((m) => m.ok) ? `${text} [recomputed: the arithmetic is right]` : text;
+}
+
 /** Source blocks with short ids (S1, S2 …) so the model can cite them reliably. */
-function blocks(hits: SearchHit[]): string {
+function blocks(hits: SearchHit[], numbers = hits.map((_, i) => i + 1)): string {
   return hits
     .map((h, i) => {
       const pages = h.page_start == null ? "" : ` · page ${h.page_start}${h.page_end && h.page_end !== h.page_start ? `–${h.page_end}` : ""}`;
-      return `<SOURCE id="S${i + 1}">\nClass ${h.class} · ${h.subject} · ${bookTitle(h.book_code)} · ${h.chapter_title}${pages}\n${(h.text ?? "").trim()}\n</SOURCE>`;
+      return `<SOURCE id="S${numbers[i]}">\nClass ${h.class} · ${h.subject} · ${bookTitle(h.book_code)} · ${h.chapter_title}${pages}\n${(h.text ?? "").trim()}\n</SOURCE>`;
     })
     .join("\n\n");
 }
@@ -173,19 +182,60 @@ export async function checkAnswer(req: CheckRequest): Promise<CheckReport> {
   let verdicts: z.infer<typeof JudgeSchema>["results"] = [];
   let judged = false;
   if (hasModel()) {
-    if (sources.length === 0) judged = true; // nothing retrieved: every claim is unverifiable
-    else {
-      try {
-        const list = extracted.map((c, i) => `${i}. ${c.text}`).join("\n");
+    try {
+      if (sources.length) {
+        const list = extracted.map((c, i) => `${i}. ${forJudge(c.text)}`).join("\n");
         const r = await askJson("factcheck-judge", `CLAIMS:\n${list}\n\nSOURCES:\n${blocks(sources)}`, JudgeSchema, { timeoutMs: 60_000 });
         add(r.tokens);
         model ??= r.model;
         verdicts = r.data.results;
-        judged = true;
-      } catch (err) {
-        degraded = `The textbook judge could not run (${shortError(err)}); only arithmetic and citations were checked.`;
+      }
+      judged = true; // with no passage at all, every claim is still open for the second look
+    } catch (err) {
+      degraded = `The textbook judge could not run (${shortError(err)}); only arithmetic and citations were checked.`;
+    }
+    if (judged) verdicts = await secondLook(verdicts);
+  }
+
+  /**
+   * Before calling a claim unverifiable, search every book (a Class 10 answer may rest on a Class 12 page) and
+   * judge it again with its first passages and the new ones. The new verdict counts only when it is confident
+   * and names a passage it was shown; otherwise the first verdict stands. If the call fails, the report says so.
+   */
+  async function secondLook(first: typeof verdicts): Promise<typeof verdicts> {
+    const open = extracted.map((c, i) => ({ c, i })).filter(({ c, i }) => (first.find((v) => v.index === i)?.verdict ?? "unverifiable") === "unverifiable" && !checkArithmetic(c.text).some((m) => !m.ok));
+    if (open.length === 0) return first;
+    const wider = await Promise.all(open.map(({ c }) => search(c.text, { limit: EVIDENCE_PER_CLAIM + SECOND_LOOK_PER_CLAIM, withText: true }).catch(() => [] as SearchHit[])));
+    const extra: SearchHit[] = [];
+    for (let rank = 0; rank < EVIDENCE_PER_CLAIM + SECOND_LOOK_PER_CLAIM; rank++) {
+      for (const hits of wider) {
+        const h = hits[rank];
+        if (h && !indexOf.has(h.id) && !extra.some((x) => x.id === h.id) && extra.length < SECOND_LOOK_SOURCES) extra.push(h);
       }
     }
+    if (extra.length === 0 && open.every(({ i }) => first.some((v) => v.index === i))) return first;
+    const known = sources.filter((s) => open.some(({ i }) => perClaim[i].some((h) => h.id === s.id)));
+    const shown = [...known, ...extra];
+    const numbers = [...known.map((h) => indexOf.get(h.id)! + 1), ...extra.map((_, k) => sources.length + k + 1)];
+    const list = open.map(({ c }, k) => `${k}. ${forJudge(c.text)}`).join("\n");
+    const r = await askJson("factcheck-judge", `CLAIMS:\n${list}\n\nSOURCES:\n${blocks(shown, numbers)}`, JudgeSchema, { timeoutMs: 45_000 }).catch((err) => {
+      degraded = `The second search of all books could not be judged (${shortError(err)}), so some "can't verify" results may be too strict.`;
+      return null;
+    });
+    if (!r) {
+      if (sources.length === 0) judged = false; // no judge has seen any claim
+      return first;
+    }
+    add(r.tokens);
+    model ??= r.model;
+    extra.forEach((h) => indexOf.set(h.id, sources.push(h) - 1));
+    const settled = new Map<number, (typeof first)[number]>();
+    for (const v of r.data.results) {
+      const claim = open[v.index];
+      const evidence_ids = v.evidence_ids.filter((id) => numbers.includes(Number(id.replace(/^S/i, ""))));
+      if (claim && v.verdict !== "unverifiable" && evidence_ids.length && normaliseConfidence(v.confidence) >= REVIEW_CONFIDENCE) settled.set(claim.i, { ...v, index: claim.i, evidence_ids });
+    }
+    return [...first.filter((v) => !settled.has(v.index)), ...settled.values()];
   }
   latency.judge = Date.now() - t;
 

@@ -16,9 +16,9 @@ Built for **PS01: Autonomous Hallucination Detection and Fact Verification Agent
 | PS01 asks for | Where it is |
 |---|---|
 | Extract individual factual claims | `src/factcheck/agent.ts` with `prompts/system/factcheck-extract.md`; splits by sentence when no model is available |
-| Retrieve supporting evidence | hybrid keyword + vector search over 18,976 NCERT passages (`src/lib/search`), top passages per claim |
-| Supported / contradicted / unverifiable | `prompts/system/factcheck-judge.md`: the judge may not use its own knowledge |
-| Fabricated citations and maths inconsistencies | `src/factcheck/citations.ts` checks chapters, titles, examples, exercises, figures and pages against the books; `src/factcheck/math.ts` recomputes calculations. Neither needs a model |
+| Retrieve supporting evidence | hybrid keyword + vector search over 18,976 textbook passages (`src/lib/search`), top passages per claim |
+| Supported / contradicted / unverifiable | `prompts/system/factcheck-judge.md`: the judge is told not to use its own knowledge |
+| Fabricated citations and maths inconsistencies | `src/factcheck/citations.ts` checks chapters, titles, examples, exercises and figures against the books; `src/factcheck/math.ts` recomputes calculations. Neither needs a model |
 | Corrected answer with evidence | `prompts/system/factcheck-correct.md`, citing [S1], [S2] …; falls back to fixing claims in place |
 | Confidence per claim | 0–1 on every verdict |
 | Escalate uncertain claims | unverifiable claims, or verdicts under 0.6 confidence, go to the **Review** queue (`src/factcheck/review.ts`, the `review_items` table, `/review`) |
@@ -40,29 +40,32 @@ flowchart LR
 
 ## Try it
 
-Sign in with the demo button, then on **Fact check** press *Try a sample with mistakes* and **Check facts**. From the terminal:
+Sign in with the demo button, pick a class and subject on the welcome page, then on **Fact check** press *Try a sample with mistakes* and **Check facts**. From the terminal:
 
 ```bash
 npm run check -- "The SI unit of resistance is the volt. 3 + 6 = 8. See NCERT Class 10 Science, Chapter 15 'Electricity'."
 ```
 
+Stop `npm run dev` before running terminal commands: the local database (PGlite) allows one connection at a time.
+
 ## Setup
 
-You need Node 22+, about 1 GB of disk and a [Gemini API key](https://aistudio.google.com/apikey); the free tier works. Without a key, only the arithmetic and citation checks run.
+You need Node 22+, Python 3, macOS or Linux, about 2.5 GB of disk and a [Gemini API key](https://aistudio.google.com/apikey); the free tier works. Without a key, only the arithmetic and citation checks run.
 
 ```bash
 git clone https://github.com/mithulpranav24012008/panda-fact-checker.git
 git clone https://github.com/mithulpranav24012008/ncert-cbse-10-12.git
 cd panda-fact-checker
 npm install
+python3 -m venv data/venv && . data/venv/bin/activate && pip install pypdf   # used by the ingest step
 cp .env.example .env.local      # add GEMINI_API_KEY
 npm run ingest                  # processed chunks + keyword index
-npm run ingest:embed            # local embeddings (downloads a 144 MB model once)
+npm run ingest:embed            # local embeddings (about 20 minutes; downloads a 135 MB model once)
 npm run db:load                 # books, passages, vectors and question bank into the database
 npm run dev                     # http://localhost:3000 → "Continue as demo teacher"
 ```
 
-**Database.** Leave `DATABASE_URL` empty to use [PGlite](https://pglite.dev) in `data/pglite`. To use Supabase instead, set it to the *Transaction pooler* string (port 6543) and run `npm run db:load` once.
+**Database.** Leave `DATABASE_URL` empty to use [PGlite](https://pglite.dev) in `data/pglite`. To use Supabase instead, first run the files in `supabase/migrations/` in name order in the project's SQL editor, then set `DATABASE_URL` to the *Transaction pooler* string (port 6543) and run `npm run db:load` once.
 
 The schema is in [`supabase/migrations/`](supabase/migrations). Row Level Security is on for every table with no policies, so only the app's server can reach the data.
 
@@ -85,11 +88,20 @@ The schema is in [`supabase/migrations/`](supabase/migrations). Row Level Securi
 | F1 | 90.3% | 67.3% |
 | False-positive rate | 29.2% (14 of 48) | 0% |
 | Planted number or term put back in the corrected answer | 77.3% of 22 | not measured |
-| Textbook references judged correctly | 36 of 36 | 36 of 36 |
+| Textbook references judged correctly (chapter number and title only) | 36 of 36 | 36 of 36 |
 
 **Main weakness: false alarms.** Nine of the 14 are correct worked sums. The checker treats made-up values in a problem ("an object of mass 5 kg") as claims the textbook should confirm, and marks them "can't verify". Several others come from test sentences that the PDF text garbled. These are first-run scores, with nothing tuned on the set.
 
-**Evidence retrieval** (345 test questions, [eval/test-questions.md](eval/test-questions.md)):
+**Fix in progress (23 Dec 2026).** The table above is the version before the false-alarm fix. The checker no longer looks up made-up problem values, searches every book before saying "can't verify", and has clearer rules for worked sums. The free Gemini quota ran out partway through rescoring, so there is only a partial comparison, on the 58 answers both versions judged:
+
+| Same 58 answers | Before | After |
+|---|---|---|
+| Planted errors caught | 33 of 33 | 33 of 33 |
+| Correct answers wrongly flagged | 7 of 25 | 2 of 25 |
+
+Small changes made after that run have not been scored. A second set of 110 unseen answers (`--holdout`) guards against tuning to the first; the version before the fix scored precision 85.5%, recall 92.9%, F1 89.0% and a 27.5% false-positive rate on it. The fixed version has not been scored on it yet.
+
+**Evidence retrieval** (285 of the 345 [test questions](eval/test-questions.md) name an expected chapter; 271 are scored with a class filter). Measured on 18–19 Dec with the earlier SQLite index, before search moved to Postgres:
 
 Is the right chapter in the top 5 results?
 
@@ -109,12 +121,12 @@ Required by the hackathon rules. Full list: [docs/ai-tools.md](docs/ai-tools.md)
 
 ## Data and rights
 
-The evidence comes from the NCERT Class 10 and 12 textbooks (English, Hindi and Sanskrit medium), © NCERT. The processed text comes from [ncert-cbse-10-12](https://github.com/mithulpranav24012008/ncert-cbse-10-12). See [docs/data-sources.md](docs/data-sources.md) and [docs/ingest-report.md](docs/ingest-report.md).
+The evidence comes from the NCERT Class 10 and 12 textbooks (English, Hindi and Sanskrit medium), © NCERT, plus CBSE's Class 10 French book, © CBSE. The processed text comes from [ncert-cbse-10-12](https://github.com/mithulpranav24012008/ncert-cbse-10-12). See [docs/data-sources.md](docs/data-sources.md) and [docs/ingest-report.md](docs/ingest-report.md).
 
 ## Limitations
 
 - Evidence comes only from the indexed NCERT and CBSE books. A true fact that is not in them is "can't verify", by design.
-- The confidence score is the model's own estimate. The review queue tracks how often teachers agree with it.
+- The confidence score is the model's own estimate and is not calibrated. The review queue shows how often teachers agree with the verdicts it was unsure about.
 - Some Hindi source text was read from scans (OCR) and has recognition errors.
 - The free Gemini tier can be slow or busy. The checker retries, falls back to a second model, and says when it could only run the model-free checks.
 - Demo sign-in has no password. It is meant for running locally and for judging.
