@@ -4,7 +4,7 @@ import { useState } from "react";
 import { apiFetch } from "@/lib/client/api";
 import { pick } from "@/lib/ui-text";
 import type { ReviewItem, ReviewStatus } from "@/factcheck/review";
-import type { ClaimVerdict } from "@/agent/verify";
+import type { ClaimVerdict } from "@/factcheck/verdicts";
 import { Confidence, SourceLink, VERDICT_STYLE } from "./fact-check";
 
 const TABS: { key: ReviewStatus | "all"; en: string; hi: string }[] = [
@@ -69,7 +69,7 @@ export function ReviewQueue({ initial, agreement: initialAgreement, language }: 
       {error && <p className="text-sm text-danger">{error}</p>}
       {items.length === 0 ? (
         <p className="rounded-card border border-card-border bg-card p-6 text-muted shadow-card">
-          {tab === "open" ? L("Nothing to check. Uncertain claims from fact checks and kits appear here.", "जाँचने को कुछ नहीं। तथ्य-जाँच और किट के अनिश्चित दावे यहाँ दिखते हैं।") : L("No items here.", "यहाँ कुछ नहीं।")}
+          {tab === "open" ? L("Nothing to check. Uncertain claims from your fact checks appear here.", "जाँचने को कुछ नहीं। आपकी तथ्य-जाँच के अनिश्चित दावे यहाँ दिखते हैं।") : L("No items here.", "यहाँ कुछ नहीं।")}
         </p>
       ) : (
         items.map((it) => <ReviewCard key={it.id} item={it} language={language} onResolve={(a) => resolve(it.id, a)} />)
@@ -85,7 +85,7 @@ function ReviewCard({ item, language, onResolve }: { item: ReviewItem; language:
   return (
     <article className="flex flex-col gap-2 rounded-card border border-card-border bg-card p-5 shadow-card">
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-        <span>{item.source === "kit" ? L("From a teaching kit", "शिक्षण किट से") : L("From a fact check", "तथ्य-जाँच से")}</span>
+        <span>{L("From a fact check", "तथ्य-जाँच से")}</span>
         <span>· {item.created_at.slice(0, 16).replace("T", " ")} UTC</span>
       </div>
       <p className="leading-relaxed text-ink">{item.claim}</p>

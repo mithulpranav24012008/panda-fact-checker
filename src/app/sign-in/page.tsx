@@ -7,22 +7,13 @@ import { SiteFooter } from "@/components/site-footer";
 import { BrandMark } from "@/components/site-nav";
 
 export const metadata: Metadata = {
-  title: "Sign in · Panda Teacher Companion",
+  title: "Sign in · Panda Fact Checker",
 };
 
 /** Reads the session cookie before rendering (to redirect signed-out visitors), so this route renders per request. */
 export const instant = false;
 
-const LP_ERRORS: Record<string, string> = {
-  expired: "Your LearningPanda link has expired. Go back to LearningPanda and open Teacher tools again.",
-  used: "That LearningPanda link was already used. Go back to LearningPanda and open Teacher tools again.",
-  not_teacher: "Teacher tools are for teacher accounts. Sign in to LearningPanda with your teacher account.",
-  not_configured: "Sign-in through LearningPanda is not set up on this server yet.",
-};
-
-export default async function SignInPage({ searchParams }: { searchParams: Promise<{ lp_error?: string }> }) {
-  const { lp_error } = await searchParams;
-  const lpMessage = lp_error ? (LP_ERRORS[lp_error] ?? "We could not sign you in through LearningPanda. Please try again from LearningPanda.") : null;
+export default async function SignInPage() {
   if (await currentTeacher()) redirect("/");
   return (
     <>
@@ -34,28 +25,24 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         <section>
           <span className="chip text-sm text-ink">For teachers</span>
           <h1 className="mt-6 font-display text-4xl font-bold leading-[1.12] sm:text-5xl lg:text-6xl">
-            Teaching kits,
+            Is that AI answer
             <br />
-            <span className="text-gradient">grounded in</span>
+            <span className="text-gradient">right by the</span>
             <br />
-            the NCERT book.
+            NCERT book?
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Ask for any CBSE Class 10 or 12 topic and get an explanation, examples, an activity, questions with answers and a lesson
-            plan. Every fact links to its NCERT page, in English, Hindi or Tamil.
+            Paste an answer from ChatGPT, Gemini or any AI tool. Each claim is checked against the CBSE Class 10 and 12 NCERT
+            textbooks: supported, contradicted or can&apos;t be verified, with the page that decides it. Wrong sums and made-up
+            chapter references are caught too, and you get a corrected answer.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2" aria-label="What it covers">
             <li className="chip">CBSE Class 10 &amp; 12</li>
-            <li className="chip chip-green">English · Hindi · Tamil</li>
-            <li className="chip chip-gold">Every NCERT textbook</li>
+            <li className="chip chip-green">Claim-by-claim evidence</li>
+            <li className="chip chip-gold">Human review for unsure claims</li>
           </ul>
         </section>
         <div className="flex flex-col gap-4">
-          {lpMessage && (
-            <p role="alert" className="rounded-2xl border border-warning/40 bg-warning/5 px-4 py-3 text-sm text-ink">
-              {lpMessage}
-            </p>
-          )}
           <SignInCard />
         </div>
       </main>

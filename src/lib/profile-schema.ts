@@ -3,7 +3,7 @@ import { z } from "zod";
 /**
  * What a teacher teaches, asked once after the first sign-in and changeable in Settings.
  * Subjects are per class ("10:Science", "12:Physics"), because the two classes have different subjects.
- * Used as the defaults for the workspace and the class planner. Kept free of server code (the forms use it).
+ * Sets the subjects the fact checker offers to search. Kept free of server code (the forms use it).
  */
 export const TeacherProfile = z
   .object({

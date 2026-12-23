@@ -6,15 +6,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { ThemeToggle } from "./theme-toggle";
 
 const LINKS = [
-  { href: "/", label: "Workspace", hi: "कार्यक्षेत्र" },
-  { href: "/plan", label: "Planner", hi: "कक्षा योजना" },
-  { href: "/test", label: "Test generator", hi: "परीक्षा निर्माता" },
-  { href: "/syllabus", label: "Syllabus", hi: "पाठ्यक्रम" },
-  { href: "/questions", label: "Book questions", hi: "पुस्तक के प्रश्न" },
-  { href: "/history", label: "History", hi: "इतिहास" },
-  { href: "/notes", label: "Notes", hi: "नोट्स" },
-  { href: "/check", label: "Fact check", hi: "तथ्य जाँच" },
+  { href: "/", label: "Fact check", hi: "तथ्य जाँच" },
   { href: "/review", label: "Review", hi: "समीक्षा" },
+  { href: "/syllabus", label: "Textbooks", hi: "पाठ्यपुस्तकें" },
   { href: "/about", label: "About", hi: "परिचय" },
   { href: "/settings", label: "Settings", hi: "सेटिंग्स" },
 ];
@@ -65,7 +59,7 @@ export function BrandMark({ lang = "en" }: { lang?: UiLang }) {
         P
       </span>
       <span>
-        <span className="block font-display text-base font-extrabold leading-tight tracking-tight text-ink">Panda Teacher Companion</span>
+        <span className="block font-display text-base font-extrabold leading-tight tracking-tight text-ink">Panda Fact Checker</span>
         <span className="block text-xs text-muted">{pick(lang, "For teachers · CBSE Class 10 & 12", "शिक्षकों के लिए · CBSE कक्षा 10 और 12")}</span>
       </span>
     </Link>

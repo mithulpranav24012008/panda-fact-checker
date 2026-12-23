@@ -9,7 +9,7 @@ import { subjectsFor } from "@/lib/profile-schema";
 import { booksForLanguage } from "@/lib/syllabus/editions";
 import { printedChapter } from "@/lib/syllabus/printed-chapter";
 
-export const metadata: Metadata = { title: "Syllabus · Panda Teacher Companion" };
+export const metadata: Metadata = { title: "Textbooks · Panda Fact Checker" };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -40,10 +40,10 @@ export default async function SyllabusPage({ searchParams }: { searchParams: Sea
     <PageShell
       lang={await teacherLang(teacher.id)}
       teacher={teacher.name}
-      title="Syllabus"
-      titleHi="पाठ्यक्रम"
-      introHi={`कक्षा ${cls} में आपके विषयों की पुस्तकें: ${subjects.length} विषय, ${chapterCount} अध्याय। कोई अध्याय चुनें, उसे पढ़ें और उसकी टीचिंग किट बनाएँ।`}
-      intro={`The books for your subjects in Class ${cls}: ${subjects.length} ${subjects.length === 1 ? "subject" : "subjects"}, ${chapterCount} chapters. Pick a chapter to read it and make a teaching kit for it.`}
+      title="Textbooks"
+      titleHi="पाठ्यपुस्तकें"
+      introHi={`कक्षा ${cls} में आपके विषयों की पुस्तकें: ${subjects.length} विषय, ${chapterCount} अध्याय। ये वही पृष्ठ हैं जिनसे तथ्य-जाँच प्रमाण खोजती है।`}
+      intro={`The books for your subjects in Class ${cls}: ${subjects.length} ${subjects.length === 1 ? "subject" : "subjects"}, ${chapterCount} chapters. These are the pages the fact checker searches for evidence.`}
     >
       {classes.length > 1 && (
       <nav aria-label="Class" className="flex gap-2">

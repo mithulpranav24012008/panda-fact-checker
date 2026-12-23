@@ -23,5 +23,5 @@ export function crossSiteBlocked(request: Request): Response | null {
 }
 
 function forbidden(): Response {
-  return Response.json({ error: "forbidden", message: "This request must come from the Panda Teacher Companion site." }, { status: 403 });
+  return Response.json({ error: "forbidden", message: "This request must come from the Panda Fact Checker site." }, { status: 403 });
 }

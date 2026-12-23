@@ -5,8 +5,8 @@ import { useState, type FormEvent } from "react";
 import { apiFetch } from "@/lib/client/api";
 import { pick } from "@/lib/ui-text";
 import type { CheckReport, CheckedClaim } from "@/factcheck/agent";
-import type { ClaimVerdict } from "@/agent/verify";
-import type { SourceRef } from "@/agent/types";
+import type { ClaimVerdict } from "@/factcheck/verdicts";
+import type { SourceRef } from "@/factcheck/sources";
 
 type Report = CheckReport & { review_added: number };
 

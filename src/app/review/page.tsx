@@ -6,7 +6,7 @@ import { listReviewItems, reviewAgreement } from "@/factcheck/review";
 import { PageShell } from "@/components/page-shell";
 import { ReviewQueue } from "@/components/review-queue";
 
-export const metadata: Metadata = { title: "Review · Panda Teacher Companion" };
+export const metadata: Metadata = { title: "Review · Panda Fact Checker" };
 
 /** Reads the session cookie before rendering (to redirect signed-out visitors), so this route renders per request. */
 export const instant = false;

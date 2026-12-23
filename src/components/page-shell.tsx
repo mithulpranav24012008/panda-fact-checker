@@ -3,7 +3,7 @@ import type { UiLang } from "@/lib/ui-text";
 import { LangProvider, PageHeading, ShellFooter, ShellHeader } from "./ui-lang";
 
 /**
- * Header, content and footer for the pages around the workspace. `lang` is the teacher's saved language:
+ * Header, content and footer for every signed-in page. `lang` is the teacher's saved language:
  * the menu, heading and footer are shown in it.
  */
 export function PageShell({

@@ -6,8 +6,8 @@ import { BrandMark, SiteNav } from "./site-nav";
 import { SiteFooter } from "./site-footer";
 
 /**
- * The interface language of a page. It starts from the teacher's saved language; the Homework, Test and
- * Planner forms change it when the teacher picks another language, so the menu and heading follow.
+ * The interface language of a page. It starts from the teacher's saved language; a form on the page can
+ * change it, so the menu and heading follow.
  */
 const Ctx = createContext<{ lang: UiLang; setLang: (l: UiLang) => void } | null>(null);
 
@@ -16,7 +16,7 @@ export function LangProvider({ initial, children }: { initial: UiLang; children:
   return <Ctx.Provider value={{ lang, setLang }}>{children}</Ctx.Provider>;
 }
 
-/** Null outside a page shell (the workspace keeps its own language). */
+/** Null outside a page shell. */
 export function usePageLang() {
   return useContext(Ctx);
 }

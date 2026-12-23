@@ -2,9 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { TA } from "@/lib/ta-strings";
-import { RUBRIC } from "@/lib/pedagogy/rubric";
 import { pick, taOf } from "@/lib/ui-text";
-import { t } from "@/components/i18n";
 
 const STR = String.raw`"((?:[^"\\\n]|\\.)*)"`;
 
@@ -26,25 +24,11 @@ describe("Tamil interface", () => {
     expect(missing).toEqual([]);
   });
 
-  it("has Tamil for the rating questions", () => {
-    expect(RUBRIC.filter((r) => TA[r.en] === undefined).map((r) => r.en)).toEqual([]);
-  });
 
   it("fills numbers into Tamil text", () => {
     expect(pick("ta", "2 topics", "2 विषय")).toBe("2 தலைப்புகள்");
     expect(pick("ta", "Up to 4 chapters. For each one you can pick specific topics.", "")).toMatch(/^அதிகபட்சம் 4 /);
     expect(pick("hi", "Easy", "आसान")).toBe("आसान");
     expect(pick("en", "Easy", "आसान")).toBe("Easy");
-    expect(t("steps", "ta")[0]).toBe("அத்தியாயத்தைத் தேடுகிறோம்");
-  });
-});
-
-describe("Tamil server messages", () => {
-  it("refuses and suggests in Tamil", async () => {
-    const { refusal } = await import("@/agent/router");
-    const r = refusal("unsafe", "ta", "harm to students");
-    expect(r.message).toMatch(/உதவ முடியாது/);
-    expect(r.suggestion).toMatch(/மின்கலம்/);
-    expect(refusal("not_in_books", "ta").message).not.toMatch(/[A-Za-z]{6,}/);
   });
 });

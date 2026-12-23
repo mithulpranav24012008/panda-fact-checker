@@ -2,8 +2,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { changed, db, many, one } from "../lib/db";
-import type { SourceRef } from "../agent/types";
-import type { ClaimVerdict } from "../agent/verify";
+import type { SourceRef } from "./sources";
+import type { ClaimVerdict } from "./verdicts";
 
 /**
  * The human review queue: claims whose verdict the checker was unsure about (unverifiable, or confidence

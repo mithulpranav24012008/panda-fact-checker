@@ -10,9 +10,9 @@
 import { z } from "zod";
 import { search } from "../lib/search/hybrid";
 import type { SearchFilters, SearchHit } from "../lib/search/types";
-import { bookTitle, toSourceRef } from "../agent/retrieve";
-import { REVIEW_CONFIDENCE, normaliseConfidence, type ClaimVerdict } from "../agent/verify";
-import type { SourceRef } from "../agent/types";
+import { bookTitle, toSourceRef } from "./sources";
+import { REVIEW_CONFIDENCE, normaliseConfidence, type ClaimVerdict } from "./verdicts";
+import type { SourceRef } from "./sources";
 import { checkArithmetic, type MathCheck } from "./math";
 import { checkCitations, type CitationCheck } from "./citations";
 import { askJson, hasModel } from "./llm";

@@ -12,8 +12,8 @@ const urdu = Noto_Nastaliq_Urdu({ variable: "--font-urdu", subsets: ["arabic"], 
 const tamil = Noto_Sans_Tamil({ variable: "--font-tamil", subsets: ["tamil"], weight: ["400", "500", "600", "700"], preload: false });
 
 export const metadata: Metadata = {
-  title: "Panda Teacher Companion",
-  description: "Teaching kits for CBSE Class 10 and 12 topics in English, Hindi and Tamil, grounded in the NCERT textbooks.",
+  title: "Panda Fact Checker",
+  description: "Fact-check AI-generated answers about CBSE Class 10 and 12 content against the NCERT textbooks: claim by claim, with evidence, confidence and corrections.",
 };
 
 /**

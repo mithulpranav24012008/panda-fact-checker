@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { requireSignedIn } from "@/lib/auth/current";
-import { safeNext } from "@/lib/integration/learningpanda";
+import { requireSignedIn, safeNext } from "@/lib/auth/current";
 import { loadCatalog } from "@/lib/syllabus/catalog";
 import { ProfileForm } from "@/components/profile-form";
 import { cookies } from "next/headers";
@@ -10,7 +9,7 @@ import { LANG_COOKIE, getProfile, signInLanguage } from "@/lib/profile";
 import { BrandMark } from "@/components/site-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-export const metadata: Metadata = { title: "Welcome · Panda Teacher Companion" };
+export const metadata: Metadata = { title: "Welcome · Panda Fact Checker" };
 
 /** Reads the session cookie, so this route renders per request. */
 export const instant = false;
@@ -36,7 +35,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
           <span className="chip text-sm text-ink">Welcome, {teacher.name}</span>
           <h1 className="mt-4 font-display text-3xl font-bold sm:text-4xl">What do you teach?</h1>
           <p className="mt-2 max-w-prose text-lg text-muted">
-            One quick question so kits and class plans start with your class and subject.
+            One quick question so fact checks search your class and subjects first.
           </p>
         </div>
         <ProfileForm initial={null} defaultLanguage={language} subjects={subjects} mode="welcome" next={next} />

@@ -9,7 +9,7 @@ process.env.APP_DATA_DIR = tmp;
 const { checkArithmetic, evaluate, normaliseDigits } = await import("@/factcheck/math");
 const { parseCitation, findCitations, wordOverlap } = await import("@/factcheck/citations");
 const { sentenceClaims, replaceCorrections } = await import("@/factcheck/agent");
-const { normaliseConfidence, toChecks, summarise } = await import("@/agent/verify");
+const { normaliseConfidence } = await import("@/factcheck/verdicts");
 const { createTeacherSession } = await import("@/lib/auth/session");
 const { addReviewItems, listReviewItems, resolveReviewItem, reviewAgreement, countOpenReview } = await import("@/factcheck/review");
 const { metrics, correctionRestored } = await import("../../scripts/eval/hallucination");
@@ -84,28 +84,11 @@ describe("claims and corrections without a model", () => {
   });
 });
 
-describe("three-way verdicts", () => {
-  const claims = [
-    { section: "terms" as const, text: "a", source_ids: ["x"] },
-    { section: "terms" as const, text: "b", source_ids: ["x"] },
-    { section: "terms" as const, text: "c", source_ids: [] },
-  ];
-
+describe("confidence", () => {
   it("normalises confidence given as a percentage or out of range", () => {
     expect(normaliseConfidence(85)).toBe(0.85);
     expect(normaliseConfidence(-1)).toBe(0);
     expect(normaliseConfidence(Number.NaN)).toBe(0.5);
-  });
-
-  it("keeps contradicted and unverifiable apart, and treats a skipped claim as unverifiable", () => {
-    const checks = toChecks(claims, [
-      { index: 0, verdict: "supported", confidence: 0.95, reason: "" },
-      { index: 1, verdict: "contradicted", confidence: 0.9, reason: "the book says ohm" },
-    ]);
-    expect(checks.map((c) => c.verdict)).toEqual(["supported", "contradicted", "unverifiable"]);
-    const v = summarise(claims, checks, [claims[2]], []);
-    expect(v.unsupported.map((u) => u.verdict)).toEqual(["contradicted", "unverifiable"]);
-    expect(v.unsupportedRatio).toBeCloseTo(2 / 3);
   });
 });
 

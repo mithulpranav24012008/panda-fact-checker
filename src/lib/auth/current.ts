@@ -28,3 +28,8 @@ export async function requireTeacher(next = "/"): Promise<Session> {
   if (!await getProfile(s.id)) redirect(`/welcome?next=${encodeURIComponent(next)}`);
   return s;
 }
+
+/** A same-site path to go to after sign-in; anything else falls back to the home page. */
+export function safeNext(next: string | null | undefined): string {
+  return next && /^\/(?![/\\])[\w\-/.?=&%#]*$/.test(next) ? next : "/";
+}

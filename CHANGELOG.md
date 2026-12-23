@@ -2,6 +2,14 @@
 
 Each entry notes the evaluation metric it moved, once the eval harness exists (Day 2+).
 
+## 23 Dec 2026 — Panda Fact Checker (PS01)
+
+- New repository for PS01 (hallucination detection and fact verification), started from Panda Teacher Companion.
+- **Fact check** is the home page. It splits an AI answer into claims and finds NCERT evidence for each. Every claim gets supported, contradicted or can't verify, plus a confidence score. It also recomputes arithmetic, checks textbook references and writes a corrected answer with citations.
+- **Review** queue: unverifiable or low-confidence claims wait for the teacher's verdict, and agreement with the checker is tracked.
+- **Benchmark:** 120 answers with planted errors. `npm run eval:hallu` reports precision, recall, F1, false-positive rate, recall per error type, correction accuracy, citation validity, latency and tokens. The offline run (model-free checks only) scores precision 100%, recall 50.7% and 0% false positives.
+- Removed features unrelated to PS01: teaching kits and the workspace, class planner, homework, test generator, book questions page, notes, history, the LearningPanda embed, sign-in bridge and partner API, and the pedagogy research library.
+
 ## 23 Dec 2026 — The whole app runs on Supabase Postgres
 
 - **Database moved from SQLite files to Postgres** (Supabase project `panda-teacher-companion`, Mumbai). Teachers, sessions' one-time tokens, kits, notes (with voice recordings), the 94-book catalog, 18,976 passages with their 384-number search vectors, the spelling vocabulary, 4,614 book questions and their answers are all tables in [`supabase/migrations/`](supabase/migrations). Row Level Security is on for every table and the public API roles have no access; only the app's server connects, with `DATABASE_URL`.

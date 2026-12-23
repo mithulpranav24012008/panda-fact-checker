@@ -19,13 +19,6 @@
     "typecheck": "tsc --noEmit",
     "ingest:embed": "tsx --env-file-if-exists=.env.local scripts/ingest/embed.ts",
     "eval:retrieval": "tsx --env-file-if-exists=.env.local scripts/eval/retrieval.ts",
-    "ask": "tsx --env-file-if-exists=.env.local scripts/agent/ask.ts",
-    "eval:agent": "tsx --env-file-if-exists=.env.local scripts/eval/agent.ts",
-    "test:e2e": "playwright test",
-    "eval:ratings": "tsx scripts/eval/ratings.ts",
-    "research:check": "tsx scripts/research/check-quotes.ts",
-    "questions:import": "tsx --env-file-if-exists=.env.local scripts/questions/import-answers.ts",
-    "lp:token": "tsx --env-file-if-exists=.env.local scripts/integration/sign-token.ts",
     "db:load": "tsx --env-file-if-exists=.env.local scripts/db/load-content.ts",
     "eval:halluset": "tsx scripts/eval/hallucination-set.ts",
     "eval:hallu": "tsx --env-file-if-exists=.env.local scripts/eval/hallucination.ts",
@@ -43,7 +36,6 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/better-sqlite3": "9.6.0",
     "@types/node": "24.19.5",

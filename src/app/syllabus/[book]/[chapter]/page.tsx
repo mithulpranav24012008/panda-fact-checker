@@ -10,7 +10,7 @@ import { teacherLang } from "@/lib/profile";
 import { pick } from "@/lib/ui-text";
 import { printedChapter } from "@/lib/syllabus/printed-chapter";
 
-export const metadata: Metadata = { title: "Chapter · Panda Teacher Companion" };
+export const metadata: Metadata = { title: "Chapter · Panda Fact Checker" };
 
 /** Reads the session cookie before rendering (to redirect signed-out visitors), so this route renders per request. */
 export const instant = false;
@@ -18,7 +18,7 @@ export const instant = false;
 const pageLabel = (a: number | null, b: number | null, ui: string) =>
   a == null ? null : b && b !== a ? pick(ui, `Pages ${a}–${b}`, `पृष्ठ ${a}–${b}`) : pick(ui, `Page ${a}`, `पृष्ठ ${a}`);
 
-/** A chapter of an NCERT book, page by page, with a shortcut to make a teaching kit for it. */
+/** A chapter of an NCERT book, page by page: the text the fact checker searches. */
 export default async function ChapterReader({ params }: { params: Promise<{ book: string; chapter: string }> }) {
   const teacher = await requireTeacher("/syllabus");
   await connection();
@@ -27,10 +27,9 @@ export default async function ChapterReader({ params }: { params: Promise<{ book
   const view = await loadChapter(book, Number(chapter));
   if (!view) notFound();
 
-  // The page's text and the kit follow the teacher's language from Settings (not the book's edition).
+  // The page's labels follow the teacher's language from Settings (not the book's edition).
   const ui = await teacherLang(teacher.id);
   const T = (en: string, hi: string) => pick(ui, en, hi);
-  const kitHref = `/?class=${view.cls}&subject=${encodeURIComponent(view.subject)}&chapter=${view.book.book_code}:${view.chapter}`;
   // Show a page label only where the page changes.
   const labels = view.passages.map((p) => pageLabel(p.page_start, p.page_end, ui));
   // An anchor (#page-N) at the first passage that contains each page, so a source can link to its exact page.
@@ -59,9 +58,6 @@ export default async function ChapterReader({ params }: { params: Promise<{ book
       }
     >
       <div className="flex flex-wrap gap-2">
-        <Link href={kitHref} className="btn-primary rounded-pill px-5 py-2.5 font-bold text-on-brand shadow-card">
-          {T("Make a teaching kit for this chapter", "इस अध्याय की टीचिंग किट बनाइए")}
-        </Link>
         <a href={view.pdfUrl} target="_blank" rel="noreferrer" className="rounded-pill border border-line bg-card px-5 py-2.5 font-semibold hover:border-brand">
           {pick(ui, `Open the ${view.publisher} PDF ↗`, `${view.publisher} PDF खोलें ↗`)}
         </a>

@@ -1,18 +1,13 @@
-# Demo video script (2–3 minutes)
+# Demo video script (2 minutes)
 
-Record the real app at 1920×1080 (browser zoom 110–125%, bookmarks bar hidden, notifications off). Run a production build (`npm run build && npm start`) for speed. Kits take 7–20 s on the free tier: either keep that wait in the video with the loading steps visible, or cut it and say so in a caption. Do not fake output.
+Record the real app at 1920×1080 with `GEMINI_API_KEY` set. A check takes 10–30 s on the free tier: keep the wait in the video with the progress line visible, or cut it and say so in a caption. Do not fake output.
 
 | Time | On screen | Say (example) |
 |---|---|---|
-| 0:00–0:15 | Title card: Panda Teacher Companion · Team Render Nest · "unofficial LearningPanda hackathon entry" | "Teachers often have to explain one topic five different ways, sometimes in two languages, the night before class. We built an AI agent that prepares that in seconds, from the NCERT book." |
-| 0:15–0:40 | Sign in as demo teacher → Syllabus → Class 10 Science → Chapter 9 Light → workspace opens set to that chapter → type "Explain refraction of light" → loading steps | "Pick any Class 10 or 12 chapter. The agent finds the right pages, writes a teaching kit, and then checks every fact against the book." |
-| 0:40–1:20 | Kit: Explain tab (point at the citation chips) → Mnemonics → Misconceptions → Exam practice (1/2/3/5 marks) → Sources (click one, show the page numbers and NCERT link) | "Every fact links to its page. Stories and mnemonics are marked as extra. Exam questions cover every mark type." |
-| 1:20–1:45 | Switch to हिन्दी → ask "संघवाद किसे कहते हैं?" → Hindi kit, Hindi interface; then "Both · दोनों" on a short question to show side by side | "Teachers can ask in English, Hindi or Hinglish and get the kit in either language, or both side by side, with NCERT Hindi terms." |
-| 1:45–2:10 | Type "Who won the IPL?" → refusal. Set Subject to "Any subject" and type "Give me questions from chapter 2" → it asks which class and subject | "It refuses off-syllabus and unsafe requests, and asks when a question could mean several chapters, instead of guessing." |
-| 2:10–2:35 | About page → "How well it works" numbers; or a slide with the evaluation tables from the README and the architecture diagram | "We tested it on 345 teacher questions in three languages across 23 question types: search, grounding, safety and prompt-injection results are all in the repository." |
-| 2:35–2:55 | History page → reopen a saved kit → Print / Save PDF | "Every kit is saved for class, and prints cleanly." |
-| 2:55–3:00 | Closing card with the GitHub link | "Panda Teacher Companion — built in one week by Team Render Nest." |
-
-Checklist before submitting: length 2:00–3:00 · no API keys, emails or terminal secrets on screen · no LearningPanda logo · captions in English (Hindi for the Hindi part if possible) · video link opens without sign-in · README links to the video · any AI tools used for the video added to `docs/ai-tools.md`.
-
-Screenshots of each step are in [docs/screenshots](docs/screenshots/).
+| 0:00–0:10 | Title card: Panda Fact Checker · PS01 · Team Render Nest | "AI answers sound right and are often wrong. We built an agent that checks them against the NCERT textbooks, claim by claim." |
+| 0:10–0:25 | Sign in as demo teacher → Fact check → *Try a sample with mistakes* | "This answer about electricity has four planted mistakes: a wrong unit, a wrong rule, a wrong sum and a made-up chapter." |
+| 0:25–1:00 | **Check facts** → summary tiles → claim cards: Supported / Contradicted / Can't verify chips, confidence bars, evidence links (open one: the NCERT PDF at that page), the correct version | "Each claim gets a verdict, how sure the checker is, and the textbook page that decides it. The judge may not use its own knowledge." |
+| 1:00–1:15 | Textbook references (Fabricated: "Class 10 Science has no chapter 15 … Electricity is chapter 11") and Calculations (3 + 6 = 8 ✗) | "References and sums are checked without any AI: the chapter list and the arithmetic." |
+| 1:15–1:30 | Corrected answer with [S1] citations → What changed | "It writes a corrected answer that cites its sources." |
+| 1:30–1:45 | Review page → an uncertain claim → choose a verdict | "Claims it can't settle go to a person. Teacher verdicts show how far to trust its confidence." |
+| 1:45–2:00 | `eval/results/hallucination.md` (precision, recall, F1, false-positive rate) and the GitHub link | "We measure it on a 120-answer benchmark with planted errors. Everything is in the repository." |

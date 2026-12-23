@@ -16,7 +16,7 @@ export function SignInCard() {
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // The kit language; the card's own text follows it.
+  // The interface language; the card's own text follows it.
   const [language, setLanguage] = useState<Lang>("en");
   const L = (en: string, hi: string) => pick(language, en, hi);
 
@@ -39,7 +39,7 @@ export function SignInCard() {
   return (
     <form onSubmit={submit} className="flex w-full max-w-md flex-col gap-4 rounded-card border border-card-border bg-card p-6 shadow-card sm:p-8">
       <h2 className="font-display text-2xl font-extrabold">{L("Sign in", "साइन इन")}</h2>
-      <p className="text-muted">{L("Start planning in under a minute. Your saved kits stay in this browser.", "एक मिनट से कम में तैयारी शुरू करें। आपकी सहेजी किट इसी ब्राउज़र में रहती हैं।")}</p>
+      <p className="text-muted">{L("Start checking in under a minute. Your review queue stays with this browser.", "एक मिनट से कम में जाँच शुरू करें। आपकी समीक्षा सूची इसी ब्राउज़र के साथ रहती है।")}</p>
       <fieldset className="flex flex-col gap-2">
         <legend className="text-sm font-semibold text-ink">{L("Language", "भाषा")}</legend>
         <div role="radiogroup" aria-label={L("Language", "भाषा")} className="flex flex-wrap gap-2">

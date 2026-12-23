@@ -8,7 +8,7 @@ import type { TeacherProfile } from "@/lib/profile-schema";
 type Subjects = Record<"10" | "12", string[]>;
 
 /**
- * What the teacher teaches: classes, subjects for each class, kit language.
+ * What the teacher teaches: classes, subjects for each class, interface language.
  * Shown once after the first sign-in (mode "welcome") and in Settings (mode "settings").
  */
 export function ProfileForm({ initial, defaultLanguage, subjects, mode, next = "/" }: { initial: TeacherProfile | null; defaultLanguage?: "en" | "hi" | "ta" | "both"; subjects: Subjects; mode: "welcome" | "settings"; next?: string }) {
@@ -122,14 +122,14 @@ export function ProfileForm({ initial, defaultLanguage, subjects, mode, next = "
           {mode === "welcome" ? "Save and start" : "Save changes"}
         </button>
         <span role="status" className="text-sm text-muted">
-          {state === "saving" ? "Saving…" : state === "saved" ? "Saved ✓ New kits and plans will start from these." : ""}
+          {state === "saving" ? "Saving…" : state === "saved" ? "Saved ✓ New fact checks will start from these." : ""}
         </span>
         {state === "error" && <p role="alert" className="text-sm text-danger">{message}</p>}
       </div>
       <p className="text-xs text-muted">
         {mode === "welcome"
-          ? "We ask this once. It sets the class, subject and language the workspace and planner start with; you can still pick anything each time, and change these later in Settings."
-          : "These are only starting points: you can still choose any class, subject and language for each kit or plan."}
+          ? "We ask this once. It sets the subjects the fact checker offers to search and the interface language; change these later in Settings."
+          : "These are only starting points: each check can still search all the books."}
       </p>
     </form>
   );

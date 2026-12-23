@@ -1,32 +1,30 @@
+import type { Metadata } from "next";
+import { connection } from "next/server";
 import { requireTeacher } from "@/lib/auth/current";
-import { Workspace, type WorkspaceInitial } from "@/components/workspace";
-import { getProfile } from "@/lib/profile";
-import { profileDefaults, subjectsFor } from "@/lib/profile-schema";
+import { getProfile, teacherLang } from "@/lib/profile";
+import { PageShell } from "@/components/page-shell";
+import { FactCheck } from "@/components/fact-check";
 
-type SearchParams = Promise<Record<string, string | string[] | undefined>>;
-
-const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
+export const metadata: Metadata = { title: "Fact check · Panda Fact Checker" };
 
 /** Reads the session cookie before rendering (to redirect signed-out visitors), so this route renders per request. */
 export const instant = false;
 
-/** The teaching workspace. Links from the syllabus and history pages can pre-fill it: /?class=10&subject=Science&chapter=jesc1:9 */
-export default async function Home({ searchParams }: { searchParams: SearchParams }) {
+export default async function HomePage() {
   const teacher = await requireTeacher("/");
-  const sp = await searchParams;
-  // Links (syllabus, history) can set class, subject and chapter; otherwise start from what the teacher teaches.
-  const profile = await getProfile(teacher.id);
-  const d = profileDefaults(profile);
-  const cls = one(sp.class) === "12" ? 12 : one(sp.class) === "10" ? 10 : d.cls;
-  const chapter = /^[a-z]{4,5}\d:\d{1,2}$/.test(one(sp.chapter)) ? one(sp.chapter) : "";
-  const lang = one(sp.lang);
-  const initial: WorkspaceInitial = {
-    cls,
-    subject: one(sp.subject) ? one(sp.subject).slice(0, 60) : one(sp.class) ? (subjectsFor(profile, cls).length === 1 ? subjectsFor(profile, cls)[0] : "") : d.subject,
-    chapterKey: chapter,
-    query: one(sp.q).slice(0, 500),
-    language: lang === "hi" ? "hi" : lang === "both" ? "both" : lang === "en" ? "en" : d.language,
-    mySubjects: { "10": subjectsFor(profile, 10), "12": subjectsFor(profile, 12) },
-  };
-  return <Workspace teacher={teacher.name} initial={initial} />;
+  await connection();
+  const [lang, profile] = await Promise.all([teacherLang(teacher.id), getProfile(teacher.id)]);
+  const subjects = (profile?.subjects ?? []).map((s) => ({ cls: Number(s.slice(0, 2)) as 10 | 12, subject: s.slice(3) }));
+  return (
+    <PageShell
+      lang={lang}
+      teacher={teacher.name}
+      title="Fact check"
+      titleHi="तथ्य जाँच"
+      intro="Paste an answer from any AI tool. Each claim is checked against the NCERT textbooks: supported, contradicted, or can't be verified, with how sure the checker is. Calculations are recomputed, textbook references are looked up, and you get a corrected answer with sources."
+      introHi="किसी भी AI टूल का उत्तर चिपकाएँ। हर दावे की जाँच NCERT पुस्तकों से होती है: समर्थित, विरोधाभासी, या जाँच नहीं हो सकी — और जाँचकर्ता कितना निश्चित है। गणनाएँ दोबारा की जाती हैं, पुस्तक के संदर्भ देखे जाते हैं, और स्रोतों के साथ सुधारा गया उत्तर मिलता है।"
+    >
+      <FactCheck language={lang} subjects={subjects} />
+    </PageShell>
+  );
 }

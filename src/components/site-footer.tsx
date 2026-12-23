@@ -2,13 +2,9 @@ import { pick, type UiLang } from "@/lib/ui-text";
 import Link from "next/link";
 
 const LINKS = [
-  { href: "/", en: "Workspace", hi: "कार्यक्षेत्र" },
-  { href: "/plan", en: "Planner", hi: "कक्षा योजना" },
-  { href: "/test", en: "Test generator", hi: "परीक्षा निर्माता" },
-  { href: "/syllabus", en: "Syllabus", hi: "पाठ्यक्रम" },
-  { href: "/questions", en: "Book questions", hi: "पुस्तक के प्रश्न" },
-  { href: "/history", en: "History", hi: "इतिहास" },
-  { href: "/notes", en: "Notes", hi: "नोट्स" },
+  { href: "/", en: "Fact check", hi: "तथ्य जाँच" },
+  { href: "/review", en: "Review", hi: "समीक्षा" },
+  { href: "/syllabus", en: "Textbooks", hi: "पाठ्यपुस्तकें" },
   { href: "/about", en: "About", hi: "परिचय" },
 ];
 
@@ -18,9 +14,9 @@ export function SiteFooter({ lang = "en" }: { lang?: UiLang }) {
     <footer className="mt-12 bg-footer text-white/70 print:hidden">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-12 sm:flex-row sm:items-start sm:justify-between sm:px-6">
         <div className="max-w-sm">
-          <p className="font-display text-lg font-extrabold tracking-tight text-white">Panda Teacher Companion</p>
+          <p className="font-display text-lg font-extrabold tracking-tight text-white">Panda Fact Checker</p>
           <p className="mt-2 text-sm">
-            {pick(lang, "Teaching kits grounded in the NCERT textbooks. CBSE Class 10 and 12, in English, Hindi and Tamil.", "शिक्षकों के लिए शिक्षण किट, NCERT की किताबों पर आधारित। CBSE कक्षा 10 और 12, अंग्रेज़ी, हिन्दी और तमिल में।")}
+            {pick(lang, "Checks AI-generated answers against the NCERT textbooks, claim by claim. CBSE Class 10 and 12.", "AI के उत्तरों की NCERT पुस्तकों से दावा-दर-दावा जाँच। CBSE कक्षा 10 और 12।")}
           </p>
         </div>
         <nav aria-label={pick(lang, "Footer", "फ़ुटर")} className="flex flex-wrap gap-2 text-sm">
@@ -33,7 +29,7 @@ export function SiteFooter({ lang = "en" }: { lang?: UiLang }) {
       </div>
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-7xl px-4 py-5 text-xs sm:px-6">
-          {pick(lang, "Unofficial entry to the LearningPanda National AI Agents Hackathon 2026 · Team Render Nest", "LearningPanda National AI Agents Hackathon 2026 की अनौपचारिक प्रविष्टि · Team Render Nest")}
+          {pick(lang, "PS01 entry, LearningPanda National AI Agent Hackathon · Team Render Nest", "PS01 प्रविष्टि, LearningPanda National AI Agent Hackathon · Team Render Nest")}
         </p>
       </div>
     </footer>

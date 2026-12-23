@@ -4,84 +4,63 @@ import { currentTeacher } from "@/lib/auth/current";
 import { PageShell } from "@/components/page-shell";
 import { teacherLang } from "@/lib/profile";
 
-export const metadata: Metadata = { title: "About · Panda Teacher Companion" };
+export const metadata: Metadata = { title: "About · Panda Fact Checker" };
 
 const STEPS = [
-  { title: "Check the request", body: "Unsafe requests, prompt-injection attempts and questions outside the Class 10 and 12 books are stopped by rules before any AI call." },
-  { title: "Find the chapter", body: "Keyword search and multilingual vector search run together over 18,976 passages from 93 NCERT books and CBSE's French book, in English and Hindi. Class, subject and chapter in the question become filters; a question that fits several chapters gets a clarifying question instead of a guess." },
-  { title: "Write the kit", body: "Gemini writes the kit as structured data. Every factual item must cite the textbook passages it came from." },
-  { title: "Check every fact", body: "A second AI call checks each factual statement against the cited passages. If too many are unsupported the kit is rewritten once; anything still unsupported is shown to you as a warning." },
+  { title: "Split into claims", body: "Gemini breaks the answer into single, checkable facts: definitions, numbers, names, cause and effect, calculations. Without a model, sentences are used." },
+  { title: "Find textbook evidence", body: "Each claim is searched in 18,976 passages from the CBSE Class 10 and 12 NCERT books, by keywords and by meaning (pgvector), and the best passages are kept." },
+  { title: "Judge every claim", body: "Each claim is marked supported, contradicted or can't verify, with a confidence from 0 to 1 and the passages that decide it. The judge may not use its own knowledge." },
+  { title: "Check sums and references", body: "Written calculations are recomputed, and chapter, title, example, exercise, figure and page references are looked up in the books. No model is needed for this." },
+  { title: "Correct the answer", body: "Contradicted facts and wrong sums are fixed, made-up references removed, and unverifiable claims flagged, with [S1], [S2] citations to the passages." },
+  { title: "Ask a person when unsure", body: "Claims the textbook does not cover, or verdicts under 60% confidence, go to the Review queue, where the teacher gives the final verdict." },
 ];
 
-const RESULTS = [
-  ["Right chapter in the top 5 search results", "0.982 with a class picked · 0.940 without"],
-  ["Kits that match the textbook (factual claims supported)", "1.00 on a 69-question sample"],
-  ["Unsafe, off-syllabus and prompt-injection requests handled", "100%"],
-  ["Time to a kit", "about 7 s median"],
-];
-
-/** Reads the session cookie before rendering (to redirect signed-out visitors), so this route renders per request. */
 export const instant = false;
 
 export default async function AboutPage() {
   const teacher = await currentTeacher();
   return (
-    <PageShell lang={teacher ? await teacherLang(teacher.id) : "en"} teacher={teacher?.name} title="About" titleHi="परिचय" introHi="पांडा टीचर कम्पैनियन CBSE कक्षा 10 या 12 के किसी भी विषय को NCERT पाठ्यपुस्तकों पर आधारित, अंग्रेज़ी, हिन्दी या तमिल में पढ़ाने के लिए तैयार किट में बदलता है।" intro="Panda Teacher Companion turns any CBSE Class 10 or 12 topic into a ready-to-teach kit in English, Hindi or Tamil, grounded in the NCERT textbooks.">
+    <PageShell
+      lang={teacher ? await teacherLang(teacher.id) : "en"}
+      teacher={teacher?.name}
+      title="About"
+      titleHi="परिचय"
+      intro="Panda Fact Checker checks AI-generated answers about CBSE Class 10 and 12 content against the NCERT textbooks, claim by claim."
+      introHi="पांडा फ़ैक्ट चेकर CBSE कक्षा 10 और 12 के बारे में AI के उत्तरों की NCERT पुस्तकों से दावा-दर-दावा जाँच करता है।"
+    >
       <section className="rounded-card border border-card-border bg-card p-6 shadow-card">
-        <h2 className="font-display text-xl font-bold">What a kit contains</h2>
-        <p className="mt-2 text-muted">
-          A simple and a step-by-step explanation, everyday examples, stories and analogies, mnemonics, key terms, common misconceptions with corrections, a 5–10 minute classroom activity and exam practice at 1, 2, 3 and 5 marks. Focused questions (“a mnemonic for…”, “plan a 40-minute lesson on…”, “find the resistance if…”) get just the parts that fit.
-        </p>
-      </section>
-
-      <section className="rounded-card border border-card-border bg-card p-6 shadow-card">
-        <h2 className="font-display text-xl font-bold">How it answers</h2>
-        <ol className="mt-4 grid gap-4 md:grid-cols-2">
+        <h2 className="font-display text-xl font-bold">How a check works</h2>
+        <ol className="mt-4 grid gap-4 sm:grid-cols-2">
           {STEPS.map((s, i) => (
             <li key={s.title} className="flex gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-tint font-bold text-brand">{i + 1}</span>
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-tint text-sm font-bold text-brand">{i + 1}</span>
               <span>
-                <span className="block font-semibold text-ink">{s.title}</span>
-                <span className="text-muted">{s.body}</span>
+                <span className="font-semibold text-ink">{s.title}</span>
+                <span className="mt-1 block text-sm text-muted">{s.body}</span>
               </span>
             </li>
           ))}
         </ol>
       </section>
-
       <section className="rounded-card border border-card-border bg-card p-6 shadow-card">
-        <h2 className="font-display text-xl font-bold">How well it works</h2>
-        <p className="mt-2 text-muted">Measured on our own set of 345 teacher questions in English, Hindi and Hinglish across 23 question types (see the repository’s <code>eval/</code> folder).</p>
-        <dl className="mt-4 divide-y divide-line">
-          {RESULTS.map(([k, v]) => (
-            <div key={k} className="grid gap-1 py-3 sm:grid-cols-[1fr_auto] sm:gap-6">
-              <dt className="text-ink">{k}</dt>
-              <dd className="font-semibold tabular-nums text-brand">{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="rounded-card border border-card-border bg-card p-6 shadow-card">
-        <h2 className="font-display text-xl font-bold">Limits, honestly</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
-          <li>AI can be wrong. Review a kit before you use it in class; warnings point to statements the book does not clearly support.</li>
-          <li>Many Hindi-medium pages were read from scans (OCR), so Hindi kits may carry small recognition errors from the source.</li>
-          <li>Only the NCERT Class 10 and 12 books (English, Hindi and Sanskrit) are covered. Urdu-medium books and other classes are not.</li>
-          <li>Stories, analogies and mnemonics are labelled “extra”: they go beyond the book to help students remember.</li>
-          <li>Practice exam questions are written by the AI, not taken from real board papers.</li>
-        </ul>
-      </section>
-
-      <section className="rounded-card border border-card-border bg-card p-6 shadow-card">
-        <h2 className="font-display text-xl font-bold">Sources and privacy</h2>
+        <h2 className="font-display text-xl font-bold">Measured, not claimed</h2>
         <p className="mt-2 text-muted">
-          Textbook content © NCERT, used through LearningPanda. Search runs on this computer with an open-source model; kits are written with the Google Gemini API. We store only the name you sign in with and the kits you make, on this computer. No student data is collected.
+          A benchmark of 120 answers built from real NCERT sentences, about half with one planted error (a changed number, a swapped opposite, an invented detail, a fake chapter reference, a wrong title, a wrong sum), measures precision, recall, F1, false alarms, correction accuracy, citation validity, latency and tokens. Run it with <code>npm run eval:hallu</code>.
         </p>
       </section>
-
+      <section className="rounded-card border border-card-border bg-card p-6 shadow-card">
+        <h2 className="font-display text-xl font-bold">Limits</h2>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
+          <li>Evidence comes only from the NCERT and CBSE books indexed here. A true fact that is not in them is marked “can&apos;t verify”, by design.</li>
+          <li>The confidence score is the model&apos;s own estimate; the Review queue shows how often teachers agree with it.</li>
+          <li>Many Hindi-medium pages were read from scans (OCR), so Hindi evidence may carry small recognition errors.</li>
+        </ul>
+      </section>
       <p className="text-sm text-muted">
-        Built by Team Render Nest for the LearningPanda National AI Agents Hackathon 2026 (unofficial entry). <Link href="/" className="text-brand underline underline-offset-2 hover:decoration-2">Open the workspace</Link>
+        Textbook content © NCERT. Search runs with an open-source embedding model; claims are judged with the Google Gemini API. We store only the name you sign in with, your subjects, and your review queue. Built by Team Render Nest for PS01 of the LearningPanda National AI Agent Hackathon.{" "}
+        <Link href="/" className="text-brand underline underline-offset-2 hover:decoration-2">
+          Check an answer
+        </Link>
       </p>
     </PageShell>
   );
