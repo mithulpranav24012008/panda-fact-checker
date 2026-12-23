@@ -20,10 +20,16 @@ describe("fact-check headline", () => {
 });
 
 describe("degraded note", () => {
+  const none = { claims: 1, unchecked: 1 };
+  it("gives the real reason when no claim was judged, whichever step failed", () => {
+    const raw = "The second search of all books could not be judged (429 quota), so some results may be too strict.";
+    expect(degradedNote(raw, none)).toMatch(/usage limit/);
+    expect(degradedNote(raw, { claims: 2, unchecked: 0 })).toMatch(/last search/);
+  });
   it("hides the raw model error", () => {
-    const quota = degradedNote('The textbook judge could not run ({"error":{"code":429,"message":"You exceeded your current quota); only arithmetic and citations were checked.');
+    const quota = degradedNote('The textbook judge could not run ({"error":{"code":429,"message":"You exceeded your current quota); only arithmetic and citations were checked.', none);
     expect(quota).toMatch(/usage limit/);
-    const other = degradedNote("The textbook judge could not run (fetch failed); only arithmetic and citations were checked.");
+    const other = degradedNote("The textbook judge could not run (fetch failed); only arithmetic and citations were checked.", none);
     expect(other).toMatch(/not available right now/);
     for (const n of [quota, other]) expect(n).not.toMatch(/[{}]|429|fetch failed/);
   });

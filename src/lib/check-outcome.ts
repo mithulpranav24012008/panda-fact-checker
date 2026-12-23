@@ -16,11 +16,12 @@ export function outcomeOf(s: CheckReport["summary"]): Outcome {
 }
 
 /** A readable note for a check that could not fully run. The raw model error goes to the server log only. */
-export function degradedNote(raw: string): string {
+export function degradedNote(raw: string, summary: Pick<CheckReport["summary"], "claims" | "unchecked">): string {
   if (/^No Gemini key/i.test(raw)) return "No AI model is set up here, so claims were not compared with the textbook.";
   const quota = /\b429\b|quota|RESOURCE_EXHAUSTED/i.test(raw);
-  if (/^The claim splitter/i.test(raw)) return "The AI model could not split this answer into claims, so it was checked sentence by sentence.";
-  if (/^The second search/i.test(raw)) return "The last search across all books could not finish, so some \"Can't verify\" results may be too strict.";
+  const someJudged = summary.unchecked < summary.claims;
+  if (someJudged && /^The claim splitter/i.test(raw)) return "The AI model could not split this answer into claims, so it was checked sentence by sentence.";
+  if (someJudged && /^The second search/i.test(raw)) return "The last search across all books could not finish, so some \"Can't verify\" results may be too strict.";
   return quota
     ? "The AI model has reached its usage limit, so claims were not compared with the textbook. Please try again later."
     : "The AI model is not available right now, so claims were not compared with the textbook. Please try again later.";

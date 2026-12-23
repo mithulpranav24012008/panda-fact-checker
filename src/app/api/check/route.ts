@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     );
     console.log(`[check] ${report.summary.claims} claims, ${report.meta.latency_ms.total} ms, ${report.meta.tokens.input + report.meta.tokens.output} tokens`);
     if (report.meta.degraded) console.warn(`[check] degraded: ${report.meta.degraded}`);
-    const meta = { ...report.meta, degraded: report.meta.degraded && degradedNote(report.meta.degraded) };
+    const meta = { ...report.meta, degraded: report.meta.degraded && degradedNote(report.meta.degraded, report.summary) };
     return Response.json({ ...report, meta, review_added });
   } catch (err) {
     if (err instanceof QuotaExhaustedError) return json(503, "quota_exhausted", "Today's free AI quota is used up. Try again tomorrow.");
