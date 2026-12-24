@@ -60,8 +60,10 @@ async function open(): Promise<Db> {
 
 async function openPostgres(url: string): Promise<Db> {
   const { default: postgres } = await import("postgres");
-  // The Supabase transaction pooler does not keep prepared statements between transactions.
-  const sql = postgres(url, { prepare: false, max: Number(process.env.DATABASE_POOL_MAX ?? 5), idle_timeout: 20, onnotice: () => {} });
+  // The Supabase transaction pooler does not keep prepared statements between transactions, and it can lose replies
+  // when several queries are sent at once on one connection (a check with many claims then waits forever).
+  // max_pipeline: 1 makes extra queries wait for a free connection instead.
+  const sql = postgres(url, { prepare: false, max: Number(process.env.DATABASE_POOL_MAX ?? 5), max_pipeline: 1, idle_timeout: 20, onnotice: () => {} });
   const wrap = (s: typeof sql | import("postgres").TransactionSql): Db => ({
     async query<T>(text: string, params: unknown[] = []) {
       return (await s.unsafe(text, params as never[])) as unknown as T[];
