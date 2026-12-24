@@ -81,27 +81,36 @@ The schema is in [`supabase/migrations/`](supabase/migrations). Row Level Securi
 
 ## Evaluation
 
-**Hallucination benchmark.** The set has 119 short answers, most built from real NCERT sentences and some from worked sums: 48 are correct and 71 carry one planted error: a changed number, a swapped opposite, an invented detail, a fake chapter, a wrong chapter title or a wrong sum. Results are in [eval/results/hallucination.md](eval/results/hallucination.md). How the set is built, and its limits, are in [docs/ps01.md](docs/ps01.md#benchmark).
+**Hallucination benchmark.** The set has 119 short answers, most built from real NCERT sentences and some from worked sums: 48 are correct and 71 carry one planted error: a changed number, a swapped opposite, an invented detail, a fake chapter, a wrong chapter title or a wrong sum. A second, held-out set has 110 new answers and adds right sums that use the wrong formula. Full results: [held-out](eval/results/holdout-after.md) and [original](eval/results/hallucination.md). How the sets are built, and their limits, are in [docs/ps01.md](docs/ps01.md#benchmark).
 
-| Measure | With Gemini | Offline (no model) |
+The checker was scored before and after a fix for false alarms, on two sets. **The held-out set is the fairer test:** the fix was developed while looking at the original set, and the held-out answers were not used for it. Every answer in both sets was judged.
+
+| Held-out set (110 answers: 70 with an error, 40 correct) | Before the fix | After the fix |
 |---|---|---|
-| Precision | 83.3% | 100% |
-| Recall | 98.6% (70 of 71) | 50.7% |
-| F1 | 90.3% | 67.3% |
-| False-positive rate | 29.2% (14 of 48) | 0% |
-| Planted number or term put back in the corrected answer | 77.3% of 22 | not measured |
-| Textbook references judged correctly (chapter number and title only) | 36 of 36 | 36 of 36 |
+| Precision | 85.5% | **96.9%** |
+| Recall | 92.9% (65 of 70) | **90.0% (63 of 70)** |
+| F1 | 89.0% | **93.3%** |
+| False-positive rate | 27.5% (11 of 40) | **5.0% (2 of 40)** |
 
-**Main weakness: false alarms.** Nine of the 14 are correct worked sums. The checker treats made-up values in a problem ("an object of mass 5 kg") as claims the textbook should confirm, and marks them "can't verify". Several others come from test sentences that the PDF text garbled. These are first-run scores, with nothing tuned on the set.
+| Original set (119 answers: 71 with an error, 48 correct) | Before the fix | After the fix | Offline (no model) |
+|---|---|---|---|
+| Precision | 83.3% | 92.1% | 100% |
+| Recall | 98.6% (70 of 71) | 98.6% (70 of 71) | 50.7% |
+| F1 | 90.3% | 95.2% | 67.3% |
+| False-positive rate | 29.2% (14 of 48) | 12.5% (6 of 48) | 0% |
+| Planted number or term put back in the corrected answer | 77.3% of 22 | 81.8% of 22 | not measured |
+| Textbook references judged correctly (chapter number and title only) | 36 of 36 | 36 of 36 | 36 of 36 |
 
-**Fix in progress (23 Dec 2026).** The table above is the version before the false-alarm fix. The checker no longer looks up made-up problem values, searches every book before saying "can't verify", and has clearer rules for worked sums. The free Gemini quota ran out partway through rescoring, so there is only a partial comparison, on the 58 answers both versions judged:
+A blind check of the held-out labels found 7 bad items ([holdout-audit.json](eval/hallucination/holdout-audit.json)). **Second score, without those 7** (103 answers): precision 98.4%, recall 91.0% (61 of 67), F1 94.6%, false-positive rate 2.8% (1 of 36). Before the fix it was 87.5%, 94.0% (63 of 67), 90.6% and 25.0% (9 of 36).
 
-| Same 58 answers | Before | After |
-|---|---|---|
-| Planted errors caught | 33 of 33 | 33 of 33 |
-| Correct answers wrongly flagged | 7 of 25 | 2 of 25 |
+**What got worse.** On the held-out set the fixed checker misses two planted errors that the old one flagged, so recall fell from 92.9% to 90.0%. In both, the step that splits the answer into claims quietly corrected the mistake, and the corrected claim was then marked supported: "February 1836" became 1848, and "8 / 2 = 4" became "2 / 8 = 0.25". The second is a right sum with the wrong formula, a type where the old checker caught 10 of 10 and the new one catches 9 of 10. (The old one flagged that answer only because no textbook mentions its made-up numbers.) On the original set, three correct answers are now wrongly flagged that were not before.
 
-Small changes made after that run have not been scored. A second set of 110 unseen answers (`--holdout`) guards against tuning to the first; the version before the fix scored precision 85.5%, recall 92.9%, F1 89.0% and a 27.5% false-positive rate on it. The fixed version has not been scored on it yet.
+**What still goes wrong.**
+
+- **Swapped opposites are the weakest type:** 6 of 10 caught on the held-out set, the same as before the fix. In two of the four misses the splitting step dropped or rewrote the wrong word. In the other two the judge marked the claim supported even though the reason it gave quotes the right word from the book. The one miss on the original set is also a dropped word.
+- **Similar chapter titles:** one wrong chapter title (of 10) passes on the held-out set, because the title check accepts titles that share most of their words.
+- **Correct sums still flagged:** 1 of 10 on the held-out set and 4 of 12 on the original set. In three the judge misread a correct calculation; in the other two it did not find the formula in the passages it was given.
+- **The other three false alarms** are sentences that make little sense alone ("the given differential equation is…"), or that the judge read too strictly.
 
 **Evidence retrieval** (285 of the 345 [test questions](eval/test-questions.md) name an expected chapter; 271 are scored with a class filter). Measured on 18–19 Dec with the earlier SQLite index, before search moved to Postgres:
 

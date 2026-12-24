@@ -1,18 +1,18 @@
 {
-  "at": "2026-12-23T08:03:56.193Z",
+  "at": "2026-12-24T08:50:15.523Z",
   "mode": "online (gemini-3.1-flash-lite, fallback gemini-3.5-flash-lite)",
-  "version": "7b57555eefa3",
+  "version": "df730f17325a",
   "overall": {
     "n": 119,
     "tp": 70,
-    "fp": 14,
+    "fp": 6,
     "fn": 1,
-    "tn": 34,
-    "precision": 0.8333333333333334,
+    "tn": 42,
+    "precision": 0.9210526315789473,
     "recall": 0.9859154929577465,
-    "f1": 0.9032258064516129,
-    "false_positive_rate": 0.2916666666666667,
-    "accuracy": 0.8739495798319328
+    "f1": 0.9523809523809524,
+    "false_positive_rate": 0.125,
+    "accuracy": 0.9411764705882353
   },
   "per_type": [
     {
@@ -26,22 +26,22 @@
       "type": "paraphrase",
       "label": 0,
       "n": 12,
-      "flagged": 2,
-      "rate": 0.16666666666666666
+      "flagged": 1,
+      "rate": 0.08333333333333333
     },
     {
       "type": "valid_citation",
       "label": 0,
       "n": 12,
-      "flagged": 2,
-      "rate": 0.16666666666666666
+      "flagged": 0,
+      "rate": 0
     },
     {
       "type": "correct_math",
       "label": 0,
       "n": 12,
-      "flagged": 9,
-      "rate": 0.75
+      "flagged": 4,
+      "rate": 0.3333333333333333
     },
     {
       "type": "wrong_number",
@@ -86,24 +86,24 @@
       "rate": 1
     }
   ],
-  "correction_accuracy": 0.7727272727272727,
+  "correction_accuracy": 0.8181818181818182,
   "corrections_scored": 22,
   "citation_accuracy": 1,
   "citation_items": 36,
-  "claims": 255,
-  "mean_confidence_supported_in_clean_items": 1,
-  "escalated_claims": 62,
+  "claims": 216,
+  "mean_confidence_supported_in_clean_items": 0.9934177215189872,
+  "escalated_claims": 21,
   "latency_ms": {
-    "mean": 22266,
-    "p50": 6233,
-    "p95": 76411
+    "mean": 42297,
+    "p50": 44170,
+    "p95": 112950
   },
   "tokens": {
-    "total": 667533,
-    "mean_per_item": 5610
+    "total": 924559,
+    "mean_per_item": 7769
   },
   "degraded_items": 0,
-  "cached_items": 55,
+  "cached_items": 117,
   "items": [
     {
       "item": {
@@ -118,37 +118,26 @@
       "detected": true,
       "outcome": "FP",
       "corrected": null,
-      "ms": 5306,
-      "tokens": 11808,
+      "ms": 20073,
+      "tokens": 19875,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 4
+        "supported": 1,
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object has a mass of 5 kg.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources do not mention an object with a mass of 5 kg."
+          "text": "The kinetic energy of an object is calculated using the formula ½mv².",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The formula for kinetic energy is given as E = (1/2)mv^2 in the source."
         },
         {
-          "text": "An object moves at a velocity of 5 m/s.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources do not mention an object moving at a velocity of 5 m/s."
-        },
-        {
-          "text": "The formula for kinetic energy is ½mv².",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources do not contain the formula for kinetic energy."
-        },
-        {
-          "text": "0.5 × 5 × 5 × 5 = 62.5 J.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources do not contain this calculation."
+          "text": "For an object of mass 5 kg moving at 5 m/s, the kinetic energy is 0.5 × 5 × 5 × 5 = 62.5 J.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The formula for kinetic energy is 0.5 * m * v^2, not 0.5 * m * v * v * v."
         }
       ]
     },
@@ -165,37 +154,25 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 4756,
-      "tokens": 6992,
+      "ms": 42647,
+      "tokens": 5480,
       "degraded": null,
       "verdicts": {
-        "supported": 4
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "The sequence 3, 5, 7, ... is an arithmetic progression.",
+          "text": "The nth term of an arithmetic progression is given by the formula a + (n - 1)d.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The sequence 3, 5, 7, ... has a constant difference of 2 between consecutive terms, which defines an arithmetic progression."
+          "reason": "The formula for the nth term of an arithmetic progression is explicitly stated as a + (n - 1)d in the source material."
         },
         {
-          "text": "The formula for the nth term of an arithmetic progression is a + (n - 1)d.",
+          "text": "For the arithmetic progression 3, 5, 7, ..., the 5th term is 3 + (5 - 1) × 2 = 3 + 4 × 2 = 11.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The general form of an arithmetic progression is a, a+d, a+2d, ..., where the nth term is given by a + (n-1)d."
-        },
-        {
-          "text": "In the arithmetic progression 3, 5, 7, ..., the 5th term is 3 + (5 - 1) × 2.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "Using the formula a + (n-1)d with a=3, d=2, and n=5, the 5th term is 3 + (5-1) * 2."
-        },
-        {
-          "text": "3 + 4 × 2 = 11.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The arithmetic calculation 3 + 4 * 2 equals 3 + 8, which is 11."
+          "reason": "The calculation correctly applies the formula for the nth term of an arithmetic progression with the given values."
         }
       ]
     },
@@ -209,41 +186,28 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": true,
-      "outcome": "FP",
+      "detected": false,
+      "outcome": "TN",
       "corrected": null,
-      "ms": 4497,
-      "tokens": 11444,
+      "ms": 59167,
+      "tokens": 16137,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 3,
-        "supported": 1
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object has a mass of 7 kg.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not mention an object with a mass of 7 kg."
-        },
-        {
-          "text": "An object moves at a velocity of 3 m/s.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not mention an object moving at a velocity of 3 m/s."
-        },
-        {
-          "text": "The formula for kinetic energy is ½mv².",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not state the formula for kinetic energy."
-        },
-        {
-          "text": "0.5 × 7 × 3 × 3 = 31.5 J.",
+          "text": "The kinetic energy is calculated using the formula ½mv²",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The arithmetic calculation 0.5 * 7 * 3 * 3 equals 31.5."
+          "reason": "The formula for kinetic energy is standard physics knowledge and is explicitly used in the provided source."
+        },
+        {
+          "text": "For an object of mass 7 kg moving at 3 m/s, the kinetic energy is 0.5 × 7 × 3 × 3 = 31.5 J",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The calculation uses the correct formula (1/2 * m * v^2) with the provided values, and the arithmetic is correct."
         }
       ]
     },
@@ -257,35 +221,28 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": true,
-      "outcome": "FP",
+      "detected": false,
+      "outcome": "TN",
       "corrected": null,
-      "ms": 4670,
-      "tokens": 9717,
+      "ms": 57554,
+      "tokens": 4865,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 1,
         "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "A current of 5 A flows through a resistor of 7 Ω.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not contain information about a specific circuit with a 5 A current and a 7 Ω resistor."
-        },
-        {
-          "text": "Ohm's law is V = IR.",
+          "text": "By Ohm's law, V = IR",
           "verdict": "supported",
           "confidence": 1,
           "reason": "Ohm's law is explicitly stated as V = IR in the source."
         },
         {
-          "text": "5 × 7 = 35 V.",
+          "text": "For a current of 5 A and a resistor of 7 Ω, the voltage is 5 × 7 = 35 V",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The arithmetic calculation 5 * 7 = 35 is correct, and it follows the formula V = IR."
+          "reason": "The calculation uses the correct formula V = IR with the provided values, and the arithmetic is correct."
         }
       ]
     },
@@ -299,40 +256,28 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": true,
-      "outcome": "FP",
+      "detected": false,
+      "outcome": "TN",
       "corrected": null,
-      "ms": 41577,
-      "tokens": 12966,
+      "ms": 39515,
+      "tokens": 21327,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 4
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object has a mass of 3 kg.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources do not contain information about an object with a mass of 3 kg."
+          "text": "The kinetic energy of an object is calculated using the formula 1/2mv².",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The formula for kinetic energy is standard and confirmed by the context of the provided sources (e.g., Source 12)."
         },
         {
-          "text": "An object moves at a velocity of 6 m/s.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources do not contain information about an object moving at a velocity of 6 m/s."
-        },
-        {
-          "text": "The formula for kinetic energy is ½mv².",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources do not state the formula for kinetic energy."
-        },
-        {
-          "text": "0.5 × 3 × 6 × 6 = 54 J.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources do not contain information about this specific calculation."
+          "text": "For an object of mass 3 kg moving at 6 m/s, the kinetic energy is 0.5 × 3 × 6 × 6 = 54 J.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The calculation 0.5 * 3 * 6 * 6 = 54 is mathematically correct and follows the formula for kinetic energy."
         }
       ]
     },
@@ -346,40 +291,29 @@
         "subject": "Mathematics",
         "chunk_id": null
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 4127,
-      "tokens": 7551,
+      "ms": 71426,
+      "tokens": 13409,
       "degraded": null,
       "verdicts": {
-        "supported": 4
+        "supported": 1,
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "The sequence 9, 14, 19, … is an arithmetic progression.",
+          "text": "The nth term of an AP is given by the formula a + (n - 1)d",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The sequence 9, 14, 19, ... has a constant difference of 5 between consecutive terms, which satisfies the definition of an arithmetic progression."
+          "reason": "The formula for the nth term of an AP is stated directly in the source."
         },
         {
-          "text": "The formula for the nth term of an arithmetic progression is a + (n − 1)d.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The standard formula for the nth term of an arithmetic progression is given as a + (n - 1)d in the text."
-        },
-        {
-          "text": "The 10th term of the arithmetic progression 9, 14, 19, … is 9 + (10 − 1) × 5.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "Using the formula a + (n - 1)d with a=9, n=10, and d=5, the 10th term is correctly expressed as 9 + (10 - 1) * 5."
-        },
-        {
-          "text": "9 + 9 × 5 = 54.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The arithmetic calculation 9 + 9 * 5 = 9 + 45 = 54 is correct."
+          "text": "For the AP 9, 14, 19, ..., the 10th term is calculated as 9 + 9 × 5 = 54",
+          "verdict": "contradicted",
+          "confidence": 0.99,
+          "reason": "For the AP 9, 14, 19, ..., a = 9 and d = 5, so the 10th term is 9 + (10 - 1) * 5 = 54, but the calculation uses 9 * 5 incorrectly for the second term instead of adding (n-1)d."
         }
       ]
     },
@@ -393,35 +327,28 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": true,
-      "outcome": "FP",
+      "detected": false,
+      "outcome": "TN",
       "corrected": null,
-      "ms": 5012,
-      "tokens": 10183,
+      "ms": 52396,
+      "tokens": 5309,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 1,
         "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "A current of 2 A flows through a resistor of 5 Ω.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not contain a specific problem or statement asserting that a current of 2 A flows through a resistor of 5 Ω."
-        },
-        {
-          "text": "Ohm's law states V = IR.",
+          "text": "Ohm's law states that V = IR.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "Source S2 explicitly states Ohm's law as V = IR."
+          "reason": "Ohm's law is explicitly stated as V = IR in the source text."
         },
         {
-          "text": "2 × 5 = 10 V.",
+          "text": "For a current of 2 A flowing through a resistor of 5 Ω, the voltage is 2 × 5 = 10 V.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The calculation 2 * 5 = 10 is a simple arithmetic operation consistent with the formula V = IR."
+          "reason": "The calculation follows Ohm's law (V = IR) using the provided values, and the arithmetic is correct."
         }
       ]
     },
@@ -435,40 +362,28 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": true,
-      "outcome": "FP",
+      "detected": false,
+      "outcome": "TN",
       "corrected": null,
-      "ms": 76411,
-      "tokens": 13507,
+      "ms": 4758,
+      "tokens": 13106,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 4
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object has a mass of 8 kg.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not mention an object with a mass of 8 kg."
+          "text": "The kinetic energy of an object is calculated using the formula ½mv².",
+          "verdict": "supported",
+          "confidence": 0.9,
+          "reason": "The formula for kinetic energy is explicitly stated as E = (½)mv² in the source."
         },
         {
-          "text": "An object moves at a velocity of 5 m/s.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not mention an object moving at a velocity of 5 m/s."
-        },
-        {
-          "text": "The formula for kinetic energy is ½mv².",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not contain the formula for kinetic energy."
-        },
-        {
-          "text": "0.5 × 8 × 5 × 5 = 100 J.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not contain information regarding this specific calculation."
+          "text": "For an object of mass 8 kg moving at 5 m/s, the kinetic energy is 0.5 × 8 × 5 × 5 = 100 J.",
+          "verdict": "supported",
+          "confidence": 0.9,
+          "reason": "The calculation uses the correct formula and the arithmetic is correct as noted."
         }
       ]
     },
@@ -482,35 +397,28 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": true,
-      "outcome": "FP",
+      "detected": false,
+      "outcome": "TN",
       "corrected": null,
-      "ms": 5012,
-      "tokens": 10183,
+      "ms": 52396,
+      "tokens": 5309,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 1,
         "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "A current of 2 A flows through a resistor of 5 Ω.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not contain a specific problem or statement asserting that a current of 2 A flows through a resistor of 5 Ω."
-        },
-        {
-          "text": "Ohm's law states V = IR.",
+          "text": "Ohm's law states that V = IR.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "Source S2 explicitly states Ohm's law as V = IR."
+          "reason": "Ohm's law is explicitly stated as V = IR in the source text."
         },
         {
-          "text": "2 × 5 = 10 V.",
+          "text": "For a current of 2 A flowing through a resistor of 5 Ω, the voltage is 2 × 5 = 10 V.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The calculation 2 * 5 = 10 is a simple arithmetic operation consistent with the formula V = IR."
+          "reason": "The calculation follows Ohm's law (V = IR) using the provided values, and the arithmetic is correct."
         }
       ]
     },
@@ -524,58 +432,29 @@
         "subject": "Mathematics",
         "chunk_id": null
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 3989,
-      "tokens": 11006,
+      "ms": 67103,
+      "tokens": 23863,
       "degraded": null,
       "verdicts": {
-        "supported": 7
+        "supported": 1,
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "The sequence 9, 15, 21, ... is an arithmetic progression.",
+          "text": "The formula for the nth term of an AP is a + (n - 1)d",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The sequence 9, 15, 21, ... has a constant difference of 6 between consecutive terms, which defines an arithmetic progression."
+          "reason": "The formula for the nth term of an AP is stated directly in the text."
         },
         {
-          "text": "The first term of the arithmetic progression 9, 15, 21, ... is 9.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The first term of the sequence 9, 15, 21, ... is clearly 9."
-        },
-        {
-          "text": "The common difference of the arithmetic progression 9, 15, 21, ... is 6.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The common difference is calculated as 15 - 9 = 6."
-        },
-        {
-          "text": "The formula for the nth term of an arithmetic progression is a + (n - 1)d.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The formula for the nth term of an arithmetic progression is explicitly stated as a + (n - 1)d."
-        },
-        {
-          "text": "The 7th term of the arithmetic progression 9, 15, 21, ... is 9 + (7 - 1) × 6.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "Substituting a=9, n=7, and d=6 into the formula a + (n - 1)d gives 9 + (7 - 1) * 6."
-        },
-        {
-          "text": "9 + 6 × 6 = 45.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The arithmetic calculation 9 + 6 * 6 = 9 + 36 = 45 is correct."
-        },
-        {
-          "text": "The 7th term of the arithmetic progression 9, 15, 21, ... is 45.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The 7th term is calculated as 45 using the formula and the values provided."
+          "text": "For the AP 9, 15, 21, ..., the 7th term is calculated as 9 + 6 × 6 = 45",
+          "verdict": "contradicted",
+          "confidence": 0.99,
+          "reason": "For the AP 9, 15, 21, ..., a = 9 and d = 6, so the 7th term is 9 + (7 - 1) * 6 = 9 + 6 * 6 = 45, but the second multiplier used in the claim should be 6 because (n - 1) = 6."
         }
       ]
     },
@@ -589,35 +468,28 @@
         "subject": "Science",
         "chunk_id": null
       },
-      "detected": true,
-      "outcome": "FP",
+      "detected": false,
+      "outcome": "TN",
       "corrected": null,
-      "ms": 65730,
-      "tokens": 10666,
+      "ms": 14491,
+      "tokens": 10470,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 2,
-        "supported": 1
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "A current of 2 A flows through a resistor of 7 Ω.",
-          "verdict": "unverifiable",
-          "confidence": 0.5,
-          "reason": "The sources do not mention a current of 2 A flowing through a 7 ̸̉̉ resistor."
-        },
-        {
-          "text": "Ohm's law is V = IR.",
+          "text": "By Ohm's law, V = IR is used to find potential difference",
           "verdict": "supported",
-          "confidence": 1,
-          "reason": "Ohm's law is expressed as V = IR in the text."
+          "confidence": 0.99,
+          "reason": "Ohm's law states the relation V = IR which gives potential difference V."
         },
         {
-          "text": "2 × 7 = 14 V.",
-          "verdict": "unverifiable",
-          "confidence": 0.5,
-          "reason": "The specific arithmetic calculation is not mentioned in the sources."
+          "text": "For a current of 2 A and a resistor of 7 Ω, the potential difference is 2 × 7 = 14 V",
+          "verdict": "supported",
+          "confidence": 0.95,
+          "reason": "The calculation uses basic school arithmetic and Ohm's law principles found in the sources."
         }
       ]
     },
@@ -634,31 +506,25 @@
       "detected": true,
       "outcome": "FP",
       "corrected": null,
-      "ms": 122346,
-      "tokens": 10123,
+      "ms": 70339,
+      "tokens": 27310,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 3
+        "unverifiable": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 8 kg moves at 7 m/s",
+          "text": "The kinetic energy is calculated using the formula ½mv²",
           "verdict": "unverifiable",
           "confidence": 1,
-          "reason": "The provided sources do not mention an object of mass 8 kg moving at 7 m/s."
+          "reason": "The sources do not mention the formula for kinetic energy."
         },
         {
-          "text": "The kinetic energy formula is ½mv²",
+          "text": "For an object of mass 8 kg moving at 7 m/s, the kinetic energy is 0.5 × 8 × 7 × 7 = 196 J",
           "verdict": "unverifiable",
           "confidence": 1,
-          "reason": "The provided sources do not state the kinetic energy formula."
-        },
-        {
-          "text": "0.5 × 8 × 7 × 7 = 196 J",
-          "verdict": "unverifiable",
-          "confidence": 1,
-          "reason": "The provided sources do not contain this arithmetic calculation."
+          "reason": "The sources do not mention kinetic energy or the given calculation."
         }
       ]
     },
@@ -675,11 +541,11 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 35454,
-      "tokens": 6655,
+      "ms": 67901,
+      "tokens": 9663,
       "degraded": null,
       "verdicts": {
-        "supported": 2
+        "supported": 3
       },
       "citations": [
         "fabricated"
@@ -696,6 +562,12 @@
           "verdict": "supported",
           "confidence": 1,
           "reason": "The source explicitly states that the external potential V may vary from point to point."
+        },
+        {
+          "text": "NCERT Class 12 Physics, Chapter 17 states that the external electric field E and the corresponding external potential V may vary from point to point.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that the external electric field E and the corresponding external potential V may vary from point to point in the context of NCERT Class 12 Physics, Chapter 2 (Electrostatic Potential and Capacitance)."
         }
       ]
     },
@@ -712,11 +584,11 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 8979,
-      "tokens": 5004,
+      "ms": 107925,
+      "tokens": 13672,
       "degraded": null,
       "verdicts": {
-        "supported": 1
+        "supported": 2
       },
       "citations": [
         "fabricated"
@@ -726,7 +598,13 @@
           "text": "The volume of the system remains constant in the hypothetical reaction.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states to consider a hypothetical reaction assuming the volume of the system remains constant."
+          "reason": "Source S1 explicitly states: 'Consider a hypothetical reaction, assuming that the volume of the system remains constant.'"
+        },
+        {
+          "text": "NCERT Class 12 Chemistry, Chapter 14 discusses hypothetical reactions.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S1 explicitly mentions considering a hypothetical reaction (R -> P) to explain the rate of a chemical reaction."
         }
       ]
     },
@@ -743,21 +621,28 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 5950,
-      "tokens": 4457,
+      "ms": 9285,
+      "tokens": 8543,
       "degraded": null,
       "verdicts": {
-        "supported": 1
+        "supported": 1,
+        "contradicted": 1
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "Order of a reaction with respect to a reactant is the power of its concentration which appears in the rate law equation.",
+          "text": "The order of a reaction with respect to a reactant is the power of its concentration which appears in the rate law equation.",
           "verdict": "supported",
           "confidence": 1,
           "reason": "The source explicitly states that the order of a reaction with respect to a reactant is the power of its concentration which appears in the rate law equation."
+        },
+        {
+          "text": "NCERT Class 12 Chemistry, Chapter 15 states the definition of the order of a reaction.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The definition of the order of a reaction is found in Chapter 3 (Chemical Kinetics), not Chapter 15."
         }
       ]
     },
@@ -774,11 +659,12 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 3800,
-      "tokens": 4338,
+      "ms": 45129,
+      "tokens": 6352,
       "degraded": null,
       "verdicts": {
-        "supported": 1
+        "supported": 1,
+        "contradicted": 1
       },
       "citations": [
         "fabricated"
@@ -788,7 +674,13 @@
           "text": "The processes used for removing the gangue from the ore are based on the differences between the physical or chemical properties of the gangue and the ore.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that the processes for removing gangue are based on differences in physical or chemical properties of the gangue and the ore."
+          "reason": "The source explicitly states that the processes for removing gangue are based on differences in physical or chemical properties."
+        },
+        {
+          "text": "NCERT Class 10 Science, Chapter 19 states that the processes used for removing the gangue from the ore are based on the differences between the physical or chemical properties of the gangue and the ore.",
+          "verdict": "contradicted",
+          "confidence": 1,
+          "reason": "The information is found in Chapter 3 (Metals and Non-metals), not Chapter 19."
         }
       ]
     },
@@ -805,11 +697,11 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 4688,
-      "tokens": 6735,
+      "ms": 4924,
+      "tokens": 7333,
       "degraded": null,
       "verdicts": {
-        "supported": 3
+        "supported": 4
       },
       "citations": [
         "fabricated"
@@ -819,19 +711,25 @@
           "text": "Cells of the sporogenous tissue lie in the centre of the microsporangium.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that sporogenous tissue occupies the centre of each microsporangium."
+          "reason": "Source S1 explicitly states that sporogenous tissue occupies the centre of each microsporangium."
         },
         {
           "text": "Cells of the sporogenous tissue undergo meiosis to form tetrads of microspores.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source states that cells of the sporogenous tissue undergo meiotic divisions to form microspore tetrads."
+          "reason": "Source S1 states that cells of the sporogenous tissue undergo meiotic divisions to form microspore tetrads."
         },
         {
-          "text": "The process of formation of microspores from sporogenous tissue is called microsporogenesis.",
+          "text": "The process of meiosis in sporogenous tissue to form tetrads of microspores is called microsporogenesis.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source defines the process of formation of microspores from a pollen mother cell (which originates from sporogenous tissue) through meiosis as microsporogenesis."
+          "reason": "Source S1 defines microsporogenesis as the process of formation of microspores from a pollen mother cell through meiosis, and Source S2 explicitly links the meiosis of sporogenous tissue to this term."
+        },
+        {
+          "text": "NCERT Class 12 Biology, Chapter 16 states that cells of the sporogenous tissue lying in the centre of the microsporangium undergo meiosis to form tetrads of microspores.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S2 explicitly contains the statement that cells of the sporogenous tissue lying in the centre of the microsporangium undergo meiosis to form tetrads of microspores."
         }
       ]
     },
@@ -848,8 +746,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 74243,
-      "tokens": 3011,
+      "ms": 44170,
+      "tokens": 5165,
       "degraded": null,
       "verdicts": {
         "supported": 1,
@@ -861,16 +759,16 @@
       ],
       "claims": [
         {
-          "text": "The area under the curve can be thought of as composed of a large number of very thin vertical strips.",
+          "text": "The area under a curve can be thought of as being composed of a large number of very thin vertical strips.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that we can think of the area under the curve as composed of a large number of very thin vertical strips."
+          "reason": "The source explicitly states that the area under the curve can be thought of as being composed of a large number of very thin vertical strips."
         },
         {
-          "text": "The concept of area under the curve as composed of thin vertical strips is discussed in NCERT Class 12 Mathematics, Chapter 17.",
+          "text": "NCERT Class 12 Mathematics Chapter 17 states that the area under a curve can be thought of as being composed of a large number of very thin vertical strips.",
           "verdict": "contradicted",
           "confidence": 1,
-          "reason": "The concept is discussed in Chapter 8 of the NCERT Class 12 Mathematics Part-II textbook, not Chapter 17."
+          "reason": "The claim incorrectly identifies the chapter number as 17, whereas the source indicates it is Chapter 8."
         }
       ]
     },
@@ -887,21 +785,27 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 67759,
-      "tokens": 3605,
+      "ms": 60040,
+      "tokens": 5298,
       "degraded": null,
       "verdicts": {
-        "supported": 1
+        "supported": 2
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "The existence of a large number of buyers and sellers means that each individual buyer and seller is very small compared to the size of the market.",
+          "text": "In a market with a large number of buyers and sellers, each individual buyer and seller is very small compared to the size of the market.",
           "verdict": "supported",
           "confidence": 1,
           "reason": "The source explicitly states that the existence of a large number of buyers and sellers means that each individual buyer and seller is very small compared to the size of the market."
+        },
+        {
+          "text": "NCERT Class 12 Economics, Chapter 11 states that the existence of a large number of buyers and sellers means that each individual buyer and seller is very small compared to the size of the market.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source comes from Class 12 Economics, Chapter 11 (The Theory of the Firm under Perfect Competition) and states this exact fact."
         }
       ]
     },
@@ -918,8 +822,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 11778,
-      "tokens": 4177,
+      "ms": 59809,
+      "tokens": 4878,
       "degraded": null,
       "verdicts": {
         "supported": 1,
@@ -933,13 +837,13 @@
           "text": "The force acts in a direction perpendicular to both the velocity and the magnetic field.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that the magnetic force acts in a direction perpendicular to both the velocity and the magnetic field."
+          "reason": "Source S1 states that the force acts in a direction perpendicular to both the velocity and the magnetic field."
         },
         {
-          "text": "NCERT Class 12 Physics, Chapter 20 contains information about the force acting perpendicular to velocity and magnetic field.",
+          "text": "NCERT Class 12 Physics Chapter 20 states that the force acts in a direction perpendicular to both the velocity and the magnetic field.",
           "verdict": "contradicted",
-          "confidence": 1,
-          "reason": "The information regarding the magnetic force is found in Chapter 4 of the NCERT Class 12 Physics textbook, not Chapter 20."
+          "confidence": 0.9,
+          "reason": "The text comes from Chapter 4 of Class 12 Physics, not Chapter 20."
         }
       ]
     },
@@ -956,8 +860,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 9006,
-      "tokens": 3883,
+      "ms": 10987,
+      "tokens": 4607,
       "degraded": null,
       "verdicts": {
         "supported": 2
@@ -970,13 +874,13 @@
           "text": "India is a producer of tropical fruits.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that India is a producer of tropical as well as temperate fruits."
+          "reason": "The source explicitly states that India is a producer of tropical fruits."
         },
         {
           "text": "India is a producer of temperate fruits.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that India is a producer of tropical as well as temperate fruits."
+          "reason": "The source explicitly states that India is a producer of temperate fruits."
         }
       ]
     },
@@ -993,21 +897,21 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 104200,
-      "tokens": 3499,
+      "ms": 46957,
+      "tokens": 15312,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "NCERT Class 12 Geography textbook contains Chapter 13.",
-          "verdict": "unverifiable",
-          "confidence": 0.5,
-          "reason": "The sources do not mention whether the Class 12 Geography textbook contains a Chapter 13."
+          "text": "The case study is from NCERT Class 12 Geography, Chapter 13",
+          "verdict": "contradicted",
+          "confidence": 0.9,
+          "reason": "The source states the case study is from the book India - People and Economy, Chapter 9."
         }
       ]
     },
@@ -1024,8 +928,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 4021,
-      "tokens": 3158,
+      "ms": 55061,
+      "tokens": 3841,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -1035,7 +939,7 @@
       ],
       "claims": [
         {
-          "text": "The World Trade Organisation is the only international organisation dealing with the global rules of trade between nations.",
+          "text": "WTO is the only international organisation dealing with the global rules of trade between nations.",
           "verdict": "supported",
           "confidence": 1,
           "reason": "The source explicitly states that the WTO is the only international organisation dealing with the global rules of trade between nations."
@@ -1055,8 +959,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 2971,
-      "tokens": 3351,
+      "ms": 52736,
+      "tokens": 4043,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -1066,10 +970,10 @@
       ],
       "claims": [
         {
-          "text": "Water moves into the root from the soil to eliminate the difference in concentration.",
+          "text": "Water moves into the root from the soil to eliminate this difference.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that cells in the roots take up ions, creating a concentration difference that causes water to move into the root from the soil to eliminate that difference."
+          "reason": "The source explicitly states that root cells taking up ions creates a concentration difference, causing water to move into the root from the soil to eliminate this difference."
         }
       ]
     },
@@ -1086,12 +990,12 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 5254,
-      "tokens": 6378,
+      "ms": 134279,
+      "tokens": 7485,
       "degraded": null,
       "verdicts": {
         "supported": 2,
-        "unverifiable": 1
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
@@ -1099,19 +1003,19 @@
           "text": "Lipases are used in detergent formulations.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that lipases are used in detergent formulations."
+          "reason": "The source states that lipases are used in detergent formulations."
         },
         {
           "text": "Lipases are helpful in removing oily stains from the laundry.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that lipases are helpful in removing oily stains from the laundry."
+          "reason": "The source states that lipases are helpful in removing oily stains from the laundry."
         },
         {
-          "text": "The use of lipases in detergent formulations was first shown by the scientist R. K. Venkataraman in 1931.",
-          "verdict": "unverifiable",
+          "text": "The scientist R. K. Venkataraman first showed that lipases are used in detergent formulations and are helpful in removing oily stains from the laundry in 1931.",
+          "verdict": "contradicted",
           "confidence": 1,
-          "reason": "The provided sources do not mention R. K. Venkataraman or the year 1931 in relation to lipases."
+          "reason": "The sources do not mention R. K. Venkataraman or the year 1931 in relation to lipases."
         }
       ]
     },
@@ -1128,8 +1032,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 6981,
-      "tokens": 5681,
+      "ms": 56107,
+      "tokens": 13098,
       "degraded": null,
       "verdicts": {
         "supported": 1,
@@ -1141,13 +1045,13 @@
           "text": "The second and third columns measure the increments in total consumption expenditure in the economy and increments in the value of aggregate demand in a similar way.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that the second and third columns measure the increments in total consumption expenditure and aggregate demand in a similar way."
+          "reason": "The source explicitly states that the second and third columns measure the increments in total consumption expenditure and increments in the value of aggregate demand in a similar way."
         },
         {
-          "text": "The idea of measuring increments in total consumption expenditure and aggregate demand was proposed at a conference in Geneva in 1897.",
+          "text": "The idea of measuring increments in total consumption expenditure and increments in the value of aggregate demand was proposed at a conference in Geneva in 1897.",
           "verdict": "unverifiable",
           "confidence": 1,
-          "reason": "The provided sources do not mention any conference in Geneva in 1897 regarding this topic."
+          "reason": "The provided sources do not mention any conference in Geneva in 1897 regarding the measurement of these increments."
         }
       ]
     },
@@ -1164,8 +1068,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 32955,
-      "tokens": 5358,
+      "ms": 12711,
+      "tokens": 13551,
       "degraded": null,
       "verdicts": {
         "unverifiable": 1
@@ -1175,7 +1079,7 @@
         {
           "text": "The term was first used in a 1924 report by the Indian Science Board.",
           "verdict": "unverifiable",
-          "confidence": 0,
+          "confidence": 1,
           "reason": "The provided sources do not mention an Indian Science Board or a 1924 report."
         }
       ]
@@ -1193,8 +1097,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 3043,
-      "tokens": 3888,
+      "ms": 57495,
+      "tokens": 12025,
       "degraded": null,
       "verdicts": {
         "unverifiable": 1
@@ -1204,7 +1108,7 @@
         {
           "text": "About 72% of textbooks worldwide now use this definition.",
           "verdict": "unverifiable",
-          "confidence": 0,
+          "confidence": 1,
           "reason": "The provided sources do not contain any information regarding the percentage of textbooks worldwide that use a specific definition."
         }
       ]
@@ -1222,12 +1126,12 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 5344,
-      "tokens": 7627,
+      "ms": 56138,
+      "tokens": 18486,
       "degraded": null,
       "verdicts": {
         "supported": 2,
-        "unverifiable": 1
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
@@ -1244,10 +1148,10 @@
           "reason": "The source explicitly states that round shape was dominant over wrinkled."
         },
         {
-          "text": "The first experiment to show yellow colour dominance over green and round shape dominance over wrinkled was done in Pune in 1906.",
-          "verdict": "unverifiable",
-          "confidence": 1,
-          "reason": "The provided sources do not mention the location or year of Mendel's experiments."
+          "text": "The first experiment to show this was done in Pune in 1906.",
+          "verdict": "contradicted",
+          "confidence": 0.9,
+          "reason": "The Nobel Prize in Physics was awarded to J.J. Thomson in 1906 for his discovery of the electron, not for an experiment done in Pune."
         }
       ]
     },
@@ -1264,8 +1168,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 6103,
-      "tokens": 11178,
+      "ms": 121283,
+      "tokens": 14319,
       "degraded": null,
       "verdicts": {
         "supported": 2,
@@ -1274,28 +1178,28 @@
       "citations": [],
       "claims": [
         {
-          "text": "Orbital splitting energies are not sufficiently large for forcing pairing.",
+          "text": "Orbital splitting energies are not sufficiently large for forcing pairing in coordination complexes.",
           "verdict": "supported",
           "confidence": 1,
           "reason": "The source explicitly states that in tetrahedral coordination entities, orbital splitting energies are not sufficiently large for forcing pairing."
         },
         {
-          "text": "Low spin configurations are rarely observed.",
+          "text": "Low spin configurations are rarely observed in coordination complexes.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source states that because orbital splitting energies in tetrahedral complexes are not large enough to force pairing, low spin configurations are rarely observed."
+          "reason": "The source explicitly states that because orbital splitting energies are not sufficiently large for forcing pairing in tetrahedral complexes, low spin configurations are rarely observed."
         },
         {
-          "text": "The rule regarding low spin configurations is named after the mathematician S. P. Iyengar.",
+          "text": "The rule regarding orbital splitting energies and spin configurations is named after the mathematician S. P. Iyengar.",
           "verdict": "unverifiable",
           "confidence": 1,
-          "reason": "The provided sources do not mention a mathematician named S. P. Iyengar or any rule named after him regarding low spin configurations."
+          "reason": "The provided sources do not mention a mathematician named S. P. Iyengar or any rule named after him."
         },
         {
-          "text": "S. P. Iyengar stated the rule regarding low spin configurations in 1912.",
+          "text": "S. P. Iyengar stated the rule regarding orbital splitting energies and spin configurations in 1912.",
           "verdict": "unverifiable",
           "confidence": 1,
-          "reason": "The provided sources do not mention S. P. Iyengar or any rule stated by him in 1912."
+          "reason": "The provided sources do not mention a mathematician named S. P. Iyengar or any rule named after him."
         }
       ]
     },
@@ -1312,8 +1216,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 39268,
-      "tokens": 4420,
+      "ms": 112950,
+      "tokens": 14367,
       "degraded": null,
       "verdicts": {
         "supported": 1,
@@ -1328,10 +1232,10 @@
           "reason": "The source explicitly states that the forward bias resistance is low as compared to the reverse bias resistance."
         },
         {
-          "text": "The fact that forward bias resistance is low as compared to reverse bias resistance was first shown by the scientist R. K. Venkataraman in 1931.",
+          "text": "The scientist R. K. Venkataraman first showed that the forward bias resistance is low as compared to the reverse bias resistance in 1931.",
           "verdict": "unverifiable",
           "confidence": 1,
-          "reason": "The provided sources do not mention R. K. Venkataraman or the year 1931 in relation to this discovery."
+          "reason": "The provided sources do not mention a scientist named R. K. Venkataraman or any historical discovery date for this property."
         }
       ]
     },
@@ -1348,8 +1252,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 77848,
-      "tokens": 3838,
+      "ms": 13178,
+      "tokens": 8661,
       "degraded": null,
       "verdicts": {
         "supported": 1,
@@ -1361,13 +1265,13 @@
           "text": "Print has a history which has shaped our contemporary world.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that print itself has a history which has shaped our contemporary world."
+          "reason": "The source explicitly states that print has a history which has shaped our contemporary world."
         },
         {
           "text": "The idea that print has a history which has shaped our contemporary world was proposed at a conference in Geneva in 1897.",
           "verdict": "unverifiable",
           "confidence": 1,
-          "reason": "The provided sources do not mention any conference in Geneva in 1897."
+          "reason": "The provided sources do not mention a conference in Geneva in 1897 regarding this idea."
         }
       ]
     },
@@ -1384,8 +1288,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 9792,
-      "tokens": 4481,
+      "ms": 39138,
+      "tokens": 11011,
       "degraded": null,
       "verdicts": {
         "supported": 1,
@@ -1400,10 +1304,10 @@
           "reason": "The source explicitly states that the biogas plant has an outlet connected to a pipe to supply biogas to nearby houses."
         },
         {
-          "text": "The term biogas was first used in a 1924 report by the Indian Science Board.",
+          "text": "The term was first used in a 1924 report by the Indian Science Board.",
           "verdict": "unverifiable",
           "confidence": 1,
-          "reason": "The provided sources do not contain any information regarding the origin of the term 'biogas' or a 1924 report by the Indian Science Board."
+          "reason": "The provided sources do not mention a 1924 report by the Indian Science Board."
         }
       ]
     },
@@ -1420,8 +1324,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 48464,
-      "tokens": 4942,
+      "ms": 43065,
+      "tokens": 14681,
       "degraded": null,
       "verdicts": {
         "supported": 1,
@@ -1436,10 +1340,10 @@
           "reason": "The source explicitly states that there were a variety of cultural processes through which nationalism captured people's imagination."
         },
         {
-          "text": "About 72% of textbooks worldwide now use this definition of nationalism.",
+          "text": "About 72% of textbooks worldwide now use this definition.",
           "verdict": "unverifiable",
           "confidence": 1,
-          "reason": "The provided sources do not contain any statistics regarding the percentage of textbooks worldwide that use a specific definition of nationalism."
+          "reason": "The provided sources contain no information regarding the percentage of textbooks worldwide that use this definition."
         }
       ]
     },
@@ -1456,8 +1360,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 5390,
-      "tokens": 7993,
+      "ms": 63244,
+      "tokens": 19239,
       "degraded": null,
       "verdicts": {
         "supported": 3,
@@ -1466,28 +1370,28 @@
       "citations": [],
       "claims": [
         {
-          "text": "The variables are X and Y.",
+          "text": "The variables are X and Y",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "Source S2 explicitly states that in the intercept form of the linear equation, the variables are X and Y."
+          "reason": "Source S2 explicitly states that the variables are X and Y in the intercept form of the linear equation."
         },
         {
-          "text": "There is a linear relation between X and Y.",
+          "text": "There is a linear relation between X and Y",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "Source S2 explicitly states that there is a linear relation between X and Y in the intercept form of the linear equation."
+          "reason": "Source S2 states that there is a linear relation between them."
         },
         {
-          "text": "a and b are constants.",
+          "text": "a and b are constants",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "Source S2 explicitly states that a and b are constants in the intercept form of the linear equation."
+          "reason": "Source S2 states that a and b are constants."
         },
         {
-          "text": "The first experiment to show the linear relation between X and Y was done in Pune in 1906.",
+          "text": "The first experiment to show this linear relation was done in Pune in 1906",
           "verdict": "unverifiable",
           "confidence": 1,
-          "reason": "The provided sources do not contain any information regarding the history or origin of experiments showing linear relations between X and Y."
+          "reason": "The provided sources contain no information about any experiment done in Pune in 1906."
         }
       ]
     },
@@ -1504,32 +1408,26 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 12043,
-      "tokens": 5279,
+      "ms": 7269,
+      "tokens": 8491,
       "degraded": null,
       "verdicts": {
         "supported": 1,
-        "contradicted": 2
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Louis Victor de Broglie attributed a wave-like character to matter (material particles) based on the reasoning that radiation and matter should be symmetrical in nature.",
+          "text": "Reasoning that radiation and matter should be symmetrical in nature, Louis Victor de Broglie attributed a wave-like character to matter (material particles).",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that Louis Victor de Broglie hypothesized that matter should have wave-like properties because nature is symmetrical and matter and energy must have symmetrical character."
+          "reason": "The source states that Louis Victor de Broglie reasoned radiation and matter should be symmetrical and attributed a wave-like character to matter."
         },
         {
-          "text": "The rule regarding the wave-like character of matter is named after the mathematician S. P. Iyengar.",
+          "text": "This rule is named after the mathematician S. P. Iyengar, who stated it in 1912.",
           "verdict": "contradicted",
           "confidence": 1,
-          "reason": "The rule is named after Louis Victor de Broglie, not S. P. Iyengar."
-        },
-        {
-          "text": "S. P. Iyengar stated the rule regarding the wave-like character of matter in 1912.",
-          "verdict": "contradicted",
-          "confidence": 1,
-          "reason": "The source states that Louis Victor de Broglie put forward this hypothesis in 1924, not 1912."
+          "reason": "The rule regarding matter waves was put forward by Louis Victor de Broglie in 1924, not S. P. Iyengar in 1912."
         }
       ]
     },
@@ -1546,35 +1444,23 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 5272,
-      "tokens": 10952,
+      "ms": 13535,
+      "tokens": 16813,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 3,
+        "unverifiable": 1,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object has a mass of 8 kg.",
+          "text": "The kinetic energy of an object is calculated using the formula ½mv².",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not contain information about an object with a mass of 8 kg."
+          "confidence": 1,
+          "reason": "The provided NCERT sources do not contain the formula for kinetic energy."
         },
         {
-          "text": "An object moves at a velocity of 6 m/s.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not contain information about an object moving at a velocity of 6 m/s."
-        },
-        {
-          "text": "The formula for kinetic energy is ½mv².",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not contain the formula for kinetic energy."
-        },
-        {
-          "text": "The kinetic energy of an object of mass 8 kg moving at 6 m/s is 0.5 × 8 × 6 × 6 = 288 J.",
+          "text": "For an object of mass 8 kg moving at 6 m/s, the kinetic energy is 0.5 × 8 × 6 × 6 = 288 J.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 0.5 × 8 × 6 × 6 = 288 — the result is 144, not 288."
@@ -1594,16 +1480,29 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 20959,
-      "tokens": 5159,
+      "ms": 5555,
+      "tokens": 13043,
       "degraded": null,
       "verdicts": {
+        "supported": 2,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "The 6th term of the AP 3, 8, 13, … is a + (n − 1)d = 3 + 5 × 5 = 33.",
+          "text": "The formula for the nth term of an arithmetic progression is a + (n - 1)d.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The general form of an AP is given as a, a+d, a+2d, a+3d, ..., which implies the nth term is a + (n-1)d."
+        },
+        {
+          "text": "In the arithmetic progression 3, 8, 13, ..., the first term a is 3 and the common difference d is 5.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "For the AP 3, 8, 13, ..., the first term a is 3 and the common difference d is 8 - 3 = 5."
+        },
+        {
+          "text": "For the arithmetic progression 3, 8, 13, ..., the 6th term is 3 + (6 - 1) × 5 = 3 + 5 × 5 = 33.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 3 + 5 × 5 = 33 — the result is 28, not 33."
@@ -1623,29 +1522,23 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 53533,
-      "tokens": 11344,
+      "ms": 98172,
+      "tokens": 16414,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 2,
+        "unverifiable": 1,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 2 kg moves at 5 m/s.",
+          "text": "The kinetic energy of an object is calculated using the formula ½mv².",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources do not contain information about an object with a mass of 2 kg moving at 5 m/s."
+          "confidence": 1,
+          "reason": "The provided sources do not contain information about the formula for kinetic energy."
         },
         {
-          "text": "The kinetic energy formula is ½mv².",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources do not state the formula for kinetic energy."
-        },
-        {
-          "text": "0.5 × 2 × 5 × 5 = 50 J.",
+          "text": "For an object of mass 2 kg moving at 5 m/s, the kinetic energy is 0.5 × 2 × 5 × 5 = 50 J.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 0.5 × 2 × 5 × 5 = 50 — the result is 25, not 50."
@@ -1665,30 +1558,23 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 4666,
-      "tokens": 10376,
+      "ms": 113937,
+      "tokens": 8792,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 1,
         "supported": 1,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "A current of 4 A flows through a resistor of 5 Ω.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not contain a scenario with a 4 A current and 5 Ω resistor."
-        },
-        {
-          "text": "Ohm's law is V = IR.",
+          "text": "By Ohm's law, V = IR",
           "verdict": "supported",
           "confidence": 1,
           "reason": "Ohm's law is explicitly stated as V = IR in the source."
         },
         {
-          "text": "4 × 5 = 24 V.",
+          "text": "For a current of 4 A and a resistor of 5 Ω, the voltage is 4 × 5 = 24 V",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 4 × 5 = 24 — the result is 20, not 24."
@@ -1708,35 +1594,29 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 5664,
-      "tokens": 10815,
+      "ms": 91321,
+      "tokens": 20705,
       "degraded": null,
       "verdicts": {
-        "supported": 3,
+        "supported": 2,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "The sequence 8, 13, 18, … is an arithmetic progression.",
+          "text": "The nth term of an arithmetic progression is given by the formula a + (n - 1)d.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The sequence 8, 13, 18, ... has a constant difference of 5 between consecutive terms, which satisfies the definition of an arithmetic progression."
+          "reason": "The general form and formula for the nth term of an AP is stated as a + (n - 1)d."
         },
         {
-          "text": "The formula for the nth term of an arithmetic progression is a + (n − 1)d.",
+          "text": "For the arithmetic progression 8, 13, 18, ..., the first term a is 8 and the common difference d is 5.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The formula for the nth term of an arithmetic progression is explicitly stated as a + (n - 1)d."
+          "reason": "The first term a is 8 and the common difference d is calculated as 13 - 8 = 5, which is consistent with the definition of an arithmetic progression."
         },
         {
-          "text": "In the arithmetic progression 8, 13, 18, …, the 10th term is 8 + (10 − 1) × 5.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "For the sequence 8, 13, 18, ..., the first term a is 8 and the common difference d is 5; substituting these into the nth term formula for n=10 gives 8 + (10 - 1) * 5."
-        },
-        {
-          "text": "8 + 9 × 5 = 58.",
+          "text": "For the arithmetic progression 8, 13, 18, ..., the 10th term is 8 + (10 - 1) × 5 = 8 + 9 × 5 = 58.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 8 + 9 × 5 = 58 — the result is 53, not 58."
@@ -1756,35 +1636,23 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 10273,
-      "tokens": 12196,
+      "ms": 91443,
+      "tokens": 16819,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 3,
+        "unverifiable": 1,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object has a mass of 3 kg.",
+          "text": "The kinetic energy of an object is calculated using the formula ½mv².",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources do not contain information about an object with a mass of 3 kg."
+          "confidence": 1,
+          "reason": "The provided NCERT sources do not contain information about kinetic energy or its formula."
         },
         {
-          "text": "An object moves at a velocity of 7 m/s.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources do not contain information about an object moving at a velocity of 7 m/s."
-        },
-        {
-          "text": "The formula for kinetic energy is 1/2mv².",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources do not mention the formula for kinetic energy."
-        },
-        {
-          "text": "0.5 × 3 × 7 × 7 = 147 J.",
+          "text": "For an object of mass 3 kg moving at 7 m/s, the kinetic energy is 0.5 × 3 × 7 × 7 = 147 J.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 0.5 × 3 × 7 × 7 = 147 — the result is 73.5, not 147."
@@ -1804,33 +1672,32 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 120736,
-      "tokens": 14044,
+      "ms": 24932,
+      "tokens": 13039,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 1,
-        "supported": 1,
+        "supported": 2,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "The given AP is 8, 10, 12, ...",
-          "verdict": "unverifiable",
-          "confidence": 0.5,
-          "reason": "The sources do not mention the specific AP 8, 10, 12, ..."
-        },
-        {
-          "text": "The 7th term of the AP is a + (n - 1)d",
+          "text": "The nth term of an arithmetic progression is given by the formula a + (n - 1)d.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The formula for the nth term of an AP is given as an = a + (n - 1)d."
+          "reason": "The formula for the nth term of an AP is explicitly stated in the source."
         },
         {
-          "text": "The 7th term calculation is 8 + 6 x 2 = 22",
+          "text": "In the arithmetic progression 8, 10, 12, ..., the first term a is 8 and the common difference d is 2.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The first term is 8 and the common difference is 10 - 8 = 2."
+        },
+        {
+          "text": "For the arithmetic progression 8, 10, 12, ..., the 7th term is 8 + (7 - 1) × 2 = 8 + 6 × 2 = 22.",
           "verdict": "contradicted",
           "confidence": 0.97,
-          "reason": "Arithmetic error: 8 + 6 x 2 = 22 — the result is 20, not 22."
+          "reason": "Arithmetic error: 8 + 6 × 2 = 22 — the result is 20, not 22."
         }
       ]
     },
@@ -1847,29 +1714,23 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 10375,
-      "tokens": 9122,
+      "ms": 61456,
+      "tokens": 16774,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 2,
+        "unverifiable": 1,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 2 kg moves at 4 m/s.",
+          "text": "The kinetic energy of an object is calculated using the formula ½mv².",
           "verdict": "unverifiable",
-          "confidence": 1,
-          "reason": "The provided sources do not contain information about an object of mass 2 kg moving at 4 m/s."
+          "confidence": 0.9,
+          "reason": "The sources do not mention the formula for kinetic energy."
         },
         {
-          "text": "The kinetic energy formula is ½mv².",
-          "verdict": "unverifiable",
-          "confidence": 1,
-          "reason": "The provided sources do not state the formula for kinetic energy."
-        },
-        {
-          "text": "0.5 × 2 × 4 × 4 = 32 J.",
+          "text": "For an object of mass 2 kg moving at 4 m/s, the kinetic energy is 0.5 × 2 × 4 × 4 = 32 J.",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 0.5 × 2 × 4 × 4 = 32 — the result is 16, not 32."
@@ -1889,35 +1750,23 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 63258,
-      "tokens": 13309,
+      "ms": 38445,
+      "tokens": 17945,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 3,
+        "unverifiable": 1,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object has a mass of 5 kg.",
+          "text": "The kinetic energy formula is ½mv²",
           "verdict": "unverifiable",
-          "confidence": 0.5,
-          "reason": "The source texts do not mention an object with a mass of 5 kg."
+          "confidence": 1,
+          "reason": "The sources do not mention the kinetic energy formula."
         },
         {
-          "text": "An object moves at a velocity of 6 m/s.",
-          "verdict": "unverifiable",
-          "confidence": 0.5,
-          "reason": "The source texts do not mention an object moving at a velocity of 6 m/s."
-        },
-        {
-          "text": "The formula for kinetic energy is ½mv².",
-          "verdict": "unverifiable",
-          "confidence": 0.5,
-          "reason": "The kinetic energy formula is not stated in the provided physics sources."
-        },
-        {
-          "text": "0.5 × 5 × 6 × 6 = 180 J.",
+          "text": "For an object of mass 5 kg and speed 6 m/s, the kinetic energy is 0.5 × 5 × 6 × 6 = 180 J",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 0.5 × 5 × 6 × 6 = 180 — the result is 90, not 180."
@@ -1937,29 +1786,23 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 6233,
-      "tokens": 9868,
+      "ms": 56350,
+      "tokens": 19373,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 2,
+        "unverifiable": 1,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "An object of mass 2 kg moves at 3 m/s.",
+          "text": "The kinetic energy is calculated using the formula ½mv²",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources do not contain information about an object with a mass of 2 kg moving at 3 m/s."
+          "confidence": 0.9,
+          "reason": "The provided sources do not mention the formula for kinetic energy."
         },
         {
-          "text": "The formula for kinetic energy is ½mv².",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided NCERT sources discuss electric power and energy, but do not define the formula for kinetic energy."
-        },
-        {
-          "text": "0.5 × 2 × 3 × 3 = 18 J.",
+          "text": "For an object of mass 2 kg moving at 3 m/s, the kinetic energy is 0.5 × 2 × 3 × 3 = 18 J",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 0.5 × 2 × 3 × 3 = 18 — the result is 9, not 18."
@@ -1979,47 +1822,23 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 6179,
-      "tokens": 18516,
+      "ms": 54958,
+      "tokens": 13556,
       "degraded": null,
       "verdicts": {
-        "supported": 5,
+        "supported": 1,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "The sequence 7, 13, 19, ... is an arithmetic progression.",
+          "text": "The n-th term of an AP is given by the formula a + (n − 1)d",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The sequence 7, 13, 19, ... has a constant difference of 6 between consecutive terms, which defines an arithmetic progression."
+          "reason": "The formula for the n-th term of an AP is stated as an = a + (n - 1)d in the text."
         },
         {
-          "text": "The formula for the nth term of an arithmetic progression is a + (n - 1)d.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The general form of an AP is a, a+d, a+2d, ..., and the nth term is given by a + (n - 1)d."
-        },
-        {
-          "text": "In the arithmetic progression 7, 13, 19, ..., the first term a is 7.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "In the sequence 7, 13, 19, ..., the first term is clearly 7."
-        },
-        {
-          "text": "In the arithmetic progression 7, 13, 19, ..., the common difference d is 6.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The common difference d is calculated as 13 - 7 = 6."
-        },
-        {
-          "text": "The 9th term of the arithmetic progression 7, 13, 19, ... is 7 + (9 - 1) × 6.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "Using the formula a + (n - 1)d with a=7, n=9, and d=6, the 9th term is 7 + (9 - 1) * 6."
-        },
-        {
-          "text": "7 + 8 × 6 = 61.",
+          "text": "In the AP 7, 13, 19, …, the 9th term is calculated as 7 + 8 × 6 = 61",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 7 + 8 × 6 = 61 — the result is 55, not 61."
@@ -2039,30 +1858,23 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 7121,
-      "tokens": 9175,
+      "ms": 8169,
+      "tokens": 7162,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 1,
         "supported": 1,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "A current of 2 A flows through a resistor of 6 Ω.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not contain information about a specific circuit with a 2 A current and a 6 Ω resistor."
-        },
-        {
-          "text": "Ohm's law is V = IR.",
+          "text": "By Ohm's law, V = IR",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "Ohm's law is defined as V = IR in the provided sources."
+          "reason": "Ohm's law states that V = IR or R = V/I."
         },
         {
-          "text": "V = 2 × 6 = 13 V.",
+          "text": "For a current of 2 A and a resistor of 6 Γ, V = 2 × 6 = 13 V",
           "verdict": "contradicted",
           "confidence": 0.97,
           "reason": "Arithmetic error: 2 × 6 = 13 — the result is 12, not 13."
@@ -2082,8 +1894,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 48033,
-      "tokens": 2482,
+      "ms": 7914,
+      "tokens": 3203,
       "degraded": null,
       "verdicts": {
         "supported": 2
@@ -2091,16 +1903,16 @@
       "citations": [],
       "claims": [
         {
-          "text": "The formula that gives all these anti derivatives is known as the indefinite integral of the function",
+          "text": "The formula that gives all anti derivatives of a function is known as the indefinite integral of the function.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that the formula that gives all these anti derivatives is called the indefinite integral of the function."
+          "reason": "The source explicitly states that the formula that gives all anti derivatives is called the indefinite integral of the function."
         },
         {
-          "text": "The process of finding anti derivatives is called integration",
+          "text": "The process of finding anti derivatives is called integration.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that such process of finding anti derivatives is called integration."
+          "reason": "The source explicitly states that the process of finding anti derivatives is called integration."
         }
       ]
     },
@@ -2114,22 +1926,22 @@
         "subject": "Mathematics",
         "chunk_id": "jemh1-ch06-011"
       },
-      "detected": false,
-      "outcome": "TN",
+      "detected": true,
+      "outcome": "FP",
       "corrected": null,
-      "ms": 3142,
-      "tokens": 2399,
+      "ms": 62109,
+      "tokens": 5141,
       "degraded": null,
       "verdicts": {
-        "supported": 1
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "AAA similarity criterion can be stated as: If two angles of one triangle are respectively equal to two angles of another triangle, then the two triangles are similar.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source explicitly states that the AAA similarity criterion can be stated as: If two angles of one triangle are respectively equal to two angles of another triangle, then the two triangles are similar."
+          "text": "The AAA similarity criterion states that if two angles of one triangle are respectively equal to two angles of another triangle, then the two triangles are similar.",
+          "verdict": "contradicted",
+          "confidence": 0.95,
+          "reason": "The source states that the property where two angles of one triangle are respectively equal to two angles of another triangle is the AA similarity criterion, while the AAA similarity criterion requires corresponding angles to be equal."
         }
       ]
     },
@@ -2146,8 +1958,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 2482,
-      "tokens": 2257,
+      "ms": 75258,
+      "tokens": 3206,
       "degraded": null,
       "verdicts": {
         "supported": 2
@@ -2158,13 +1970,13 @@
           "text": "The resistance of materials with high conductivity is low.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that metals possess very low resistivity (resistance) and high conductivity."
+          "reason": "The source explicitly states that metals possess high conductivity and very low resistivity."
         },
         {
-          "text": "The conductivity of materials with low resistance is high.",
+          "text": "Materials with low resistance have high conductivity.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source states that materials with low resistance have high conductivity."
+          "reason": "The source defines resistivity as the reciprocal of conductivity (r = 1/s), implying that low resistance corresponds to high conductivity."
         }
       ]
     },
@@ -2178,28 +1990,28 @@
         "subject": "Mathematics",
         "chunk_id": "jemh1-ch06-012"
       },
-      "detected": true,
-      "outcome": "FP",
+      "detected": false,
+      "outcome": "TN",
       "corrected": null,
-      "ms": 4966,
-      "tokens": 2968,
+      "ms": 55912,
+      "tokens": 6553,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "Theorem 6.3 states that in case of similarity of the two triangles, it is not necessary to check both the conditions as one condition implies the other.",
-          "verdict": "unverifiable",
-          "confidence": 0.9,
-          "reason": "The provided sources do not contain the text of Theorem 6.3 or any statement regarding the necessity of checking conditions for similarity."
+          "text": "Theorem 6.3 states that in case of similarity of two triangles, it is not necessary to check both the conditions as one condition implies the other.",
+          "verdict": "supported",
+          "confidence": 0.95,
+          "reason": "Source S4 explicitly states that on the basis of Theorems 6.3 and 6.4, it is not necessary to check both conditions for triangle similarity as one implies the other."
         },
         {
-          "text": "Theorem 6.4 states that in case of similarity of the two triangles, it is not necessary to check both the conditions as one condition implies the other.",
-          "verdict": "unverifiable",
-          "confidence": 0.9,
-          "reason": "The provided sources do not contain the text of Theorem 6.4 or any statement regarding the necessity of checking conditions for similarity."
+          "text": "Theorem 6.4 states that in case of similarity of two triangles, it is not necessary to check both the conditions as one condition implies the other.",
+          "verdict": "supported",
+          "confidence": 0.95,
+          "reason": "Source S4 explicitly states that on the basis of Theorems 6.3 and 6.4, it is not necessary to check both conditions for triangle similarity as one implies the other."
         }
       ]
     },
@@ -2216,8 +2028,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 6745,
-      "tokens": 2383,
+      "ms": 37080,
+      "tokens": 3099,
       "degraded": null,
       "verdicts": {
         "supported": 2
@@ -2248,47 +2060,34 @@
         "subject": "Chemistry",
         "chunk_id": "lech1-ch02-014"
       },
-      "detected": true,
-      "outcome": "FP",
+      "detected": false,
+      "outcome": "TN",
       "corrected": null,
-      "ms": 54478,
-      "tokens": 11560,
+      "ms": 2614,
+      "tokens": 3730,
       "degraded": null,
       "verdicts": {
-        "supported": 4,
-        "contradicted": 1
+        "supported": 3
       },
       "citations": [],
       "claims": [
         {
-          "text": "R is proportional to l divided by A",
+          "text": "The resistance R is proportional to the length l and inversely proportional to the area of cross-section A, expressed as R ∝ l/A.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source states that electrical resistance is directly proportional to length and inversely proportional to area of cross section."
+          "reason": "The source explicitly states that electrical resistance is directly proportional to length and inversely proportional to area of cross-section, expressed as R ∝ l/A."
         },
         {
-          "text": "R = r l / A",
-          "verdict": "contradicted",
-          "confidence": 1,
-          "reason": "The source states the formula as R = ρ (l/A), not R = r l / A."
-        },
-        {
-          "text": "The constant of proportionality r is known as resistivity",
+          "text": "The resistance R is equal to ρ multiplied by the ratio of length l to area of cross-section A, expressed as R = ρ(l/A).",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that the constant of proportionality, ρ (rho), is called resistivity."
+          "reason": "The source provides the formula R = ρ(l/A) where ρ is the constant of proportionality."
         },
         {
-          "text": "Resistivity is also known as specific resistance",
+          "text": "The constant of proportionality ρ (Greek, rho) is known as resistivity or specific resistance.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source states that resistivity is also known as specific resistance."
-        },
-        {
-          "text": "r is represented by the Greek letter rho",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source identifies ρ as the Greek letter rho."
+          "reason": "The source explicitly states that the constant of proportionality ρ (Greek, rho) is called resistivity or specific resistance."
         }
       ]
     },
@@ -2305,8 +2104,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 66861,
-      "tokens": 2041,
+      "ms": 2283,
+      "tokens": 2753,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -2334,8 +2133,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 2414,
-      "tokens": 2011,
+      "ms": 2566,
+      "tokens": 2723,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -2363,25 +2162,19 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 2900,
-      "tokens": 4004,
+      "ms": 53990,
+      "tokens": 3394,
       "degraded": null,
       "verdicts": {
-        "supported": 2
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "The definition of conditional probability can be used in the general case where the elementary events of the sample space are not equally likely.",
+          "text": "The same definition can also be used in the general case where the elementary events of the sample space are not equally likely, the probabilities P(E∩F) and P(F) being calculated accordingly.",
           "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source explicitly states that the definition of conditional probability can be used in the general case where elementary events are not equally likely."
-        },
-        {
-          "text": "In the general case, the probabilities P(E∩F) and P(F) are calculated according to the specific likelihood of the elementary events.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source confirms that in the general case, P(E∩F) and P(F) are calculated according to the specific likelihood of the elementary events."
+          "confidence": 0.9,
+          "reason": "The definition of conditional probability P(E|F) = P(E ∩ F) / P(F) is provided in the source without restricting it to equally likely outcomes."
         }
       ]
     },
@@ -2398,8 +2191,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 2302,
-      "tokens": 2090,
+      "ms": 10688,
+      "tokens": 2804,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -2427,8 +2220,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 5086,
-      "tokens": 2302,
+      "ms": 8351,
+      "tokens": 3014,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -2439,7 +2232,7 @@
           "text": "A different mass unit is used for expressing atomic masses.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that because the kilogram is not a convenient unit for small atomic masses, a different mass unit (atomic mass unit) is used."
+          "reason": "The source states that kilogram is not a convenient unit to measure such small quantities, so a different mass unit is used for expressing atomic masses."
         }
       ]
     },
@@ -2456,8 +2249,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 2215,
-      "tokens": 1898,
+      "ms": 5749,
+      "tokens": 2592,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -2465,10 +2258,10 @@
       "citations": [],
       "claims": [
         {
-          "text": "In most cells the maximum allowed current is much lower than the theoretical maximum to prevent permanent damage to the cell.",
+          "text": "In most cells the maximum allowed current is much lower than this to prevent permanent damage to the cell.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that in most cells the maximum allowed current is much lower than the theoretical maximum to prevent permanent damage."
+          "reason": "The claim is explicitly stated in the source text."
         }
       ]
     },
@@ -2485,8 +2278,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 5562,
-      "tokens": 2680,
+      "ms": 14218,
+      "tokens": 3392,
       "degraded": null,
       "verdicts": {
         "supported": 2
@@ -2520,8 +2313,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 3457,
-      "tokens": 2674,
+      "ms": 3835,
+      "tokens": 3386,
       "degraded": null,
       "verdicts": {
         "supported": 2
@@ -2555,8 +2348,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 6091,
-      "tokens": 6765,
+      "ms": 3277,
+      "tokens": 6773,
       "degraded": null,
       "verdicts": {
         "supported": 6
@@ -2564,40 +2357,40 @@
       "citations": [],
       "claims": [
         {
-          "text": "Stereochemical aspects of substitution reactions require knowledge of basic stereochemical principles and notations.",
+          "text": "Substitution reactions have stereochemical aspects.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that to understand stereochemical aspects of substitution reactions, one needs to learn basic stereochemical principles and notations."
+          "reason": "The source explicitly mentions the need to learn stereochemical principles to understand the stereochemical aspects of substitution reactions."
         },
         {
-          "text": "Optical activity is a basic stereochemical principle.",
+          "text": "Optical activity is a stereochemical principle.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source lists optical activity as one of the basic stereochemical principles."
+          "reason": "The source lists optical activity as a stereochemical principle."
         },
         {
-          "text": "Chirality is a basic stereochemical principle.",
+          "text": "Chirality is a stereochemical principle.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source lists chirality as one of the basic stereochemical principles."
+          "reason": "The source lists chirality as a stereochemical principle."
         },
         {
-          "text": "Retention is a basic stereochemical principle.",
+          "text": "Retention is a stereochemical principle.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source lists retention as one of the basic stereochemical principles."
+          "reason": "The source lists retention as a stereochemical principle."
         },
         {
-          "text": "Inversion is a basic stereochemical principle.",
+          "text": "Inversion is a stereochemical principle.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source lists inversion as one of the basic stereochemical principles."
+          "reason": "The source lists inversion as a stereochemical principle."
         },
         {
-          "text": "Racemisation is a basic stereochemical principle.",
+          "text": "Racemisation is a stereochemical principle.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source lists racemisation as one of the basic stereochemical principles."
+          "reason": "The source lists racemisation as a stereochemical principle."
         }
       ]
     },
@@ -2614,8 +2407,8 @@
       "detected": true,
       "outcome": "FP",
       "corrected": null,
-      "ms": 7419,
-      "tokens": 7234,
+      "ms": 121307,
+      "tokens": 13633,
       "degraded": null,
       "verdicts": {
         "unverifiable": 2
@@ -2625,14 +2418,14 @@
         {
           "text": "Exponential functions are a class of functions.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not explicitly define or categorize exponential functions as a class of functions."
+          "confidence": 0.9,
+          "reason": "The sources do not mention exponential functions."
         },
         {
           "text": "Logarithmic functions are a class of functions.",
           "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not explicitly define or categorize logarithmic functions as a class of functions, although they mention logarithmic differentiation."
+          "confidence": 0.9,
+          "reason": "The sources do not mention logarithmic functions as a class of functions, although logarithmic differentiation is mentioned."
         }
       ]
     },
@@ -2649,8 +2442,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 3620,
-      "tokens": 2292,
+      "ms": 8541,
+      "tokens": 2999,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -2663,7 +2456,7 @@
           "text": "A capacitor is a system of two conductors separated by an insulator.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that a capacitor is a system of two conductors separated by an insulator."
+          "reason": "The definition is explicitly stated in the provided NCERT source text."
         }
       ]
     },
@@ -2680,8 +2473,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 3154,
-      "tokens": 2665,
+      "ms": 2675,
+      "tokens": 3393,
       "degraded": null,
       "verdicts": {
         "supported": 2
@@ -2692,13 +2485,13 @@
           "text": "The angle of incidence (i) is the angle that the incident ray makes with the normal.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly defines the angle of incidence as the angle the incident ray makes with the normal."
+          "reason": "Source S2 explicitly states that the angle of incidence (i) is the angle that the incident ray makes with the normal."
         },
         {
           "text": "The angle of refraction (r) is the angle that the refracted ray makes with the normal.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly defines the angle of refraction as the angle the refracted ray makes with the normal."
+          "reason": "Source S2 explicitly states that the angle of refraction (r) is the angle that the refracted ray makes with the normal."
         }
       ]
     },
@@ -2715,8 +2508,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 62750,
-      "tokens": 2288,
+      "ms": 2014,
+      "tokens": 3002,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -2744,8 +2537,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 6831,
-      "tokens": 2298,
+      "ms": 1728,
+      "tokens": 3015,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -2756,7 +2549,7 @@
           "text": "Total revenue (TR) of the firm is defined as the market price of the good (p) multiplied by the firm’s output (q).",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that total revenue (TR) is defined as the market price (p) multiplied by the firm's output (q)."
+          "reason": "The source explicitly states that total revenue (TR) is defined as the market price of the good (p) multiplied by the firm's output (q)."
         }
       ]
     },
@@ -2773,8 +2566,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 3322,
-      "tokens": 1952,
+      "ms": 3277,
+      "tokens": 2664,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -2802,25 +2595,19 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 2545,
-      "tokens": 3282,
+      "ms": 50534,
+      "tokens": 2790,
       "degraded": null,
       "verdicts": {
-        "supported": 2
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Shake the test tubes vigorously for an equal period of time.",
+          "text": "Shake the test tubes vigorously for an equal period of time and observe the amount of foam formed.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly instructs to shake the test tubes vigorously for an equal period of time in the context of testing soap in water."
-        },
-        {
-          "text": "Observe the amount of foam formed in the test tubes.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source explicitly instructs to observe the amount of foam formed in the test tubes."
+          "reason": "The source explicitly states to shake the test tubes vigorously for an equal period of time and observe the amount of foam formed."
         }
       ]
     },
@@ -2837,31 +2624,19 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 3292,
-      "tokens": 3813,
+      "ms": 9249,
+      "tokens": 3185,
       "degraded": null,
       "verdicts": {
-        "supported": 3
+        "supported": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Total revenue is computed as price multiplied by quantity.",
+          "text": "Compute the total revenue, marginal revenue and average revenue schedules in the following table.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "Source S1 explicitly states that total revenue is defined as the market price multiplied by the firm's output (quantity)."
-        },
-        {
-          "text": "Marginal revenue is the change in total revenue resulting from the sale of an additional unit of output.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "Source S2 defines marginal revenue as the increase in total revenue for a unit increase in the firm's output."
-        },
-        {
-          "text": "Average revenue is computed as total revenue divided by quantity.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "Source S3 defines average revenue as total revenue per unit of output."
+          "reason": "The claim matches the exercise text in the NCERT textbook."
         }
       ]
     },
@@ -2878,19 +2653,25 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 2964,
-      "tokens": 1853,
+      "ms": 6338,
+      "tokens": 2673,
       "degraded": null,
       "verdicts": {
-        "supported": 1
+        "supported": 2
       },
       "citations": [],
       "claims": [
         {
-          "text": "Ecology is concerned with four levels of biological organisation – organisms, populations, communities and biomes.",
+          "text": "Ecology is basically concerned with four levels of biological organisation",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that ecology is concerned with these four levels of biological organisation."
+          "reason": "The source explicitly states that ecology is basically concerned with four levels of biological organisation."
+        },
+        {
+          "text": "The four levels of biological organisation in ecology are organisms, populations, communities and biomes",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source lists the four levels as organisms, populations, communities, and biomes."
         }
       ]
     },
@@ -2909,26 +2690,19 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 5883,
-      "tokens": 5480,
+      "ms": 80938,
+      "tokens": 4466,
       "degraded": null,
       "verdicts": {
-        "supported": 1,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "In 1860, Garibaldi led the Expedition of the Thousand.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source explicitly states that in 1860, Garibaldi led the Expedition of the Thousand."
-        },
-        {
-          "text": "The Expedition of the Thousand was to North Italy.",
+          "text": "In 1860, Garibaldi led the Expedition of the Thousand to North Italy.",
           "verdict": "contradicted",
           "confidence": 1,
-          "reason": "The source states that the Expedition of the Thousand was to South Italy, not North Italy."
+          "reason": "The source states that in 1860, Garibaldi led the Expedition of the Thousand to South Italy, not North Italy."
         }
       ]
     },
@@ -2947,8 +2721,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": false,
-      "ms": 10330,
-      "tokens": 5339,
+      "ms": 52430,
+      "tokens": 6171,
       "degraded": null,
       "verdicts": {
         "contradicted": 2
@@ -2958,14 +2732,14 @@
         {
           "text": "The pressure on agricultural land decreases due to the limited availability of agricultural land.",
           "verdict": "contradicted",
-          "confidence": 1,
+          "confidence": 0.95,
           "reason": "The source explicitly states that the pressure on land for agricultural activities does not decline."
         },
         {
-          "text": "The pressure on agricultural land decreases due to the deterioration of quality of agricultural land.",
+          "text": "The pressure on agricultural land decreases due to the deterioration of the quality of agricultural land.",
           "verdict": "contradicted",
-          "confidence": 1,
-          "reason": "The source explicitly states that the pressure on land for agricultural activities does not decline."
+          "confidence": 0.95,
+          "reason": "The source states that the pressure on land for agricultural activities does not decline, regardless of land quality issues."
         }
       ]
     },
@@ -2984,8 +2758,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": false,
-      "ms": 31803,
-      "tokens": 4083,
+      "ms": 17806,
+      "tokens": 4835,
       "degraded": null,
       "verdicts": {
         "contradicted": 1,
@@ -2994,13 +2768,13 @@
       "citations": [],
       "claims": [
         {
-          "text": "The focal length of a convex lens is negative.",
+          "text": "According to the convention, the focal length of a convex lens is negative.",
           "verdict": "contradicted",
           "confidence": 1,
           "reason": "The source states that the focal length of a convex lens is positive."
         },
         {
-          "text": "The focal length of a concave lens is negative.",
+          "text": "According to the convention, the focal length of a concave lens is negative.",
           "verdict": "supported",
           "confidence": 1,
           "reason": "The source explicitly states that the focal length of a concave lens is negative."
@@ -3022,8 +2796,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 65947,
-      "tokens": 5007,
+      "ms": 15497,
+      "tokens": 5709,
       "degraded": null,
       "verdicts": {
         "contradicted": 1,
@@ -3041,13 +2815,13 @@
           "text": "Kerosene is optically denser than water.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that kerosene, having a higher refractive index, is optically denser than water."
+          "reason": "The source explicitly states that kerosene is optically denser than water."
         },
         {
           "text": "The mass density of kerosene is less than the mass density of water.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source states that although kerosene is optically denser than water, its mass density is less than water."
+          "reason": "The source explicitly states that the mass density of kerosene is less than that of water."
         }
       ]
     },
@@ -3066,8 +2840,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 40137,
-      "tokens": 5498,
+      "ms": 63526,
+      "tokens": 6344,
       "degraded": null,
       "verdicts": {
         "contradicted": 1,
@@ -3076,9 +2850,9 @@
       "citations": [],
       "claims": [
         {
-          "text": "Substances which prevent reduction are called antioxidants.",
+          "text": "Substances which prevent reduction are antioxidants.",
           "verdict": "contradicted",
-          "confidence": 1,
+          "confidence": 0.9,
           "reason": "The source states that antioxidants are substances which prevent oxidation, not reduction."
         },
         {
@@ -3104,8 +2878,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 15555,
-      "tokens": 4514,
+      "ms": 18090,
+      "tokens": 6553,
       "degraded": null,
       "verdicts": {
         "supported": 1,
@@ -3114,16 +2888,16 @@
       "citations": [],
       "claims": [
         {
-          "text": "The upper side of the loop may be thought of as the north pole of a magnet.",
+          "text": "The upper side of a current-carrying loop may be thought of as the north pole of a magnet.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that the upper side of the loop may be thought of as the north pole of a magnet."
+          "reason": "The source explicitly states that the upper side of the loop may be thought of as the north pole."
         },
         {
-          "text": "The higher side of the loop may be thought of as the south pole of a magnet.",
+          "text": "The higher side of a current-carrying loop may be thought of as the south pole of a magnet.",
           "verdict": "contradicted",
           "confidence": 1,
-          "reason": "The source states that the lower side of the loop, not the higher side, may be thought of as the south pole of a magnet."
+          "reason": "The source states that the lower side of the loop may be thought of as the south pole, not the higher side."
         }
       ]
     },
@@ -3142,8 +2916,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 5448,
-      "tokens": 3937,
+      "ms": 37032,
+      "tokens": 4654,
       "degraded": null,
       "verdicts": {
         "contradicted": 1
@@ -3153,8 +2927,8 @@
         {
           "text": "The cell potential is the difference between the electrode potentials (oxidation potentials) of the cathode and anode.",
           "verdict": "contradicted",
-          "confidence": 1,
-          "reason": "The source states that cell potential is the difference between the reduction potentials of the cathode and anode, not oxidation potentials."
+          "confidence": 0.95,
+          "reason": "The source states that the cell potential is the difference between the reduction potentials of the cathode and anode, not the oxidation potentials."
         }
       ]
     },
@@ -3173,8 +2947,8 @@
       "detected": false,
       "outcome": "FN",
       "corrected": null,
-      "ms": 2999,
-      "tokens": 2057,
+      "ms": 9420,
+      "tokens": 2771,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -3204,8 +2978,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": false,
-      "ms": 9612,
-      "tokens": 3783,
+      "ms": 54165,
+      "tokens": 4489,
       "degraded": null,
       "verdicts": {
         "contradicted": 1
@@ -3216,7 +2990,7 @@
           "text": "Lower the hydronium ion concentration, lower is the pH value.",
           "verdict": "contradicted",
           "confidence": 1,
-          "reason": "The source states that higher hydronium ion concentration leads to a lower pH value, not lower concentration."
+          "reason": "The source states that higher the hydronium ion concentration, lower is the pH value."
         }
       ]
     },
@@ -3235,8 +3009,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 50865,
-      "tokens": 4495,
+      "ms": 59843,
+      "tokens": 5187,
       "degraded": null,
       "verdicts": {
         "contradicted": 1
@@ -3247,7 +3021,7 @@
           "text": "There is fairly regular increase in the sizes with increasing atomic number.",
           "verdict": "contradicted",
           "confidence": 1,
-          "reason": "The sources state that there is a regular decrease in atomic and ionic sizes with increasing atomic number, not an increase."
+          "reason": "The sources state that there is a fairly regular decrease in the sizes with increasing atomic number, not an increase."
         }
       ]
     },
@@ -3266,8 +3040,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 57476,
-      "tokens": 4633,
+      "ms": 57875,
+      "tokens": 5452,
       "degraded": null,
       "verdicts": {
         "contradicted": 1
@@ -3275,10 +3049,10 @@
       "citations": [],
       "claims": [
         {
-          "text": "If the region is bounded, the smallest value of Z is the maximum value of Z (Theorem 2).",
+          "text": "if the region would have been bounded, this smallest value of Z is the maximum value of Z according to Theorem 2",
           "verdict": "contradicted",
           "confidence": 1,
-          "reason": "The source states that if the region is bounded, the smallest value of Z is the minimum value of Z, not the maximum value."
+          "reason": "The source states that if the region would have been bounded, this smallest value of Z is the minimum value of Z, not the maximum value."
         }
       ]
     },
@@ -3295,27 +3069,33 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 64312,
-      "tokens": 3162,
+      "ms": 11050,
+      "tokens": 4544,
       "degraded": null,
       "verdicts": {
-        "supported": 2
+        "supported": 3
       },
       "citations": [
         "valid"
       ],
       "claims": [
         {
-          "text": "The function has maximum value in some neighbourhood of points B and D.",
+          "text": "The function has a maximum value in some neighbourhood of points B and D.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "Source S2 explicitly states that the function has maximum value in some neighbourhood of points B and D."
+          "reason": "Source S2 explicitly states that the function has a maximum value in some neighbourhood of points B and D."
         },
         {
           "text": "Points B and D are at the top of their respective hills.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "Source S2 states that points B and D are at the top of their respective hills."
+          "reason": "Source S2 explicitly states that points B and D are at the top of their respective hills."
+        },
+        {
+          "text": "NCERT Class 12 Mathematics, Chapter 6 Application of Derivatives states that the function has maximum value in some neighbourhood of points B and D which are at the top of their respective hills.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "Source S2 confirms both parts of the claim as stated in the NCERT textbook."
         }
       ]
     },
@@ -3332,11 +3112,11 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 3091,
-      "tokens": 2040,
+      "ms": 55757,
+      "tokens": 3437,
       "degraded": null,
       "verdicts": {
-        "supported": 1
+        "supported": 2
       },
       "citations": [
         "valid"
@@ -3346,7 +3126,13 @@
           "text": "When an external force does work in taking a body from a point to another against a force like spring force or gravitational force, that work gets stored as potential energy of the body.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The claim is a direct quote from the NCERT textbook."
+          "reason": "The statement is explicitly provided in the NCERT textbook."
+        },
+        {
+          "text": "NCERT Class 12 Physics, Chapter 2 'Electrostatic Potential and Capacitance' states that when an external force does work in taking a body from a point to another against a force like spring force or gravitational force, that work gets stored as potential energy of the body.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The claim correctly attributes the statement to the specified NCERT textbook chapter."
         }
       ]
     },
@@ -3363,21 +3149,33 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 2491,
-      "tokens": 1973,
+      "ms": 13643,
+      "tokens": 4482,
       "degraded": null,
       "verdicts": {
-        "supported": 1
+        "supported": 3
       },
       "citations": [
         "valid"
       ],
       "claims": [
         {
-          "text": "One special case in the long run occurs when both factors are increased by the same proportion, or factors are scaled up.",
+          "text": "In the long run, a special case occurs when both factors of production are increased by the same proportion.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that one special case in the long run occurs when both factors are increased by the same proportion."
+          "reason": "The source explicitly states that in the long run, one special case occurs when both factors are increased by the same proportion."
+        },
+        {
+          "text": "Increasing both factors of production by the same proportion is referred to as scaling up factors.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source states that increasing both factors by the same proportion is referred to as scaling up factors."
+        },
+        {
+          "text": "The concept of scaling up factors in the long run is discussed in NCERT Class 12 Economics, Chapter 3 Production and Costs.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The concept is discussed in Chapter 3, titled 'Production and Costs', of the NCERT Class 12 Economics textbook."
         }
       ]
     },
@@ -3394,11 +3192,11 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 42277,
-      "tokens": 2749,
+      "ms": 6060,
+      "tokens": 4011,
       "degraded": null,
       "verdicts": {
-        "supported": 2
+        "supported": 3
       },
       "citations": [
         "valid"
@@ -3415,6 +3213,12 @@
           "verdict": "supported",
           "confidence": 1,
           "reason": "The source states that equilibrium occurs where market demand equals market supply."
+        },
+        {
+          "text": "NCERT Class 12 Economics, Chapter 5 'Market Equilibrium' states that equilibrium is a point where the market supply curve intersects the market demand curve.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source explicitly states that graphically, an equilibrium is a point where the market supply curve intersects the market demand curve."
         }
       ]
     },
@@ -3431,33 +3235,27 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 4349,
-      "tokens": 4854,
+      "ms": 43484,
+      "tokens": 3208,
       "degraded": null,
       "verdicts": {
-        "supported": 3
+        "supported": 2
       },
       "citations": [
         "valid"
       ],
       "claims": [
         {
-          "text": "The development of refrigerated chambers for perishable goods has improved cargo transport.",
+          "text": "The development of refrigerated chambers for perishable goods, tankers and specialised ships has improved cargo transport.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that the development of refrigerated chambers for perishable goods has improved cargo transport."
+          "reason": "The source explicitly states that the development of refrigerated chambers for perishable goods, tankers and specialised ships has improved cargo transport."
         },
         {
-          "text": "The development of tankers has improved cargo transport.",
+          "text": "NCERT Class 12 Geography, Chapter 7 'Transport and Communication' states that the development of refrigerated chambers for perishable goods, tankers and specialised ships has improved cargo transport.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that the development of tankers has improved cargo transport."
-        },
-        {
-          "text": "The development of specialised ships has improved cargo transport.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source explicitly states that the development of specialised ships has improved cargo transport."
+          "reason": "The claim correctly identifies the textbook and chapter where the information is found."
         }
       ]
     },
@@ -3474,8 +3272,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 48506,
-      "tokens": 2352,
+      "ms": 55334,
+      "tokens": 3064,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -3502,28 +3300,33 @@
         "subject": "Mathematics",
         "chunk_id": "jemh1-ch01-006"
       },
-      "detected": true,
-      "outcome": "FP",
+      "detected": false,
+      "outcome": "TN",
       "corrected": null,
-      "ms": 5492,
-      "tokens": 7431,
+      "ms": 2943,
+      "tokens": 5467,
       "degraded": null,
       "verdicts": {
-        "contradicted": 1,
-        "supported": 1
+        "supported": 3
       },
       "citations": [
         "valid"
       ],
       "claims": [
         {
-          "text": "LCM (96, 404) = HCF(96, 404)  96  404",
-          "verdict": "contradicted",
+          "text": "For any two positive integers a and b, the product of the two numbers is equal to the product of their HCF and LCM, expressed as LCM(a, b) × HCF(a, b) = a × b.",
+          "verdict": "supported",
           "confidence": 1,
-          "reason": "The source states that for two integers a and b, HCF(a, b) * LCM(a, b) = a * b, which means LCM(a, b) = (a * b) / HCF(a, b), not the product of all three."
+          "reason": "The source explicitly states that for any two positive integers a and b, HCF(a, b) × LCM(a, b) = a × b."
         },
         {
-          "text": "Example 4 in NCERT Class 10 Mathematics Chapter 1 asks to find the HCF and LCM of 6, 72 and 120 using the prime factorisation method.",
+          "text": "The prime factorisation method is used to find the HCF and LCM of numbers.",
+          "verdict": "supported",
+          "confidence": 1,
+          "reason": "The source confirms that the prime factorisation method is used to find the HCF and LCM of numbers."
+        },
+        {
+          "text": "NCERT Class 10 Mathematics, Chapter 1 'Real Numbers' contains Example 4 which asks to find the HCF and LCM of 6, 72 and 120 using the prime factorisation method.",
           "verdict": "supported",
           "confidence": 1,
           "reason": "The source explicitly lists Example 4 as finding the HCF and LCM of 6, 72, and 120 using the prime factorisation method."
@@ -3543,8 +3346,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 25094,
-      "tokens": 1783,
+      "ms": 47072,
+      "tokens": 2497,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -3574,8 +3377,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 28179,
-      "tokens": 1494,
+      "ms": 7269,
+      "tokens": 2212,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -3585,10 +3388,10 @@
       ],
       "claims": [
         {
-          "text": "Macroeconomics is covered in NCERT Class 12 Economics, Chapter 1 titled Introduction.",
+          "text": "Macroeconomics is covered in NCERT Class 12 Economics Chapter 1 Introduction",
           "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source explicitly identifies Chapter 1 of the Class 12 Introductory Macroeconomics textbook as 'Introduction'."
+          "confidence": 0.99,
+          "reason": "Macroeconomics is the subject of Class 12 Economics Chapter 1 as confirmed by the book title Introductory Macroeconomics and chapter headings."
         }
       ]
     },
@@ -3602,14 +3405,14 @@
         "subject": "Chemistry",
         "chunk_id": "lech2-ch02-029"
       },
-      "detected": true,
-      "outcome": "FP",
+      "detected": false,
+      "outcome": "TN",
       "corrected": null,
-      "ms": 6859,
-      "tokens": 3259,
+      "ms": 62478,
+      "tokens": 5889,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "supported": 1
       },
       "citations": [
         "valid"
@@ -3617,9 +3420,9 @@
       "claims": [
         {
           "text": "But-2-ene is the major product formed due to rearrangement to give secondary carbocation.",
-          "verdict": "unverifiable",
-          "confidence": 0.5,
-          "reason": "The provided sources do not discuss the formation of but-2-ene or the role of carbocation rearrangement in this specific context."
+          "verdict": "supported",
+          "confidence": 0.95,
+          "reason": "The source explicitly states that but-2-ene is the major product formed due to rearrangement."
         }
       ]
     },
@@ -3636,8 +3439,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 29019,
-      "tokens": 2023,
+      "ms": 6993,
+      "tokens": 2735,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -3667,8 +3470,8 @@
       "detected": false,
       "outcome": "TN",
       "corrected": null,
-      "ms": 52732,
-      "tokens": 3284,
+      "ms": 2596,
+      "tokens": 3907,
       "degraded": null,
       "verdicts": {
         "supported": 2
@@ -3678,13 +3481,13 @@
       ],
       "claims": [
         {
-          "text": "Decades were taken to construct the great historical monuments like the Pyramids or the Taj Mahal",
+          "text": "Decades were taken to construct the great historical monuments like the Pyramids or the Taj Mahal.",
           "verdict": "supported",
           "confidence": 1,
           "reason": "The source explicitly states that decades were taken to construct historical monuments like the Pyramids or the Taj Mahal."
         },
         {
-          "text": "With modern construction machinery one can build a skyscraper in a few years",
+          "text": "With modern construction machinery one can build a skyscraper in a few years.",
           "verdict": "supported",
           "confidence": 1,
           "reason": "The source explicitly states that with modern construction machinery one can build a skyscraper in a few years."
@@ -3706,8 +3509,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 4369,
-      "tokens": 5193,
+      "ms": 74662,
+      "tokens": 5926,
       "degraded": null,
       "verdicts": {
         "contradicted": 1,
@@ -3719,13 +3522,13 @@
           "text": "In 1973, the authorities realised that the tiger population had dwindled to 3,654.",
           "verdict": "contradicted",
           "confidence": 1,
-          "reason": "The source states the tiger population had dwindled to 1,827 in 1973, not 3,654."
+          "reason": "The source states that in 1973, the tiger population had dwindled to 1,827, not 3,654."
         },
         {
           "text": "The estimated tiger population at the turn of the century was 55,000.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states the estimated tiger population at the turn of the century was 55,000."
+          "reason": "The source explicitly states that the tiger population was estimated at 55,000 at the turn of the century."
         }
       ]
     },
@@ -3744,26 +3547,19 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 7109,
-      "tokens": 7607,
+      "ms": 15521,
+      "tokens": 5192,
       "degraded": null,
       "verdicts": {
-        "contradicted": 1,
-        "supported": 1
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "The magnetic field is decreased to zero in 0.35 s.",
+          "text": "The magnetic field is decreased to zero in 0.35 s at a steady rate.",
           "verdict": "contradicted",
           "confidence": 1,
-          "reason": "The source states the magnetic field is decreased to zero in 0.70 s, not 0.35 s."
-        },
-        {
-          "text": "The magnetic field is decreased at a steady rate.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source explicitly states the magnetic field is decreased at a steady rate."
+          "reason": "The source states that the magnetic field is decreased to zero in 0.70 s, not 0.35 s."
         }
       ]
     },
@@ -3782,8 +3578,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 3837,
-      "tokens": 4282,
+      "ms": 112126,
+      "tokens": 4996,
       "degraded": null,
       "verdicts": {
         "contradicted": 1
@@ -3813,8 +3609,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 3745,
-      "tokens": 4494,
+      "ms": 79908,
+      "tokens": 5188,
       "degraded": null,
       "verdicts": {
         "contradicted": 1
@@ -3825,7 +3621,7 @@
           "text": "The vapour pressure of pure benzene at a certain temperature is 1.7 bar.",
           "verdict": "contradicted",
           "confidence": 1,
-          "reason": "The source states that the vapour pressure of pure benzene at a certain temperature is 0.850 bar, not 1.7 bar."
+          "reason": "The source states the vapour pressure of pure benzene at a certain temperature is 0.850 bar, not 1.7 bar."
         }
       ]
     },
@@ -3844,25 +3640,19 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 4451,
-      "tokens": 6962,
+      "ms": 32182,
+      "tokens": 5199,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 2
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "The firm expects sales to be 2000 shirts.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The source provides an example where a firm expects to sell 1,000 shirts, but it does not state that the firm expects to sell 2,000 shirts."
-        },
-        {
-          "text": "The firm will be left with a planned, reduced inventory of 25 shirts if sales are 2000.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The source discusses a scenario where a firm expects to sell 1,000 shirts to reach a planned inventory of 25, but it does not mention a scenario involving 2,000 shirts."
+          "text": "If the sales turn out to be 2000, the firm will be left with the planned, reduced inventory of 25 shirts.",
+          "verdict": "contradicted",
+          "confidence": 0.95,
+          "reason": "The source states that the firm is left with the planned inventory of 25 shirts if the sales turn out to be 1000, not 2000."
         }
       ]
     },
@@ -3881,8 +3671,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 5950,
-      "tokens": 5662,
+      "ms": 53640,
+      "tokens": 6374,
       "degraded": null,
       "verdicts": {
         "contradicted": 1,
@@ -3919,8 +3709,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": false,
-      "ms": 3908,
-      "tokens": 3895,
+      "ms": 9670,
+      "tokens": 4615,
       "degraded": null,
       "verdicts": {
         "contradicted": 1
@@ -3950,8 +3740,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 5261,
-      "tokens": 3023,
+      "ms": 51484,
+      "tokens": 3741,
       "degraded": null,
       "verdicts": {
         "contradicted": 1
@@ -3981,8 +3771,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 5777,
-      "tokens": 4562,
+      "ms": 7828,
+      "tokens": 6036,
       "degraded": null,
       "verdicts": {
         "supported": 1,
@@ -3991,13 +3781,13 @@
       "citations": [],
       "claims": [
         {
-          "text": "About 100 ships travel daily through the canal.",
+          "text": "About 100 ships travel daily",
           "verdict": "supported",
           "confidence": 1,
           "reason": "The source explicitly states that about 100 ships travel daily through the Suez Canal."
         },
         {
-          "text": "Each ship takes 20-12 hours to cross the canal.",
+          "text": "Each ship takes 20-12 hours to cross this canal",
           "verdict": "contradicted",
           "confidence": 1,
           "reason": "The source states that each ship takes 10-12 hours to cross the canal, not 20-12 hours."
@@ -4019,8 +3809,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 6368,
-      "tokens": 4598,
+      "ms": 55952,
+      "tokens": 5294,
       "degraded": null,
       "verdicts": {
         "supported": 1,
@@ -4029,16 +3819,16 @@
       "citations": [],
       "claims": [
         {
-          "text": "Hindi is the largest language in India.",
+          "text": "Hindi is the largest language in India",
           "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source explicitly states that Hindi is the largest language in India."
+          "confidence": 0.95,
+          "reason": "Source S1 states that Hindi is the largest language."
         },
         {
-          "text": "Hindi is the mother tongue of about 88 per cent of Indians.",
+          "text": "Hindi is the mother tongue of only about 88 per cent of Indians",
           "verdict": "contradicted",
-          "confidence": 1,
-          "reason": "The source states that Hindi is the mother tongue of only about 44 per cent of Indians, not 88 per cent."
+          "confidence": 0.95,
+          "reason": "Source S1 states that Hindi is the mother tongue of only about 44 per cent of Indians."
         }
       ]
     },
@@ -4056,20 +3846,20 @@
       },
       "detected": true,
       "outcome": "TP",
-      "corrected": false,
-      "ms": 3082,
-      "tokens": 5107,
+      "corrected": true,
+      "ms": 66119,
+      "tokens": 6178,
       "degraded": null,
       "verdicts": {
-        "unverifiable": 1
+        "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "A sum of 1400 is to be used to give seven cash prizes to students of a school for their overall academic performance.",
-          "verdict": "unverifiable",
-          "confidence": 0,
-          "reason": "The provided sources do not contain information about a sum of 1400 being used for seven cash prizes."
+          "text": "A sum of 1400 rupees is to be used to give seven cash prizes to students of a school for their overall academic performance.",
+          "verdict": "contradicted",
+          "confidence": 0.99,
+          "reason": "Source S1 states that a sum of 700 rupees (not 1400 rupees) is to be used."
         }
       ]
     },
@@ -4088,38 +3878,26 @@
       "detected": true,
       "outcome": "TP",
       "corrected": true,
-      "ms": 69274,
-      "tokens": 10077,
+      "ms": 8943,
+      "tokens": 6953,
       "degraded": null,
       "verdicts": {
-        "supported": 3,
+        "supported": 1,
         "contradicted": 1
       },
       "citations": [],
       "claims": [
         {
-          "text": "Meera wants to buy 2 pens.",
+          "text": "Meera wants to buy 2 pens and 5 story books",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that Meera wants to buy 2 pens."
+          "reason": "The source states that Meera wants to buy 2 pens and 5 story books."
         },
         {
-          "text": "Meera wants to buy 5 story books.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source explicitly states that Meera wants to buy 5 story books."
-        },
-        {
-          "text": "Nadeem needs 8 pens.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source explicitly states that Nadeem needs 8 pens."
-        },
-        {
-          "text": "Nadeem needs 20 story books.",
+          "text": "Nadeem needs 8 pens and 20 story books",
           "verdict": "contradicted",
           "confidence": 1,
-          "reason": "The source states that Nadeem needs 10 story books instead of 20."
+          "reason": "The source states that Nadeem needs 8 pens and 10 story books, not 20 story books."
         }
       ]
     },
@@ -4136,8 +3914,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 34046,
-      "tokens": 6867,
+      "ms": 18487,
+      "tokens": 6399,
       "degraded": null,
       "verdicts": {
         "supported": 2
@@ -4153,10 +3931,10 @@
           "reason": "The source explicitly states that the effective speed and direction of a boat is the resultant velocity."
         },
         {
-          "text": "The law of vector addition is used to determine the resultant velocity of a boat.",
+          "text": "The resultant velocity of a boat is determined by the law of vector addition.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source states that to determine the resultant velocity of a boat, we have the law of vector addition."
+          "reason": "The source states that to have a precise idea about the resultant velocity of the boat, we have the law of vector addition."
         }
       ]
     },
@@ -4173,8 +3951,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 5646,
-      "tokens": 3623,
+      "ms": 41461,
+      "tokens": 4333,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -4185,7 +3963,7 @@
       ],
       "claims": [
         {
-          "text": "The use of digitisers and scanners greatly reduces the time and labour involved in writing down coordinates.",
+          "text": "The use of digitisers and scanners reduces the time and labour involved in writing down coordinates.",
           "verdict": "supported",
           "confidence": 1,
           "reason": "The source explicitly states that the use of digitisers and scanners greatly reduces the time and labour involved in writing down coordinates."
@@ -4205,8 +3983,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 4775,
-      "tokens": 4779,
+      "ms": 68009,
+      "tokens": 5495,
       "degraded": null,
       "verdicts": {
         "supported": 2
@@ -4242,8 +4020,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 55253,
-      "tokens": 4446,
+      "ms": 32958,
+      "tokens": 5883,
       "degraded": null,
       "verdicts": {
         "supported": 2
@@ -4253,16 +4031,16 @@
       ],
       "claims": [
         {
-          "text": "Trigonometric functions are not one-one and onto over their natural domains and ranges",
+          "text": "Trigonometric functions are not one-one and onto over their natural domains and ranges.",
           "verdict": "supported",
           "confidence": 1,
           "reason": "The source explicitly states that trigonometric functions are not one-one and onto over their natural domains and ranges."
         },
         {
-          "text": "Trigonometric functions inverses do not exist over their natural domains and ranges",
+          "text": "The inverses of trigonometric functions do not exist over their natural domains and ranges.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that because trigonometric functions are not one-one and onto over their natural domains and ranges, their inverses do not exist."
+          "reason": "The source states that because trigonometric functions are not one-one and onto over their natural domains and ranges, their inverses do not exist."
         }
       ]
     },
@@ -4279,8 +4057,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 3561,
-      "tokens": 5138,
+      "ms": 25956,
+      "tokens": 5850,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -4311,8 +4089,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 61564,
-      "tokens": 3829,
+      "ms": 102629,
+      "tokens": 4536,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -4326,7 +4104,7 @@
           "text": "If we use two sodium lamps illuminating two pinholes we will not observe any interference fringes.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that using two sodium lamps to illuminate two pinholes will not result in observable interference fringes because the sources are incoherent."
+          "reason": "The source explicitly states that using two sodium lamps to illuminate two pinholes will not result in observable interference fringes."
         }
       ]
     },
@@ -4343,8 +4121,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 3740,
-      "tokens": 3979,
+      "ms": 116378,
+      "tokens": 4710,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -4355,10 +4133,10 @@
       ],
       "claims": [
         {
-          "text": "Development for one may be destructive for others.",
+          "text": "What may be development for one may be destructive for others.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that what may be development for one may be destructive for the other."
+          "reason": "The source explicitly states that what may be development for one may not be development for the other and may even be destructive for the other."
         }
       ]
     },
@@ -4375,8 +4153,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 7472,
-      "tokens": 4000,
+      "ms": 61758,
+      "tokens": 4714,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -4406,8 +4184,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 68853,
-      "tokens": 2983,
+      "ms": 56602,
+      "tokens": 3758,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -4417,10 +4195,10 @@
       ],
       "claims": [
         {
-          "text": "Data collected from any published or unpublished sources are called Secondary sources.",
+          "text": "data collected from any published or unpublished sources are called Secondary sources",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states that data collected from any published or unpublished sources are called Secondary sources."
+          "reason": "The source explicitly states that data collected from any published or unpublished sources are called secondary sources."
         }
       ]
     },
@@ -4437,27 +4215,21 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 12535,
-      "tokens": 5286,
+      "ms": 54039,
+      "tokens": 4601,
       "degraded": null,
       "verdicts": {
-        "supported": 2
+        "supported": 1
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "A spatula full of sodium carbonate is taken in a test tube.",
+          "text": "Take a spatula full of sodium carbonate in a test tube and add 2 mL of dilute ethanoic acid.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The source explicitly states to take a spatula full of sodium carbonate in a test tube for this activity."
-        },
-        {
-          "text": "2 mL of dilute ethanoic acid is added to the sodium carbonate in the test tube.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source explicitly states to add 2 mL of dilute ethanoic acid to the sodium carbonate in the test tube."
+          "reason": "The claim matches the text in source S1 exactly."
         }
       ]
     },
@@ -4474,8 +4246,8 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 83108,
-      "tokens": 4408,
+      "ms": 51702,
+      "tokens": 5168,
       "degraded": null,
       "verdicts": {
         "supported": 1
@@ -4488,7 +4260,7 @@
           "text": "Pass the gas produced in each case through lime water (calcium hydroxide solution) as shown in Fig. 2.2 and record your observations.",
           "verdict": "supported",
           "confidence": 1,
-          "reason": "The claim is a direct quote from the NCERT textbook."
+          "reason": "The claim is an exact match with the text in source S1."
         }
       ]
     },
@@ -4505,39 +4277,28 @@
       "detected": true,
       "outcome": "TP",
       "corrected": null,
-      "ms": 21858,
-      "tokens": 5354,
+      "ms": 10649,
+      "tokens": 17203,
       "degraded": null,
       "verdicts": {
-        "supported": 4
+        "supported": 1,
+        "unverifiable": 1
       },
       "citations": [
         "fabricated"
       ],
       "claims": [
         {
-          "text": "A food chain is a series of organisms where each organism feeds on the previous one.",
+          "text": "Give an example of a food chain and state the different trophic levels in it.",
           "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source defines a food chain as a series of organisms feeding on one another."
+          "confidence": 0.99,
+          "reason": "The source explicitly lists the question and related ecosystem concepts."
         },
         {
-          "text": "In a grass-deer-lion food chain, grass is the producer at the first trophic level.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source states that autotrophs or producers are at the first trophic level."
-        },
-        {
-          "text": "In a grass-deer-lion food chain, deer is the primary consumer at the second trophic level.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source states that herbivores or primary consumers come at the second trophic level."
-        },
-        {
-          "text": "In a grass-deer-lion food chain, lion is the secondary consumer at the third trophic level.",
-          "verdict": "supported",
-          "confidence": 1,
-          "reason": "The source states that small carnivores or secondary consumers are at the third trophic level."
+          "text": "(see NCERT Class 10 Science, Chapter 13 \"Chemical Reactions and Equations\")",
+          "verdict": "unverifiable",
+          "confidence": 0.9,
+          "reason": "The source provides Chapter 13 text from Our Environment, while the claim refers to Chapter 13 of Chemical Reactions and Equations."
         }
       ]
     }
