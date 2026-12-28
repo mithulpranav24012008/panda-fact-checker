@@ -38,6 +38,16 @@ describe("field encryption", () => {
 });
 
 describe("what the database holds", () => {
+  it("encrypts items and their teachers saved before encryption, and leaves other teachers alone", async () => {
+    await many("INSERT INTO teachers (id, name, device) VALUES ('p1', 'Plain One', 'device-eeeeeeeeeeeeeeeeeeee'), ('p2', 'Other App', 'device-ffffffffffffffffffff')");
+    await many("INSERT INTO review_items (id, teacher_id, source, claim, verdict, confidence) VALUES ('r1', 'p1', 'check', 'Plain claim', 'unverifiable', 0.4)");
+    const [item] = await listReviewItems("p1"); // the first use of the queue encrypts what is there
+    expect(item.claim).toBe("Plain claim");
+    const names = await many<{ id: string; name: string }>("SELECT id, name FROM teachers WHERE id IN ('p1', 'p2') ORDER BY id");
+    expect(names.map((n) => isSealed(n.name))).toEqual([true, false]);
+    expect((await createTeacherSession("Plain One", "device-eeeeeeeeeeeeeeeeeeee")).id).toBe("p1");
+  });
+
   it("has no readable name, browser id, profile, claim, reason, evidence or note", async () => {
     const t = await createTeacherSession("Mrs. Readable", DEVICE);
     await saveProfile(t.id, { classes: [10], subjects: ["10:Science"], language: "en" });

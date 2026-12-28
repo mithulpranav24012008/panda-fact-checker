@@ -4,10 +4,11 @@ Each entry notes the evaluation scores it moved, if any.
 
 ## 1.1.0 — 28 Dec 2026
 
-Security, clean-up and a new look. The checker's prompts, search and verdicts did not change, so the scores are those of 24 Dec.
+Security, clean-up and a new look. The checker's prompts, search and verdict rules did not change, and the benchmark was not run again: the scores are those of 24 Dec.
 
 - **Encrypted database connection:** the driver was never told to use TLS. It now requires TLS 1.2 or later and checks Supabase's certificate.
-- **Encrypted data:** names, profiles, claims, reasons, evidence and notes are encrypted with AES-256-GCM before they are stored. Review items saved earlier are encrypted when the app starts; earlier teachers when they next sign in.
+- **Encrypted data:** names, profiles, claims, reasons, evidence and notes are encrypted with AES-256-GCM before they are stored. Review items saved earlier, and the teachers they belong to, are encrypted when the app next uses the review queue.
+- **Faster when Gemini is busy:** a rate-limited or slow main model is given up on early for the fallback model. Before, a check could wait 40 seconds or more. The live site may therefore use the fallback more often than the benchmark did.
 - **Fairer limits:** checks are also limited per network address, so new sign-ins cannot use up the daily AI quota.
 - **Less to see:** `/api/health` no longer reports models, database type or whether a key is set.
 - **Removed:** the unused Urdu transcription and model-list scripts, the one-time data import from the older app, and about 400 translations for screens that no longer exist.

@@ -19,8 +19,15 @@ export interface LlmResult<T> {
 }
 
 /**
- * One JSON-mode Gemini call with a schema, retried on rate limits, then tried on the fallback model if the
- * first is overloaded. Gives up after `timeoutMs` so a stalled call cannot hang the check.
+ * How long the first model may keep someone waiting before the fallback is tried. The free tier often answers
+ * "try again in 40 s", while the fallback has its own limit and is usually free. The benchmark sets this high,
+ * so that it scores the main model.
+ */
+const patienceMs = () => Number(process.env.MODEL_PATIENCE_MS ?? 20_000);
+
+/**
+ * One JSON-mode Gemini call with a schema. A first model that is rate-limited, overloaded or slow is given up
+ * on early for the fallback model, which is retried and gets the full `timeoutMs`, so a stalled call cannot hang the check.
  */
 export async function askJson<S extends z.ZodType>(
   name: string,
@@ -29,9 +36,10 @@ export async function askJson<S extends z.ZodType>(
   opts: { model?: string; timeoutMs?: number; temperature?: number } = {},
 ): Promise<LlmResult<z.infer<S>>> {
   const first = opts.model ?? models.fast;
-  const tryModel = async (model: string): Promise<LlmResult<z.infer<S>>> => {
+  const hasFallback = models.fallback !== first;
+  const tryModel = async (model: string, last: boolean): Promise<LlmResult<z.infer<S>>> => {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? 45_000);
+    const timer = setTimeout(() => controller.abort(), last ? (opts.timeoutMs ?? 45_000) : Math.min(opts.timeoutMs ?? 45_000, patienceMs()));
     try {
       const res = await withRetry(
         () =>
@@ -46,7 +54,7 @@ export async function askJson<S extends z.ZodType>(
               abortSignal: controller.signal,
             },
           }),
-        { retries: 2 },
+        { retries: 2, giveUpOverMs: last ? Infinity : patienceMs() / 5 },
       );
       const usage = res.usageMetadata;
       return {
@@ -59,10 +67,10 @@ export async function askJson<S extends z.ZodType>(
     }
   };
   try {
-    return await tryModel(first);
+    return await tryModel(first, !hasFallback);
   } catch (err) {
-    if (models.fallback === first) throw err;
-    return await tryModel(models.fallback);
+    if (!hasFallback) throw err;
+    return await tryModel(models.fallback, true);
   }
 }
 

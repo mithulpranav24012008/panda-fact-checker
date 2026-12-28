@@ -20,6 +20,9 @@ import { models } from "../../src/lib/gemini/client";
 import { closeDb } from "../../src/lib/db";
 import { HOLDOUT_PATH, SET_PATH, type BenchItem, type ItemType } from "./hallucination-set";
 
+// Score the main model: wait for its rate limit instead of moving to the fallback early, as the live site does.
+process.env.MODEL_PATIENCE_MS ??= "600000";
+
 const ROOT = path.resolve(__dirname, "..", "..");
 const CACHE = path.join(ROOT, "eval", "cache", "hallucination");
 const RESULTS = path.join(ROOT, "eval", "results");

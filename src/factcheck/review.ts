@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { isSealed, seal, unseal } from "../lib/crypto";
+import { fingerprint, isSealed, seal, unseal } from "../lib/crypto";
 import { changed, db, many, one } from "../lib/db";
 import type { SourceRef } from "./sources";
 import type { ClaimVerdict } from "./verdicts";
@@ -74,7 +74,9 @@ const toItem = (r: Row): ReviewItem => ({
 });
 
 /**
- * Encrypt items saved before encryption was added. Only where the key is the one readers use: in production, or
+ * Encrypt items, and the teachers they belong to, saved before encryption was added. Teachers without review
+ * items are left alone: the database is shared with an older app that reads its own rows as plain text.
+ * Only where the key is the one readers use: in production, or
  * with the local database. A preview or a laptop pointed at the live database could have another key.
  */
 async function sealOldItems(): Promise<void> {
@@ -83,6 +85,14 @@ async function sealOldItems(): Promise<void> {
   for (const r of rows) {
     const s = (field: SecretField) => (isSealed(r[field]) ? r[field] : sealField(r.id, field, r[field]));
     await many("UPDATE review_items SET claim = $2, reason = $3, evidence = $4, note = $5 WHERE id = $1 AND claim = $6", [r.id, s("claim"), s("reason"), s("evidence"), s("note"), r.claim]);
+  }
+  const teachers = await many<{ id: string; name: string; device: string | null; profile: string | null }>(
+    "SELECT id, name, device, profile FROM teachers t WHERE name NOT LIKE 'enc1:%' AND EXISTS (SELECT 1 FROM review_items r WHERE r.teacher_id = t.id) LIMIT 500",
+  );
+  for (const t of teachers) {
+    const device = t.device && !t.device.startsWith("fp1:") ? fingerprint(t.device) : t.device;
+    const profile = t.profile && !isSealed(t.profile) ? seal(t.profile, `teachers.profile:${t.id}`) : t.profile;
+    await many("UPDATE teachers SET name = $2, device = $3, profile = $4 WHERE id = $1 AND name = $5", [t.id, seal(t.name, `teachers.name:${t.id}`), device, profile, t.name]);
   }
 }
 
