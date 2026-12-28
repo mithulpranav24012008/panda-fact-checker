@@ -35,7 +35,7 @@ First tagged version: the PS01 fact checker, its two benchmarks and the live sit
 
 ## 23 Dec 2026 — Panda Fact Checker (PS01)
 
-- New repository for PS01 (hallucination detection and fact verification), started from PeerED.
+- New repository for PS01 (hallucination detection and fact verification).
 - **Fact check** is the home page. It splits an AI answer into claims and finds NCERT evidence for each. Every claim gets supported, contradicted or can't verify, plus a confidence score. It also recomputes arithmetic, checks textbook references and writes a corrected answer with citations.
 - **Review** queue: unverifiable or low-confidence claims wait for the teacher's verdict, and agreement with the checker is tracked.
 - **Benchmark:** 119 answers, 71 with a planted error. `npm run eval:hallu` reports precision, recall, F1, false-positive rate, recall per error type, correction accuracy, citation validity, latency and tokens. First full run with Gemini (before the false-alarm fix): precision 83.3%, recall 98.6%, F1 90.3%, false-positive rate 29.2%. Offline (model-free checks only): precision 100%, recall 50.7%, no false positives.
@@ -56,4 +56,4 @@ First tagged version: the PS01 fact checker, its two benchmarks and the live sit
 
 ## Before this repository
 
-This project started from PeerED, built between 18 and 23 Dec 2026. Its history, including how search was built and measured, is in [that project's changelog](https://github.com/mithulpranav24012008/peered/blob/main/CHANGELOG.md).
+The search and the book index are earlier work by our team, built between 18 and 23 Dec 2026.

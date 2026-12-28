@@ -334,7 +334,7 @@ With `DATABASE_URL` empty, the app uses [PGlite](https://pglite.dev) in `data/pg
 
 **AI tools.** Claude Code helped plan, write and review the code, tests and documentation. Gemini and multilingual-e5-small run inside the app. The demo video is narrated by a computer voice. Full declaration: [docs/ai-tools.md](docs/ai-tools.md).
 
-**Data.** Evidence comes from NCERT textbooks (© NCERT) and CBSE's Class 10 French book (© CBSE), prepared in [ncert-cbse-10-12](https://github.com/mithulpranav24012008/ncert-cbse-10-12). Sources and rights: [docs/data-sources.md](docs/data-sources.md). The search and book index come from our earlier project, [PeerED](https://github.com/mithulpranav24012008/peered).
+**Data.** Evidence comes from NCERT textbooks (© NCERT) and CBSE's Class 10 French book (© CBSE), prepared in [ncert-cbse-10-12](https://github.com/mithulpranav24012008/ncert-cbse-10-12). Sources and rights: [docs/data-sources.md](docs/data-sources.md). The search and book index are earlier work by our team, from before this repository.
 
 ## Contributing
 
