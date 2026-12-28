@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
-import { dataDir, many, one } from "../db";
+import { fingerprint, isSealed, seal, unseal } from "../crypto";
+import { many } from "../db";
+import { authSecret } from "./secret";
 
 /**
  * Signed-cookie sessions. The cookie holds {teacher id, name, role, expiry} plus an HMAC-SHA256 signature,
@@ -15,22 +15,6 @@ export interface Session {
   name: string;
   role: "teacher";
   exp: number;
-}
-
-let secret: Buffer | null = null;
-
-/** AUTH_SECRET if set; otherwise a random secret generated once into data/auth-secret (git-ignored). */
-export function authSecret(): Buffer {
-  if (secret) return secret;
-  if (process.env.AUTH_SECRET) return (secret = Buffer.from(process.env.AUTH_SECRET));
-  // On a host with several server instances (Vercel), each would generate its own file: require the env var.
-  if (process.env.VERCEL) throw new Error("AUTH_SECRET is not set");
-  const file = path.join(dataDir(), "auth-secret");
-  if (!fs.existsSync(file)) {
-    fs.mkdirSync(dataDir(), { recursive: true });
-    fs.writeFileSync(file, crypto.randomBytes(32).toString("base64url"), { mode: 0o600 });
-  }
-  return (secret = Buffer.from(fs.readFileSync(file, "utf8").trim()));
 }
 
 const b64 = (s: string) => Buffer.from(s).toString("base64url");
@@ -69,6 +53,8 @@ export function validDeviceId(v: string | undefined): v is string {
   return Boolean(v && /^[A-Za-z0-9_-]{20,40}$/.test(v));
 }
 
+type TeacherRow = { id: string; name: string; device: string; profile: string | null };
+
 /**
  * Session for a demo teacher. A teacher is a name in one browser (device id): signing in again in the
  * same browser with the same name returns the same teacher and their review queue, while the same name
@@ -76,9 +62,16 @@ export function validDeviceId(v: string | undefined): v is string {
  */
 export async function createTeacherSession(name: string, device: string): Promise<Session> {
   const clean = name.replace(/\s+/g, " ").trim().slice(0, 60) || "Demo Teacher";
-  const existing = await one<{ id: string }>("SELECT id FROM teachers WHERE name = $1 AND device = $2 ORDER BY created_at LIMIT 1", [clean, device]);
+  const tag = fingerprint(device);
+  // Names are encrypted, so compare them here. Rows made before encryption hold the browser id itself.
+  const rows = await many<TeacherRow>("SELECT id, name, device, profile FROM teachers WHERE device IN ($1, $2) ORDER BY created_at LIMIT 200", [tag, device]);
+  const existing = rows.find((r) => unseal(r.name, `teachers.name:${r.id}`) === clean);
   const id = existing?.id ?? crypto.randomUUID();
-  if (!existing) await many("INSERT INTO teachers (id, name, device) VALUES ($1, $2, $3)", [id, clean, device]);
+  if (!existing) await many("INSERT INTO teachers (id, name, device) VALUES ($1, $2, $3)", [id, seal(clean, `teachers.name:${id}`), tag]);
+  else if (existing.device !== tag || !isSealed(existing.name)) {
+    const profile = existing.profile && !isSealed(existing.profile) ? seal(existing.profile, `teachers.profile:${id}`) : existing.profile;
+    await many("UPDATE teachers SET name = $2, device = $3, profile = $4 WHERE id = $1", [id, seal(clean, `teachers.name:${id}`), tag, profile]);
+  }
   return { id, name: clean, role: "teacher", exp: Date.now() + SESSION_DAYS * 86_400_000 };
 }
 

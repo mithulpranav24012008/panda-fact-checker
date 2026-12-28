@@ -1,3 +1,4 @@
+import { seal, unseal } from "./crypto";
 import { changed, one } from "./db";
 import { TeacherProfile } from "./profile-schema";
 import { loadCatalog } from "./syllabus/catalog";
@@ -6,8 +7,9 @@ import { uiOf, type UiLang } from "./ui-text";
 /** The teacher's saved profile, or null if they have not been asked yet. */
 export async function getProfile(teacherId: string): Promise<TeacherProfile | null> {
   const row = await one<{ profile: string | null }>("SELECT profile FROM teachers WHERE id = $1", [teacherId]);
-  if (!row?.profile) return null;
-  const parsed = TeacherProfile.safeParse(JSON.parse(row.profile));
+  const text = row?.profile ? unseal(row.profile, `teachers.profile:${teacherId}`) : null;
+  if (!text) return null;
+  const parsed = TeacherProfile.safeParse(JSON.parse(text));
   return parsed.success ? parsed.data : null;
 }
 
@@ -27,7 +29,7 @@ export async function unknownSubjects(profile: TeacherProfile): Promise<string[]
 
 export async function saveProfile(teacherId: string, profile: TeacherProfile): Promise<boolean> {
   const clean: TeacherProfile = { ...profile, classes: [...new Set(profile.classes)].sort(), subjects: [...new Set(profile.subjects)] };
-  return (await changed("UPDATE teachers SET profile = $1 WHERE id = $2 RETURNING 1", [JSON.stringify(clean), teacherId])) > 0;
+  return (await changed("UPDATE teachers SET profile = $1 WHERE id = $2 RETURNING 1", [seal(JSON.stringify(clean), `teachers.profile:${teacherId}`), teacherId])) > 0;
 }
 
 /** The teacher's saved language as an interface language (English when none is saved or it is "both"). */

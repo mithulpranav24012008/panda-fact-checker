@@ -1,6 +1,6 @@
 /**
- * Step 1 of ingestion: read the processed NCERT data repo, keep English, Hindi, Sanskrit and Urdu books
- * (Urdu from the Gemini transcription),
+ * Step 1 of ingestion: read the processed NCERT data repo, keep English, Hindi, Sanskrit and French books
+ * (Urdu is left out: its scanned text is too garbled to cite),
  * re-chunk each part to retrieval size, link English and Hindi editions, clean chapter titles,
  * and write data/processed/chunks.jsonl + data/processed/books.json.
  *
@@ -13,8 +13,7 @@ import type { BookEntry, Chunk, Medium, PartKind, RawChunk, TextQuality } from "
 import { rechunkPart } from "../../src/lib/syllabus/rechunk";
 import { cleanTitle, isBogusTitle, pairBookCode, resolveTitle } from "../../src/lib/syllabus/titles";
 import { devanagariShare } from "../../src/lib/text/tokens";
-import { BOOKS_FILE, CHUNKS_FILE, DATA_REPO, MEDIUM_MAP, OVERRIDES_FILE, PROCESSED_DIR, URDU_TEXT_DIR, EXTRA_BOOKS_DIR } from "./paths";
-import type { UrduPart } from "./urdu-transcribe";
+import { BOOKS_FILE, CHUNKS_FILE, DATA_REPO, MEDIUM_MAP, OVERRIDES_FILE, PROCESSED_DIR, EXTRA_BOOKS_DIR } from "./paths";
 
 interface SourceBook {
   book_code: string;
@@ -30,43 +29,6 @@ function readJsonl<T>(file: string): T[] {
     .split("\n")
     .filter((l) => l.trim())
     .map((l) => JSON.parse(l) as T);
-}
-
-/**
- * Urdu books: the data repo's Tesseract text is too garbled to cite, so use the Gemini transcription
- * (scripts/ingest/urdu-transcribe.ts), one raw chunk per page. Parts not transcribed yet are left out.
- */
-function urduRawChunks(meta: SourceBook): RawChunk[] {
-  const dir = path.join(URDU_TEXT_DIR, meta.book_code);
-  if (!fs.existsSync(dir)) return [];
-  const out: RawChunk[] = [];
-  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith(".json")).sort()) {
-    const u = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as UrduPart;
-    const ch = u.part.match(/^ch(\d+)/);
-    const part = ch ? "chapter" : u.part.startsWith("zz-answers") ? "answers" : u.part.startsWith("zz-appendix") ? "appendix" : null;
-    if (!part) continue;
-    u.pages.forEach((pg, i) =>
-      out.push({
-        id: `c${meta.class}-${meta.book_code}-${u.part}-${String(i + 1).padStart(3, "0")}`,
-        board: "CBSE",
-        class: meta.class,
-        subject: meta.subject,
-        book_code: meta.book_code,
-        book_title: meta.title,
-        medium: "urdu",
-        part,
-        chapter: ch ? Number(ch[1]) : null,
-        chapter_title: u.title || null,
-        section: null,
-        page_start: pg.page,
-        page_end: pg.page,
-        text_quality: "ok",
-        source_url: u.source_url,
-        text: pg.text,
-      }),
-    );
-  }
-  return out;
 }
 
 function partOf(raw: RawChunk): { kind: PartKind; key: string } | null {
@@ -91,8 +53,6 @@ async function main() {
   for (const root of roots) for await (const f of glob("cbse/class-*/*/*/book.json", { cwd: root })) {
     const meta = JSON.parse(fs.readFileSync(path.join(root, f), "utf8")) as SourceBook;
     if (!(meta.medium in MEDIUM_MAP)) continue;
-    // Urdu books are only added once they have a clean transcription (their scan text is too garbled).
-    if (meta.medium === "urdu" && !fs.existsSync(path.join(URDU_TEXT_DIR, meta.book_code))) continue;
     books.push({ meta, dir: path.dirname(path.join(root, f)) });
   }
   books.sort((a, b) => a.meta.book_code.localeCompare(b.meta.book_code));
@@ -104,8 +64,7 @@ async function main() {
   const mediumByBook = new Map<string, Medium>();
   for (const { meta, dir } of books) {
     const raws: RawChunk[] = [];
-    if (meta.medium === "urdu") raws.push(...urduRawChunks(meta));
-    else for await (const f of glob("*/chunks.jsonl", { cwd: dir })) raws.push(...readJsonl<RawChunk>(path.join(dir, f)));
+    for await (const f of glob("*/chunks.jsonl", { cwd: dir })) raws.push(...readJsonl<RawChunk>(path.join(dir, f)));
     raws.sort((a, b) => a.id.localeCompare(b.id));
     // NCERT's server returns a stray file for a few chapter numbers (lhps108 and lhsy108 are an English page
     // from another book). Drop a chapter of a Hindi book that is not in Devanagari.

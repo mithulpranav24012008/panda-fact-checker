@@ -47,9 +47,6 @@ next-env.d.ts
 /data/*
 !/data/answers/
 /data/answers/*
-!/data/answers/out/
-!/data/answers/INSTRUCTIONS.md
-!/data/answers/RECHECK.md
 !/data/answers/exclude.json
 !/data/answers/question-fixes.json
 

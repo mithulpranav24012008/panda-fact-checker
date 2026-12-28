@@ -1,5 +1,7 @@
 # Demo video
 
+<p align="center"><a href="https://panda-fact-checker.vercel.app/demo.mp4"><img src="docs/demo/thumbnail.jpg" alt="Can you trust this AI answer? Panda Fact Checker checks it against the NCERT textbooks. PS01 demo, 2 minutes." width="100%" /></a></p>
+
 **[Watch the demo](https://panda-fact-checker.vercel.app/demo.mp4)** · 2 minutes · 1080p · English narration with subtitles
 
 The file is [`public/demo.mp4`](public/demo.mp4), so the live site serves it. The subtitles are part of the picture and are also in [`docs/demo/subtitles.srt`](docs/demo/subtitles.srt).

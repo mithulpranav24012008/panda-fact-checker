@@ -1,6 +1,6 @@
 {
   "name": "panda-fact-checker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -10,7 +10,6 @@
     "ingest:load": "tsx scripts/ingest/load.ts",
     "ingest:fts": "tsx scripts/ingest/build-fts.ts",
     "ingest:verify": "tsx scripts/ingest/verify.ts",
-    "ingest:urdu": "tsx --env-file-if-exists=.env.local scripts/ingest/urdu-transcribe.ts",
     "ingest:extra": "python3 -I scripts/ingest/cbse_french.py",
     "ingest:questions": "python3 -I scripts/ingest/questions.py && tsx scripts/ingest/build-questions.ts",
     "ingest": "npm run ingest:extra && npm run ingest:load && npm run ingest:fts && npm run ingest:questions && npm run ingest:verify",

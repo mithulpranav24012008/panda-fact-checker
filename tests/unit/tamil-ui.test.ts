@@ -24,11 +24,10 @@ describe("Tamil interface", () => {
     expect(missing).toEqual([]);
   });
 
-
   it("fills numbers into Tamil text", () => {
-    expect(pick("ta", "2 topics", "2 विषय")).toBe("2 தலைப்புகள்");
-    expect(pick("ta", "Up to 4 chapters. For each one you can pick specific topics.", "")).toMatch(/^அதிகபட்சம் 4 /);
-    expect(pick("hi", "Easy", "आसान")).toBe("आसान");
-    expect(pick("en", "Easy", "आसान")).toBe("Easy");
+    expect(pick("ta", "3 not checked", "3 जाँचे नहीं गए")).toBe("3 சரிபார்க்கப்படவில்லை");
+    expect(pick("ta", "97% sure", "")).toBe("97% உறுதி");
+    expect(pick("hi", "Supported", "समर्थित")).toBe("समर्थित");
+    expect(pick("en", "Supported", "समर्थित")).toBe("Supported");
   });
 });
