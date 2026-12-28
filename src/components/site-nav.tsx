@@ -3,6 +3,7 @@
 import { pick, type UiLang } from "@/lib/ui-text";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { PandaMark } from "./panda-mark";
 import { ThemeToggle } from "./theme-toggle";
 
 const LINKS = [
@@ -23,44 +24,44 @@ export function SiteNav({ teacher, lang = "en" }: { teacher?: string | null; lan
     router.refresh();
   };
   return (
-    <nav aria-label="Main" className="flex flex-wrap items-center gap-1 text-sm">
-      {LINKS.map((l) => {
-        const active = l.href === "/" ? path === "/" : path.startsWith(l.href);
-        return (
-          <Link
-            key={l.href}
-            href={l.href}
-            aria-current={active ? "page" : undefined}
-            className={`rounded-pill px-3 py-1.5 font-semibold no-underline transition-colors ${active ? "bg-brand-tint text-brand" : "text-muted hover:text-ink"}`}
-          >
-            {pick(lang, l.label, l.hi)}
-          </Link>
-        );
-      })}
-      {teacher && (
-        <span className="ml-1 flex items-center gap-2 border-l border-line pl-3">
-          <span className="max-w-[10rem] truncate text-muted" title={teacher}>{teacher}</span>
-          <button type="button" onClick={signOut} className="rounded-pill px-3 py-1.5 font-bold text-ink hover:bg-brand-tint">
-            {pick(lang, "Sign out", "साइन आउट")}
-          </button>
-        </span>
-      )}
-      <span className="ml-1">
+    <>
+      <nav aria-label={pick(lang, "Menu", "मेनू")} className="order-2 -mx-1 flex w-full items-center justify-between gap-0.5 overflow-x-auto text-[13px] lg:order-1 lg:mx-0 lg:ml-auto lg:w-auto lg:gap-1 lg:text-sm">
+        {LINKS.map((l) => {
+          const active = l.href === "/" ? path === "/" : path.startsWith(l.href);
+          return (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={active ? "page" : undefined}
+              className={`whitespace-nowrap rounded-pill px-2 py-1.5 font-semibold no-underline transition-colors lg:px-3 ${active ? "bg-brand-tint text-brand" : "text-muted hover:text-ink"}`}
+            >
+              {pick(lang, l.label, l.hi)}
+            </Link>
+          );
+        })}
+      </nav>
+      <div className="order-1 ml-auto flex items-center gap-1 text-sm lg:order-2 lg:ml-0">
+        {teacher && (
+          <>
+            <span className="hidden max-w-[10rem] truncate border-l border-line pl-3 text-muted lg:inline" title={teacher}>{teacher}</span>
+            <button type="button" onClick={signOut} className="whitespace-nowrap rounded-pill px-2 py-1.5 font-bold text-ink lg:px-3 hover:bg-brand-tint">
+              {pick(lang, "Sign out", "साइन आउट")}
+            </button>
+          </>
+        )}
         <ThemeToggle lang={lang} />
-      </span>
-    </nav>
+      </div>
+    </>
   );
 }
 
 export function BrandMark({ lang = "en" }: { lang?: UiLang }) {
   return (
-    <Link href="/" className="flex items-center gap-3 no-underline">
-      <span className="flex h-10 w-10 items-center justify-center rounded-xl text-lg font-extrabold text-white" style={{ backgroundImage: "linear-gradient(135deg, #1f6d00, #2a7f0a)" }} aria-hidden>
-        P
-      </span>
+    <Link href="/" className="group flex items-center gap-2.5 no-underline">
+      <PandaMark className="h-11 w-11 shrink-0" />
       <span>
         <span className="block font-display text-base font-extrabold leading-tight tracking-tight text-ink">Panda Fact Checker</span>
-        <span className="block text-xs text-muted">{pick(lang, "For teachers · CBSE Class 10 & 12", "शिक्षकों के लिए · CBSE कक्षा 10 और 12")}</span>
+        <span className="hidden text-xs text-muted sm:block">{pick(lang, "For teachers · CBSE Class 10 & 12", "शिक्षकों के लिए · CBSE कक्षा 10 और 12")}</span>
       </span>
     </Link>
   );

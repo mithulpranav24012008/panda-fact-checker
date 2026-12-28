@@ -26,8 +26,8 @@ export function PageShell({
 }) {
   return (
     <LangProvider initial={lang}>
-      <div className="flex min-h-full flex-col">
-        <header className="z-20 bg-surface/70 backdrop-blur-md print:hidden sm:sticky sm:top-0">
+      <div className="flex flex-1 flex-col">
+        <header className="z-20 border-b border-line bg-surface print:hidden sm:sticky sm:top-0">
           <ShellHeader teacher={teacher} />
         </header>
         <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">

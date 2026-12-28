@@ -59,7 +59,44 @@ async function open(): Promise<Db> {
   return process.env.DATABASE_URL ? openPostgres(process.env.DATABASE_URL) : openPglite();
 }
 
+/** Reads normally take well under a second. */
+const REPLY_MS = () => Number(process.env.DATABASE_REPLY_MS ?? 10_000);
+class NoReply extends Error {}
+
+/**
+ * The pooler has been seen to lose a reply, which would leave a page waiting forever. A read with no reply in
+ * time is asked once more on new connections. Writes are not repeated: they may have gone through.
+ */
 async function openPostgres(url: string): Promise<Db> {
+  const pool = await connect(url);
+  let current = pool;
+  return {
+    async query<T>(text: string, params: unknown[] = []) {
+      const used = current;
+      try {
+        return await inTime(used.query<T>(text, params));
+      } catch (err) {
+        if (!(err instanceof NoReply) || !/^\s*select\b/i.test(text)) throw err;
+        console.warn("[db] no reply in time; asking again on a new connection");
+        if (current === used) {
+          current = await connect(url);
+          void used.close().catch(() => {});
+        }
+        return inTime(current.query<T>(text, params));
+      }
+    },
+    transaction: (fn) => current.transaction(fn),
+    close: () => current.close(),
+  };
+}
+
+function inTime<T>(work: Promise<T>): Promise<T> {
+  let timer: NodeJS.Timeout;
+  const late = new Promise<never>((_, reject) => (timer = setTimeout(() => reject(new NoReply("The database did not reply in time.")), REPLY_MS())));
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
+}
+
+async function connect(url: string): Promise<Db> {
   const { default: postgres } = await import("postgres");
   // The Supabase transaction pooler does not keep prepared statements between transactions, and it can lose replies
   // when several queries are sent at once on one connection (a check with many claims then waits forever).

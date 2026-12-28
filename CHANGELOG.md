@@ -2,6 +2,17 @@
 
 Each entry notes the evaluation scores it moved, if any.
 
+## 1.2.0 — 28 Dec 2026
+
+Every page and button was tested on the live site, on a laptop and a phone, in light and dark and in three languages. The prompts and verdict rules did not change, so the scores are those of 24 Dec.
+
+- **Fixed: Review could fail to open.** Each new server ran the table setup again, and two starting together made one fail. The table is now created only when it is missing.
+- **Fixed: a check could hang.** The first check on a new server waited without limit for the search model to download. Every wait now has a limit: search uses keywords only until the model is ready, a lost database reply is asked for again, and a check answers within about 75 seconds.
+- **Fixed: the language.** Settings and the welcome page are now in Hindi and Tamil too, and change as soon as a language is picked. About is rewritten in all three.
+- **New:** a proper page for wrong addresses, and one for pages that fail to load.
+- **Look:** a plainer design without glows and colour washes, a panda in the header, a one-row menu on phones, and the footer at the bottom of short pages. The README banner and footer are redrawn as a teacher's red pencil marking a page.
+- **License:** the file now holds only the MIT text, so GitHub recognises it. Textbook rights are explained in the README.
+
 ## 1.1.0 — 28 Dec 2026
 
 Security, clean-up and a new look. The checker's prompts, search and verdict rules did not change, and the benchmark was not run again: the scores are those of 24 Dec.

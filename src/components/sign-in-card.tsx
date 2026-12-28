@@ -41,7 +41,7 @@ export function SignInCard() {
       <h2 className="font-display text-2xl font-extrabold">{L("Sign in", "साइन इन")}</h2>
       <p className="text-muted">{L("Start checking in under a minute. Your review queue stays with this browser.", "एक मिनट से कम में जाँच शुरू करें। आपकी समीक्षा सूची इसी ब्राउज़र के साथ रहती है।")}</p>
       <fieldset className="flex flex-col gap-2">
-        <legend className="text-sm font-semibold text-ink">{L("Language", "भाषा")}</legend>
+        <legend className="mb-2 text-sm font-semibold text-ink">{L("Language", "भाषा")}</legend>
         <div role="radiogroup" aria-label={L("Language", "भाषा")} className="flex flex-wrap gap-2">
           {LANGS.map((o) => (
             <button

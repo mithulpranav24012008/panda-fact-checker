@@ -23,24 +23,12 @@ export default async function SignInPage() {
       </header>
       <main className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_28rem] lg:py-16">
         <section>
-          <span className="chip text-sm text-ink">For teachers</span>
-          <h1 className="mt-6 font-display text-4xl font-bold leading-[1.12] sm:text-5xl lg:text-6xl">
-            Is that AI answer
-            <br />
-            <span className="text-gradient">right by the</span>
-            <br />
-            NCERT book?
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Paste an answer from ChatGPT, Gemini or any AI tool. Each claim is checked against the CBSE Class 10 and 12 NCERT
-            textbooks: supported, contradicted or can&apos;t be verified, with the page that decides it. Wrong sums and made-up
-            chapter references are caught too, and you get a corrected answer.
+          <h1 className="max-w-2xl font-display text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">Is that AI answer right by the NCERT book?</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+            Paste an answer from ChatGPT, Gemini or any AI tool. Every claim is checked against the CBSE Class 10 and 12 textbooks, with the page that settles it. You get the mistakes marked and a corrected answer.
           </p>
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="What it covers">
-            <li className="chip">CBSE Class 10 &amp; 12</li>
-            <li className="chip chip-green">Claim-by-claim evidence</li>
-            <li className="chip chip-gold">Human review for unsure claims</li>
-          </ul>
+          {/* eslint-disable-next-line @next/next/no-img-element -- an animated SVG: the image optimiser would stop it */}
+          <img src="/red-pen.svg" width={640} height={300} alt="A notebook page: “The SI unit of resistance is the volt”, with volt circled in red and corrected to ohm, and “Electric power is P = VI” ticked." className="mt-8 h-auto w-full max-w-xl" />
         </section>
         <div className="flex flex-col gap-4">
           <SignInCard />
