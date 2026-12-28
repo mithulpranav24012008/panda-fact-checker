@@ -1,4 +1,4 @@
--- Panda Teacher Companion: the whole app's data in one Postgres database (Supabase).
+-- PeerED: the whole app's data in one Postgres database (Supabase).
 -- The app server connects directly (DATABASE_URL) and does its own sign-in; nothing is exposed to the
 -- Supabase Data API, so every table has RLS on with no policies and the API roles get no grants.
 

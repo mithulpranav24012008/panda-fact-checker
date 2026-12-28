@@ -35,7 +35,7 @@ First tagged version: the PS01 fact checker, its two benchmarks and the live sit
 
 ## 23 Dec 2026 — Panda Fact Checker (PS01)
 
-- New repository for PS01 (hallucination detection and fact verification), started from Panda Teacher Companion.
+- New repository for PS01 (hallucination detection and fact verification), started from PeerED.
 - **Fact check** is the home page. It splits an AI answer into claims and finds NCERT evidence for each. Every claim gets supported, contradicted or can't verify, plus a confidence score. It also recomputes arithmetic, checks textbook references and writes a corrected answer with citations.
 - **Review** queue: unverifiable or low-confidence claims wait for the teacher's verdict, and agreement with the checker is tracked.
 - **Benchmark:** 119 answers, 71 with a planted error. `npm run eval:hallu` reports precision, recall, F1, false-positive rate, recall per error type, correction accuracy, citation validity, latency and tokens. First full run with Gemini (before the false-alarm fix): precision 83.3%, recall 98.6%, F1 90.3%, false-positive rate 29.2%. Offline (model-free checks only): precision 100%, recall 50.7%, no false positives.
@@ -48,7 +48,7 @@ First tagged version: the PS01 fact checker, its two benchmarks and the live sit
 
 ## 23 Dec 2026 — The whole app runs on Supabase Postgres
 
-- **Database moved from SQLite files to Postgres** (Supabase project `panda-teacher-companion`, Mumbai). Teachers, sessions' one-time tokens, kits, notes (with voice recordings), the 94-book catalog, 18,976 passages with their 384-number search vectors, the spelling vocabulary, 4,614 book questions and their answers are all tables in [`supabase/migrations/`](supabase/migrations). Row Level Security is on for every table and the public API roles have no access; only the app's server connects, with `DATABASE_URL`.
+- **Database moved from SQLite files to Postgres** (Supabase, Mumbai). Teachers, sessions' one-time tokens, kits, notes (with voice recordings), the 94-book catalog, 18,976 passages with their 384-number search vectors, the spelling vocabulary, 4,614 book questions and their answers are all tables in [`supabase/migrations/`](supabase/migrations). Row Level Security is on for every table and the public API roles have no access; only the app's server connects, with `DATABASE_URL`.
 - Search is now Postgres full-text search (weighted: chapter title, section, text) plus pgvector (HNSW, cosine), fused as before. Hindi and Tamil words are matched whole; English words of 5+ letters also match their longer forms.
 - Without `DATABASE_URL` the app uses PGlite (Postgres in WebAssembly) in `data/pglite`, so it still runs with no account; unit tests use an in-memory PGlite.
 - `npm run db:load` copies the content into the database.
@@ -56,4 +56,4 @@ First tagged version: the PS01 fact checker, its two benchmarks and the live sit
 
 ## Before this repository
 
-This project started from Panda Teacher Companion, built between 18 and 23 Dec 2026. Its history, including how search was built and measured, is in [that project's changelog](https://github.com/mithulpranav24012008/learning-panda-teachers-helper/blob/main/CHANGELOG.md).
+This project started from PeerED, built between 18 and 23 Dec 2026. Its history, including how search was built and measured, is in [that project's changelog](https://github.com/mithulpranav24012008/peered/blob/main/CHANGELOG.md).

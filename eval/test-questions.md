@@ -1,4 +1,4 @@
-# Panda Teacher Companion — Test Question Set (345 queries)
+# PeerED — Test Question Set (345 queries)
 
 Team Render Nest · prepared 3 Dec 2026 as planning material (a test plan, not code).
 On 18 Dec this becomes `eval/gold.jsonl`, one row per query.
