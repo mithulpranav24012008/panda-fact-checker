@@ -1,6 +1,6 @@
 # Demo video
 
-<p align="center"><a href="https://panda-fact-checker.vercel.app/demo.mp4"><img src="docs/demo/thumbnail.jpg" alt="Can you trust this AI answer? Panda Fact Checker checks it against the NCERT textbooks. PS01 demo, 2 minutes." width="100%" /></a></p>
+<p align="center"><a href="https://panda-fact-checker.vercel.app/demo.mp4"><img src="docs/demo/thumbnail.jpg" alt="This AI answer has four mistakes. Watch it get checked against the textbook, line by line." width="100%" /></a></p>
 
 **[Watch the demo](https://panda-fact-checker.vercel.app/demo.mp4)** · 2 minutes · 1080p · English narration with subtitles
 

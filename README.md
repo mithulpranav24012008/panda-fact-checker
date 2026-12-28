@@ -21,7 +21,7 @@
   <img src="https://img.shields.io/badge/Hackathon-PS01-1F6D00" alt="Hackathon problem statement PS01" />
 </p>
 
-https://github.com/user-attachments/assets/be306b9c-4775-478f-9ff3-bfafe0c0465d
+https://github.com/user-attachments/assets/34d34fd2-8d4d-44a0-b124-f5b44558b09b
 
 <p align="center"><sub>2 minutes, with subtitles. <a href="DEMO.md">What it shows, minute by minute</a> · <a href="./public/demo.mp4">Get the file</a></sub></p>
 
