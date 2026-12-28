@@ -24,7 +24,7 @@ export function usePageLang() {
 export function ShellHeader({ teacher }: { teacher?: string | null }) {
   const lang = usePageLang()?.lang ?? "en";
   return (
-    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-1 gap-y-2 px-4 py-3 sm:px-6">
       <BrandMark lang={lang} />
       <SiteNav teacher={teacher} lang={lang} />
     </div>

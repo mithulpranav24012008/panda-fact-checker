@@ -97,6 +97,9 @@ const MAX_SOURCES = 18;
 const SECOND_LOOK_PER_CLAIM = 4;
 const SECOND_LOOK_SOURCES = 14;
 
+/** A check answers within about this time, with whatever it has: a stalled service must not keep a teacher waiting. */
+const budgetMs = () => Number(process.env.CHECK_BUDGET_MS ?? 75_000);
+
 /** Split into sentences without a model (fallback when Gemini is unavailable). */
 export function sentenceClaims(text: string): { text: string; kind: "fact" | "calculation" | "definition" }[] {
   return text
@@ -134,6 +137,7 @@ function blocks(hits: SearchHit[], numbers = hits.map((_, i) => i + 1)): string 
 /** Run the whole check. Model failures degrade to the model-free checks instead of failing the request. */
 export async function checkAnswer(req: CheckRequest): Promise<CheckReport> {
   const t0 = Date.now();
+  const deadline = t0 + budgetMs();
   const text = req.text.slice(0, MAX_ANSWER_CHARS);
   const tokens = { input: 0, output: 0 };
   const add = (t: { input: number; output: number }) => ((tokens.input += t.input), (tokens.output += t.output));
@@ -150,7 +154,7 @@ export async function checkAnswer(req: CheckRequest): Promise<CheckReport> {
   let extracted = sentenceClaims(text);
   if (!degraded) {
     try {
-      const r = await askJson("factcheck-extract", `ANSWER:\n${text}`, ExtractSchema);
+      const r = await askJson("factcheck-extract", `ANSWER:\n${text}`, ExtractSchema, { deadline: t0 + budgetMs() * 0.45 });
       add(r.tokens);
       model = r.model;
       if (r.data.claims.length) extracted = r.data.claims.slice(0, 25);
@@ -185,7 +189,7 @@ export async function checkAnswer(req: CheckRequest): Promise<CheckReport> {
     try {
       if (sources.length) {
         const list = extracted.map((c, i) => `${i}. ${forJudge(c.text)}`).join("\n");
-        const r = await askJson("factcheck-judge", `CLAIMS:\n${list}\n\nSOURCES:\n${blocks(sources)}`, JudgeSchema, { timeoutMs: 60_000 });
+        const r = await askJson("factcheck-judge", `CLAIMS:\n${list}\n\nSOURCES:\n${blocks(sources)}`, JudgeSchema, { timeoutMs: 60_000, deadline });
         add(r.tokens);
         model ??= r.model;
         verdicts = r.data.results;
@@ -205,6 +209,7 @@ export async function checkAnswer(req: CheckRequest): Promise<CheckReport> {
   async function secondLook(first: typeof verdicts): Promise<typeof verdicts> {
     const open = extracted.map((c, i) => ({ c, i })).filter(({ c, i }) => (first.find((v) => v.index === i)?.verdict ?? "unverifiable") === "unverifiable" && !checkArithmetic(c.text).some((m) => !m.ok));
     if (open.length === 0) return first;
+    if (deadline - Date.now() < 12_000) return first; // keep the time left for the corrected answer
     const wider = await Promise.all(open.map(({ c }) => search(c.text, { limit: EVIDENCE_PER_CLAIM + SECOND_LOOK_PER_CLAIM, withText: true }).catch(() => [] as SearchHit[])));
     const extra: SearchHit[] = [];
     for (let rank = 0; rank < EVIDENCE_PER_CLAIM + SECOND_LOOK_PER_CLAIM; rank++) {
@@ -218,7 +223,7 @@ export async function checkAnswer(req: CheckRequest): Promise<CheckReport> {
     const shown = [...known, ...extra];
     const numbers = [...known.map((h) => indexOf.get(h.id)! + 1), ...extra.map((_, k) => sources.length + k + 1)];
     const list = open.map(({ c }, k) => `${k}. ${forJudge(c.text)}`).join("\n");
-    const r = await askJson("factcheck-judge", `CLAIMS:\n${list}\n\nSOURCES:\n${blocks(shown, numbers)}`, JudgeSchema, { timeoutMs: 45_000 }).catch((err) => {
+    const r = await askJson("factcheck-judge", `CLAIMS:\n${list}\n\nSOURCES:\n${blocks(shown, numbers)}`, JudgeSchema, { timeoutMs: 45_000, deadline }).catch((err) => {
       degraded = `The second search of all books could not be judged (${shortError(err)}), so some "can't verify" results may be too strict.`;
       return null;
     });
@@ -291,7 +296,7 @@ export async function checkAnswer(req: CheckRequest): Promise<CheckReport> {
   if (!req.skipCorrection && problems) {
     if (hasModel() && judged) {
       try {
-        const r = await askJson("factcheck-correct", correctionInput(text, claims, citations, arithmetic, sources), CorrectSchema, { timeoutMs: 60_000 });
+        const r = await askJson("factcheck-correct", correctionInput(text, claims, citations, arithmetic, sources), CorrectSchema, { timeoutMs: 60_000, deadline });
         add(r.tokens);
         corrected = { text: r.data.corrected, changes: r.data.changes };
       } catch {

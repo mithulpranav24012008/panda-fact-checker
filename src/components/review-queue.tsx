@@ -26,18 +26,18 @@ export function ReviewQueue({ initial, agreement: initialAgreement, language }: 
   async function load(next: ReviewStatus | "all") {
     setTab(next);
     setError(null);
-    const res = await apiFetch(`/api/review?status=${next}`);
-    const body = await res.json().catch(() => null);
-    if (!res.ok || !body) return setError(L("Could not load the queue.", "सूची लोड नहीं हो सकी।"));
+    const res = await apiFetch(`/api/review?status=${next}`).catch(() => null);
+    const body = await res?.json().catch(() => null);
+    if (!res?.ok || !body) return setError(L("Could not load the queue.", "सूची लोड नहीं हो सकी।"));
     setItems(body.items);
     setAgreement(body.agreement);
   }
 
   async function resolve(id: string, action: { status: "dismissed" } | { status: "reviewed"; human_verdict: ClaimVerdict; note?: string }) {
     setError(null);
-    const res = await apiFetch(`/api/review/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(action) });
-    const body = await res.json().catch(() => null);
-    if (!res.ok || !body) return setError(body?.message ?? L("Could not save.", "सहेजा नहीं जा सका।"));
+    const res = await apiFetch(`/api/review/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(action) }).catch(() => null);
+    const body = await res?.json().catch(() => null);
+    if (!res?.ok || !body) return setError(body?.message ?? L("Could not save.", "सहेजा नहीं जा सका।"));
     setItems((xs) => (tab === "open" ? xs.filter((x) => x.id !== id) : xs.map((x) => (x.id === id ? body.item : x))));
     if (action.status === "reviewed")
       setAgreement((a) => ({ reviewed: a.reviewed + 1, confirmed: a.confirmed + (body.item.status === "confirmed" ? 1 : 0), corrected: a.corrected + (body.item.status === "corrected" ? 1 : 0) }));

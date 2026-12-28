@@ -33,13 +33,15 @@ export async function askJson<S extends z.ZodType>(
   name: string,
   contents: string,
   schema: S,
-  opts: { model?: string; timeoutMs?: number; temperature?: number } = {},
+  opts: { model?: string; timeoutMs?: number; temperature?: number; deadline?: number } = {},
 ): Promise<LlmResult<z.infer<S>>> {
   const first = opts.model ?? models.fast;
   const hasFallback = models.fallback !== first;
   const tryModel = async (model: string, last: boolean): Promise<LlmResult<z.infer<S>>> => {
+    const left = (opts.deadline ?? Infinity) - Date.now();
+    if (left < 1000) throw new Error("the check ran out of time");
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), last ? (opts.timeoutMs ?? 45_000) : Math.min(opts.timeoutMs ?? 45_000, patienceMs()));
+    const timer = setTimeout(() => controller.abort(), Math.min(opts.timeoutMs ?? 45_000, left, last ? Infinity : patienceMs()));
     try {
       const res = await withRetry(
         () =>
@@ -54,7 +56,7 @@ export async function askJson<S extends z.ZodType>(
               abortSignal: controller.signal,
             },
           }),
-        { retries: 2, giveUpOverMs: last ? Infinity : patienceMs() / 5 },
+        { retries: 2, giveUpOverMs: Math.min(left / 2, last ? Infinity : patienceMs() / 5) },
       );
       const usage = res.usageMetadata;
       return {

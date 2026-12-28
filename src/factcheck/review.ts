@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fingerprint, isSealed, seal, unseal } from "../lib/crypto";
-import { changed, db, many, one } from "../lib/db";
+import { changed, db, many, one, type Db } from "../lib/db";
 import type { SourceRef } from "./sources";
 import type { ClaimVerdict } from "./verdicts";
 
@@ -44,18 +44,27 @@ export const REVIEW_LIMITS = { perRequest: 25, open: 500 } as const;
 
 let ready: Promise<void> | null = null;
 
-/** Create the table on databases made before this migration existed (the migration is idempotent). */
+/**
+ * Create the table on databases made before this migration existed. Only when it is missing: running the
+ * migration on every start made two servers starting together fail with "tuple concurrently updated".
+ */
 export function ensureReviewSchema(): Promise<void> {
   ready ??= (async () => {
     const d = await db();
-    const sql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261224000000_review_queue.sql"), "utf8");
-    for (const stmt of sql.split(/;\s*$/m).map((s) => s.replace(/^\s*--.*$/gm, "").trim()).filter(Boolean)) await d.query(stmt);
-    await sealOldItems();
+    const [{ missing }] = await d.query<{ missing: boolean }>("SELECT to_regclass('public.review_items') IS NULL AS missing");
+    if (missing) await createTable(d);
+    // Housekeeping: a failure here must not close the page. It is tried again on the next start.
+    await sealOldItems().catch((e) => console.warn("[review] older items not encrypted yet:", (e as Error).message));
   })().catch((err) => {
     ready = null;
     throw err;
   });
   return ready;
+}
+
+async function createTable(d: Db): Promise<void> {
+  const sql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261224000000_review_queue.sql"), "utf8");
+  for (const stmt of sql.split(/;\s*$/m).map((s) => s.replace(/^\s*--.*$/gm, "").trim()).filter(Boolean)) await d.query(stmt);
 }
 
 type Row = Omit<ReviewItem, "evidence" | "confidence"> & { evidence: string; confidence: number | string };

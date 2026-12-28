@@ -24,6 +24,18 @@ export const TA: Record<string, string> = {
   Summary: "சுருக்கம்",
 
   // Class and subject choices
+  "Menu": "பட்டி",
+  "What you teach": "நீங்கள் கற்பிப்பவை",
+  "Which classes do you teach?": "எந்த வகுப்புகளுக்குக் கற்பிக்கிறீர்கள்?",
+  "Your Class # subjects": "வகுப்பு # பாடங்கள்",
+  "Pick at least one subject for Class #.": "வகுப்பு #-க்கு ஒரு பாடத்தையாவது தேர்ந்தெடுக்கவும்.",
+  "Save and start": "சேமித்துத் தொடங்கு",
+  "Save changes": "மாற்றங்களைச் சேமி",
+  "Saved ✓ New fact checks will start from these.": "சேமிக்கப்பட்டது ✓ புதிய சரிபார்ப்புகள் இவற்றிலிருந்து தொடங்கும்.",
+  "Could not save. Please try again.": "சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+  "We ask this once. You can change it later in Settings.": "இதை ஒரு முறை மட்டுமே கேட்கிறோம். பிறகு அமைப்புகளில் மாற்றலாம்.",
+  "These are only starting points: each check can still search all the books.": "இவை தொடக்கத் தேர்வுகள் மட்டுமே: ஒவ்வொரு சரிபார்ப்பும் எல்லாப் புத்தகங்களிலும் தேடலாம்.",
+  "Check it before you teach it.": "கற்பிக்கும் முன் சரிபாருங்கள்.",
   Chapters: "அத்தியாயங்கள்",
   Language: "மொழி",
   Time: "நேரம்",

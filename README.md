@@ -1,7 +1,7 @@
 <h1 align="center">Panda Fact Checker</h1>
 
 <p align="center">
-  <img src="./docs/images/banner.svg" alt="Panda Fact Checker checks AI answers against the NCERT textbooks. An animated panda with a magnifying glass corrects a wrong claim: the SI unit of resistance is the ohm, not the volt." width="100%" />
+  <img src="./docs/images/banner.svg" alt="Panda Fact Checker checks AI answers against the NCERT textbooks. A panda holds up a notebook page while a red pencil corrects it: the SI unit of resistance is the ohm, not the volt." width="100%" />
 </p>
 
 <p align="center">
@@ -16,8 +16,8 @@
 
 <p align="center">
   <a href="https://github.com/mithulpranav24012008/panda-fact-checker/actions/workflows/ci.yml"><img src="https://github.com/mithulpranav24012008/panda-fact-checker/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/code-MIT-1F6D00" alt="Code license: MIT" /></a>
-  <a href="https://github.com/mithulpranav24012008/panda-fact-checker/releases"><img src="https://img.shields.io/badge/version-1.1.0-1F6D00" alt="Version 1.1.0" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-1F6D00" alt="License: MIT" /></a>
+  <a href="https://github.com/mithulpranav24012008/panda-fact-checker/releases"><img src="https://img.shields.io/badge/version-1.2.0-1F6D00" alt="Version 1.2.0" /></a>
   <img src="https://img.shields.io/badge/Hackathon-PS01-1F6D00" alt="Hackathon problem statement PS01" />
 </p>
 
@@ -368,7 +368,7 @@ Team **Render Nest**
 
 ## License
 
-The code is [MIT licensed](LICENSE). Textbook content is not covered by that license and remains © NCERT and © CBSE. Product logos belong to their owners, and the step icons are from [Lucide](https://lucide.dev) (ISC). This project is not affiliated with or endorsed by LearningPanda or NCERT.
+[MIT](LICENSE) © 2026 Team Render Nest. Textbook content is not covered by that license and remains © NCERT and © CBSE. Product logos belong to their owners, and the step icons are from [Lucide](https://lucide.dev) (ISC). This project is not affiliated with or endorsed by LearningPanda or NCERT.
 
 <p align="center">
   <picture>

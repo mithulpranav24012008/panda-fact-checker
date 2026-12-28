@@ -22,6 +22,7 @@ import { HOLDOUT_PATH, SET_PATH, type BenchItem, type ItemType } from "./halluci
 
 // Score the main model: wait for its rate limit instead of moving to the fallback early, as the live site does.
 process.env.MODEL_PATIENCE_MS ??= "600000";
+process.env.CHECK_BUDGET_MS ??= "3600000";
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const CACHE = path.join(ROOT, "eval", "cache", "hallucination");
