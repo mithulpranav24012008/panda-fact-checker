@@ -1,156 +1,346 @@
-# Panda Fact Checker · PS01
+<h1 align="center">Panda Fact Checker</h1>
 
-**Live site:** https://panda-fact-checker.vercel.app (choose "Continue as demo teacher"; no password needed). It runs on Gemini's free daily limit; when that is used up, claims are marked *not checked*.
+<p align="center">
+  <img src="./docs/images/banner.webp" alt="Panda Fact Checker: checks AI answers against the NCERT textbooks, CBSE Class 10 and Class 12" width="100%" />
+</p>
 
-**An agent that fact-checks AI-generated answers about CBSE Class 10 and 12 content against the NCERT textbooks.** Paste an answer from any AI tool. The agent:
+<p align="center">
+  <b>AI answers sound right, even when they are wrong.</b><br />
+  Paste one in. Every claim is checked against the NCERT textbooks, and you get a corrected answer with its sources.
+</p>
 
-1. splits it into single factual claims;
-2. finds NCERT evidence for each claim;
-3. marks every claim *supported*, *contradicted* or *can't verify*, with a confidence score;
-4. recomputes written arithmetic and catches made-up textbook references;
-5. writes a corrected answer with citations;
-6. sends the claims it is unsure about to a person.
+<p align="center">
+  <a href="https://panda-fact-checker.vercel.app"><img src="https://img.shields.io/badge/Open_the_live_app-1F6D00?style=for-the-badge" alt="Open the live app" /></a>
+  <a href="https://panda-fact-checker.vercel.app/demo.mp4"><img src="https://img.shields.io/badge/Watch_the_2--minute_demo-FFB300?style=for-the-badge" alt="Watch the 2-minute demo" /></a>
+</p>
 
-Built for **PS01: Autonomous Hallucination Detection and Fact Verification Agent** (LearningPanda National AI Agent Hackathon, Track 1) by team **Render Nest**. It reuses the indexed NCERT books and search from our [Panda Teacher Companion](https://github.com/mithulpranav24012008/learning-panda-teachers-helper). Full write-up: [docs/ps01.md](docs/ps01.md).
+<p align="center">
+  <a href="https://github.com/mithulpranav24012008/panda-fact-checker/actions/workflows/ci.yml"><img src="https://github.com/mithulpranav24012008/panda-fact-checker/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/code-MIT-1F6D00" alt="Code license: MIT" /></a>
+  <img src="https://img.shields.io/badge/Hackathon-PS01-1F6D00" alt="Hackathon problem statement PS01" />
+</p>
 
-## What PS01 asks for, and where it is
+<p align="center">
+  <a href="https://panda-fact-checker.vercel.app/demo.mp4"><img src="./docs/images/demo-preview.webp" alt="Preview of the demo: an answer with four mistakes, the wrong unit and wrong sum being caught, the corrected answer, and the benchmark result" width="100%" /></a>
+  <br /><sub>Silent preview. Click it for the full demo with narration, or <a href="./public/demo.mp4">get the file</a>.</sub>
+</p>
 
-| PS01 asks for | Where it is |
+Built by team **Render Nest** for **PS01: Autonomous Hallucination Detection and Fact Verification Agent**, Track 1 of the LearningPanda National AI Agents Hackathon 2026.
+
+**Contents:** [Results](#results) · [See it work](#see-it-work) · [How it works](#how-it-works) · [PS01 checklist](#ps01-checklist) · [Technology](#technology) · [Run it yourself](#run-it-yourself) · [Limitations](#limitations) · [Contributors](#contributors)
+
+## Why we built it
+
+Teachers and students now get answers from AI tools, and one wrong unit or invented chapter looks just as confident as the rest. Checking means going through the textbook line by line. Panda Fact Checker does that first pass, shows the page behind each verdict, and hands anything it can't settle to a teacher.
+
+## Results
+
+Measured on **110 answers held back from development**: 70 with one planted error and 40 correct.
+
+| Precision | Recall | F1 | False-positive rate |
+|:---:|:---:|:---:|:---:|
+| **96.9%** | **90.0%** | **93.3%** | **5.0%** |
+| 63 of 65 flagged answers had an error | 63 of 70 errors caught | | 2 of 40 correct answers flagged |
+
+Our last fix cut false alarms from 11 of 40 to 2 of 40. It also cost two catches: recall was 92.9% before it. The weakest spot is swapped opposites, such as *higher* and *lower*, where it catches 6 of 10.
+
+<details>
+<summary><b>Results by error type, and the second benchmark</b></summary>
+
+<br />
+
+| Held-out answers | Flagged |
 |---|---|
-| Extract individual factual claims | `src/factcheck/agent.ts` with `prompts/system/factcheck-extract.md`; splits by sentence when no model is available |
-| Retrieve supporting evidence | hybrid keyword + vector search over 18,976 textbook passages (`src/lib/search`), top passages per claim |
-| Supported / contradicted / unverifiable | `prompts/system/factcheck-judge.md`: the judge is told not to use its own knowledge |
-| Fabricated citations and maths inconsistencies | `src/factcheck/citations.ts` checks chapters, titles, examples, exercises and figures against the books; `src/factcheck/math.ts` recomputes calculations. Neither needs a model |
-| Corrected answer with evidence | `prompts/system/factcheck-correct.md`, citing [S1], [S2] …; falls back to fixing claims in place |
-| Confidence per claim | 0–1 on every verdict |
-| Escalate uncertain claims | unverifiable claims, or verdicts under 0.6 confidence, go to the **Review** queue (`src/factcheck/review.ts`, the `review_items` table, `/review`) |
-| Precision, recall, F1, citation validity, false positives, latency, cost | `npm run eval:halluset` then `npm run eval:hallu` write [eval/results/hallucination.md](eval/results/hallucination.md) |
+| Made-up detail | 10 of 10 |
+| Fabricated chapter | 10 of 10 |
+| Wrong sum | 10 of 10 |
+| Changed number | 9 of 10 |
+| Wrong chapter title | 9 of 10 |
+| Right sum, wrong formula | 9 of 10 |
+| Swapped opposite | 6 of 10 |
+| *Correct answers (should not be flagged)* | *2 of 40* |
+
+| Benchmark | Precision | Recall | F1 | False-positive rate |
+|---|---|---|---|---|
+| Held-out set, before the fix | 85.5% | 92.9% | 89.0% | 27.5% |
+| **Held-out set, after the fix** | **96.9%** | **90.0%** | **93.3%** | **5.0%** |
+| Original set (119 answers), after the fix | 92.1% | 98.6% | 95.2% | 12.5% |
+| Original set, offline with no AI model | 100% | 50.7% | 67.3% | 0% |
+
+The held-out set is the fairer test, because the fix was developed while looking at the original set. An answer counts as flagged when any claim in it is contradicted **or** can't be verified.
+
+A blind check of the held-out labels found 7 bad items. The scores above keep them in; without them precision is 98.4%, recall 91.0% and F1 94.6%.
+
+**More measurements**
+
+- Textbook references judged correctly: 36 of 36 on the original set, 96.7% of 30 on the held-out set.
+- Planted number or term put back in the corrected answer: 81.8% of 22 (original set).
+- Evidence search: the right chapter is in the top 5 results for 98.2% of 271 test questions with a class picked, and 94.7% of 285 with no filter. Measured on 19 December, before search moved to Postgres.
+- Cost: about 7,800 tokens per benchmark answer with a correction, 4,600 for detection only.
+- Time: median 11 s and 95th percentile 66 s per held-out answer (detection only), including waits for the free tier's limits.
+
+Full reports: [held-out](eval/results/holdout-after.md) · [held-out, before the fix](eval/results/holdout-before.md) · [original](eval/results/hallucination.md) · [evidence search](eval/results/retrieval-hybrid.md). How the sets were built, every known failure and the limits of the test are in [docs/ps01.md](docs/ps01.md#benchmark).
+
+</details>
+
+## See it work
+
+These are screenshots of a real check on the live site. The sample answer has four mistakes: a wrong unit, a wrong rule, a wrong sum and a made-up chapter reference.
+
+**1. Paste an answer and check it.** This run took 12.4 seconds.
+
+<p align="center"><img src="./docs/images/check-summary.webp" alt="Fact check page with a pasted answer about electricity. 8 claims checked: 4 supported, 3 contradicted, 1 can't verify, 1 fake citation, 1 maths error." width="90%" /></p>
+
+**2. Read the verdict on each claim,** with a confidence score, the reason, and a link to the textbook page.
+
+<p align="center"><img src="./docs/images/check-claims.webp" alt="Claim cards. The SI unit of resistance is the volt: contradicted, correct version is the ohm. 3 + 6 = 8: contradicted by recomputing, the result is 9." width="90%" /></p>
+
+**3. Take the corrected answer,** with its sources. Fake references and wrong sums are listed separately.
+
+<p align="center"><img src="./docs/images/check-corrected.webp" alt="Textbook reference marked fabricated because Electricity is chapter 11, not 15. Below it, the corrected answer with source numbers." width="90%" /></p>
+
+**4. Settle what the checker couldn't.** Uncertain claims wait in the review queue for a teacher's verdict.
+
+<p align="center"><img src="./docs/images/review-queue.webp" alt="Review page showing a claim the checker could not verify, with buttons for Supported, Contradicted, Can't verify and Dismiss" width="90%" /></p>
+
+### Try it now
+
+1. Open **[panda-fact-checker.vercel.app](https://panda-fact-checker.vercel.app)** and choose **Continue as demo teacher**. There is no password.
+2. Pick a class and subject.
+3. Press **Try a sample with mistakes**, then **Check facts**.
+
+The live site uses Gemini's free daily limit. When that runs out, claims are marked *not checked*, never *supported*.
+
+## How it works
 
 ```mermaid
 flowchart LR
-  A[AI answer] --> E[Claims]
-  A --> M[Arithmetic check]
-  A --> C[Citation check]
-  E --> R[NCERT evidence per claim]
-  R --> J[Verdict + confidence]
+  A[AI answer] --> E[Split into claims]
+  A --> M[Recompute sums]
+  A --> C[Check references]
+  E --> R[Search 18,976<br/>textbook passages]
+  R --> J[Judge each claim]
   M --> J
-  J --> X[Corrected answer with sources]
+  J --> X[Corrected answer<br/>with sources]
   C --> X
   J --> Q{Unsure?}
-  Q -->|yes| H[Review queue: teacher decides]
+  Q -->|yes| H[Teacher decides]
 ```
 
-## Try it
+| Verdict | What it means |
+|---|---|
+| **Supported** | The textbook says it, or it follows directly from what the textbook says |
+| **Contradicted** | The textbook says something different. You get the correct version |
+| **Can't verify** | The textbook neither confirms nor denies it. It goes to a teacher |
 
-Sign in with the demo button, pick a class and subject on the welcome page, then on **Fact check** press *Try a sample with mistakes* and **Check facts**. From the terminal:
+What makes it dependable:
 
-```bash
-npm run check -- "The SI unit of resistance is the volt. 3 + 6 = 8. See NCERT Class 10 Science, Chapter 15 'Electricity'."
-```
+- **The textbook decides.** The judge is told not to use its own knowledge, so a true fact that isn't in the books is *can't verify*.
+- **Code checks what code can.** Sums and textbook references are checked without AI, so those checks are free and repeatable.
+- **It takes a second look.** Before settling on *can't verify*, it searches every book again, because a Class 10 answer may rest on a Class 12 page.
+- **It says when it is unsure.** Claims it can't verify, and verdicts under 60% confidence, go to a person.
+- **It says when it can't check.** If the model is unavailable, the report says so and runs only the model-free checks.
 
-Stop `npm run dev` before running terminal commands: the local database (PGlite) allows one connection at a time.
+The books cover English, Hindi and Sanskrit medium, plus CBSE's Class 10 French book: 94 in all. The interface is in English, Hindi and Tamil.
 
-## Setup
+## PS01 checklist
 
-You need Node 22+, Python 3, macOS or Linux, about 2.5 GB of disk and a [Gemini API key](https://aistudio.google.com/apikey); the free tier works. Without a key, only the arithmetic and citation checks run.
+| PS01 asks for | Where it is |
+|---|---|
+| Extract individual factual claims | [`agent.ts`](src/factcheck/agent.ts), [`factcheck-extract.md`](prompts/system/factcheck-extract.md) |
+| Retrieve supporting evidence | [`src/lib/search`](src/lib/search): keyword and vector search combined |
+| Supported, contradicted or unverifiable | [`factcheck-judge.md`](prompts/system/factcheck-judge.md) |
+| Fabricated citations | [`citations.ts`](src/factcheck/citations.ts): chapters, titles, examples, exercises and figures |
+| Maths inconsistencies | [`math.ts`](src/factcheck/math.ts): recomputes written calculations |
+| Corrected answer with evidence | [`factcheck-correct.md`](prompts/system/factcheck-correct.md) |
+| Confidence for each claim | A score from 0 to 1 on every verdict: [`verdicts.ts`](src/factcheck/verdicts.ts) |
+| Escalate uncertain claims | [`review.ts`](src/factcheck/review.ts) and the Review page |
+| Evaluation metrics | [`eval/results`](eval/results): precision, recall, F1, false positives, citations, time and tokens |
+
+## Technology
+
+<table align="center">
+  <tr>
+    <th align="left">App</th>
+    <td align="center" width="19%"><img src="./docs/icons/stack/nextdotjs.svg" width="40" height="40" alt="" /><br /><sub><b>Next.js 16</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/react.svg" width="40" height="40" alt="" /><br /><sub><b>React 19</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/typescript.svg" width="40" height="40" alt="" /><br /><sub><b>TypeScript</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/tailwindcss.svg" width="40" height="40" alt="" /><br /><sub><b>Tailwind CSS 4</b></sub></td>
+  </tr>
+  <tr>
+    <th align="left">AI and data</th>
+    <td align="center" width="19%"><img src="./docs/icons/stack/googlegemini.svg" width="40" height="40" alt="" /><br /><sub><b>Gemini API</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/huggingface.svg" width="40" height="40" alt="" /><br /><sub><b>Transformers.js</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/postgresql.svg" width="40" height="40" alt="" /><br /><sub><b>Postgres + pgvector</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/supabase.svg" width="40" height="40" alt="" /><br /><sub><b>Supabase</b></sub></td>
+  </tr>
+  <tr>
+    <th align="left">Quality and hosting</th>
+    <td align="center" width="19%"><img src="./docs/icons/stack/vitest.svg" width="40" height="40" alt="" /><br /><sub><b>Vitest</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/zod.svg" width="40" height="40" alt="" /><br /><sub><b>Zod</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/githubactions.svg" width="40" height="40" alt="" /><br /><sub><b>GitHub Actions</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/vercel.svg" width="40" height="40" alt="" /><br /><sub><b>Vercel</b></sub></td>
+  </tr>
+</table>
+
+<details>
+<summary><b>What each part does</b></summary>
+
+<br />
+
+| Part | Technology | What it does |
+|---|---|---|
+| App | Next.js App Router, React, TypeScript, Tailwind CSS | Pages and API routes |
+| Reasoning | Gemini `gemini-3.1-flash-lite`, with `gemini-3.5-flash-lite` as fallback | Splits, judges and corrects claims |
+| Search | `multilingual-e5-small` through Transformers.js, Postgres full-text search, pgvector | Finds evidence by keyword and by meaning. Embeddings run locally |
+| Database | Supabase Postgres when hosted, PGlite on your computer | Textbook passages, vectors, profiles and the review queue |
+| Validation | Zod | Checks requests and every model response |
+| Checks | Vitest, ESLint, TypeScript, GitHub Actions | Run on every push to main and every pull request |
+
+</details>
+
+**Security.** Database tables have Row Level Security with no public access, sessions are signed, and the Gemini key stays on the server. Pasted answers are sent to Google's Gemini API, so don't paste personal data. Details and known gaps: [docs/security.md](docs/security.md).
+
+## Run it yourself
+
+You only need this to work on the code. To use the checker, open the [live app](https://panda-fact-checker.vercel.app).
+
+**You need** Node.js 22 or later, Python 3, macOS or Linux, about 2.5 GB of disk, and a free [Gemini API key](https://aistudio.google.com/apikey). Without a key, only the sum and reference checks run.
+
+**1. Get the code and the textbook data, side by side**
 
 ```bash
 git clone https://github.com/mithulpranav24012008/panda-fact-checker.git
 git clone https://github.com/mithulpranav24012008/ncert-cbse-10-12.git
 cd panda-fact-checker
 npm install
-python3 -m venv data/venv && . data/venv/bin/activate && pip install pypdf   # used by the ingest step
-cp .env.example .env.local      # add GEMINI_API_KEY
-npm run ingest                  # processed chunks + keyword index
-npm run ingest:embed            # local embeddings (about 20 minutes; downloads a 135 MB model once)
-npm run db:load                 # books, passages, vectors and question bank into the database
-npm run dev                     # http://localhost:3000 → "Continue as demo teacher"
 ```
 
-**Database.** Leave `DATABASE_URL` empty to use [PGlite](https://pglite.dev) in `data/pglite`. To use Supabase instead, first run the files in `supabase/migrations/` in name order in the project's SQL editor, then set `DATABASE_URL` to the *Transaction pooler* string (port 6543) and run `npm run db:load` once.
+**2. Add your key**
 
-The schema is in [`supabase/migrations/`](supabase/migrations). Row Level Security is on for every table with no policies, so only the app's server can reach the data.
+```bash
+cp .env.example .env.local
+```
+
+Open `.env.local` and set `GEMINI_API_KEY`. Git ignores this file.
+
+**3. Build the textbook index** (once; the embedding step takes about 20 minutes)
+
+```bash
+python3 -m venv data/venv && . data/venv/bin/activate && pip install pypdf
+npm run ingest
+npm run ingest:embed
+npm run db:load
+```
+
+**4. Start it**
+
+```bash
+npm run dev
+```
+
+Open <http://localhost:3000> and choose **Continue as demo teacher**.
+
+### Check from the terminal
+
+Stop `npm run dev` first, because the local database allows one connection at a time.
+
+```bash
+npm run check -- "The SI unit of resistance is the volt. 3 + 6 = 8. See NCERT Class 10 Science, Chapter 15 'Electricity'."
+```
+
+<details>
+<summary><b>All commands</b></summary>
+
+<br />
 
 | Command | What it does |
 |---|---|
-| `npm run check -- "answer"` | Fact-check from the terminal (`--class=10`, `--subject=Science`, `--json`) |
-| `npm run eval:halluset` | Build the 119-item hallucination benchmark (`eval/hallucination/set.jsonl`) |
-| `npm run eval:hallu` | Score the checker. Use `--offline` for no API calls, `--no-correct` for detection only, `--limit=N` for a sample |
-| `npm run eval:retrieval -- --mode=hybrid` | Measure evidence retrieval: is the right chapter in the top 5? |
-| `npm test` | Unit tests |
+| `npm run check -- "answer"` | Fact-check from the terminal. Options: `--class=10`, `--subject=Science`, `--file=answer.txt`, `--json` |
+| `npm test` | Unit tests. The ones that need the textbook index are skipped until you build it |
+| `npm run lint` | Lint the code |
+| `npx next typegen && npm run typecheck` | Check types |
+| `npm run eval:halluset` | Build the 119-answer benchmark |
+| `npm run eval:hallu` | Score the checker. Options: `--offline` for no API calls, `--no-correct` for detection only, `--limit=N` for a sample |
+| `npm run eval:retrieval -- --mode=hybrid` | Measure the evidence search |
 
-## Evaluation
+</details>
 
-**Hallucination benchmark.** The set has 119 short answers, most built from real NCERT sentences and some from worked sums: 48 are correct and 71 carry one planted error: a changed number, a swapped opposite, an invented detail, a fake chapter, a wrong chapter title or a wrong sum. A second, held-out set has 110 new answers and adds right sums that use the wrong formula. Full results: [held-out](eval/results/holdout-after.md) and [original](eval/results/hallucination.md). How the sets are built, and their limits, are in [docs/ps01.md](docs/ps01.md#benchmark).
+<details>
+<summary><b>Use Supabase instead of the local database</b></summary>
 
-The checker was scored before and after a fix for false alarms, on two sets. **The held-out set is the fairer test:** the fix was developed while looking at the original set, and the held-out answers were not used for it. Every answer in both sets was judged.
+<br />
 
-| Held-out set (110 answers: 70 with an error, 40 correct) | Before the fix | After the fix |
-|---|---|---|
-| Precision | 85.5% | **96.9%** |
-| Recall | 92.9% (65 of 70) | **90.0% (63 of 70)** |
-| F1 | 89.0% | **93.3%** |
-| False-positive rate | 27.5% (11 of 40) | **5.0% (2 of 40)** |
+With `DATABASE_URL` empty, the app uses [PGlite](https://pglite.dev) in `data/pglite`. To use Supabase:
 
-| Original set (119 answers: 71 with an error, 48 correct) | Before the fix | After the fix | Offline (no model) |
-|---|---|---|---|
-| Precision | 83.3% | 92.1% | 100% |
-| Recall | 98.6% (70 of 71) | 98.6% (70 of 71) | 50.7% |
-| F1 | 90.3% | 95.2% | 67.3% |
-| False-positive rate | 29.2% (14 of 48) | 12.5% (6 of 48) | 0% |
-| Planted number or term put back in the corrected answer | 77.3% of 22 | 81.8% of 22 | not measured |
-| Textbook references judged correctly (chapter number and title only) | 36 of 36 | 36 of 36 | 36 of 36 |
+1. Run the files in [`supabase/migrations`](supabase/migrations) in name order in the project's SQL editor.
+2. Set `DATABASE_URL` to the *Transaction pooler* connection string (port 6543).
+3. Run `npm run db:load` once.
 
-A blind check of the held-out labels found 7 bad items ([holdout-audit.json](eval/hallucination/holdout-audit.json)). **Second score, without those 7** (103 answers): precision 98.4%, recall 91.0% (61 of 67), F1 94.6%, false-positive rate 2.8% (1 of 36). Before the fix it was 87.5%, 94.0% (63 of 67), 90.6% and 25.0% (9 of 36).
+</details>
 
-**What got worse.** On the held-out set the fixed checker misses two planted errors that the old one flagged, so recall fell from 92.9% to 90.0%. In both, the step that splits the answer into claims quietly corrected the mistake, and the corrected claim was then marked supported: "February 1836" became 1848, and "8 / 2 = 4" became "2 / 8 = 0.25". The second is a right sum with the wrong formula, a type where the old checker caught 10 of 10 and the new one catches 9 of 10. (The old one flagged that answer only because no textbook mentions its made-up numbers.) On the original set, three correct answers are now wrongly flagged that were not before.
+<details>
+<summary><b>Where things are</b></summary>
 
-**What still goes wrong.**
+<br />
 
-- **Swapped opposites are the weakest type:** 6 of 10 caught on the held-out set, the same as before the fix. In two of the four misses the splitting step dropped or rewrote the wrong word. In the other two the judge marked the claim supported even though the reason it gave quotes the right word from the book. The one miss on the original set is also a dropped word.
-- **Similar chapter titles:** one wrong chapter title (of 10) passes on the held-out set, because the title check accepts titles that share most of their words.
-- **Correct sums still flagged:** 1 of 10 on the held-out set and 4 of 12 on the original set. In three the judge misread a correct calculation; in the other two it did not find the formula in the passages it was given.
-- **The other three false alarms** are sentences that make little sense alone ("the given differential equation is…"), or that the judge read too strictly.
+| Folder | What it contains |
+|---|---|
+| [`src/factcheck`](src/factcheck) | The agent: claims, verdicts, sums, references and review queue |
+| [`src/lib/search`](src/lib/search) | Keyword, vector and hybrid search |
+| [`src/app`](src/app) | Pages and API routes |
+| [`prompts/system`](prompts/system) | The three prompts: extract, judge and correct |
+| [`eval`](eval) | Benchmark sets and results |
+| [`scripts`](scripts) | Ingest, evaluation and command-line tools |
+| [`tests`](tests) | Unit tests |
+| [`docs`](docs) | PS01 write-up, security, data sources and AI tools |
 
-**Evidence retrieval** (285 of the 345 [test questions](eval/test-questions.md) name an expected chapter; 271 are scored with a class filter). Measured on 18–19 Dec with the earlier SQLite index, before search moved to Postgres:
-
-Is the right chapter in the top 5 results?
-
-| Search | Teacher picked a class | No filters |
-|---|---|---|
-| Keyword only | 0.967 | 0.909 |
-| Vectors only (local) | 0.915 | 0.842 |
-| **Hybrid + spelling correction + Hindi joiner fix** | **0.982** | **0.947** |
-
-## AI tools declaration
-
-Required by the hackathon rules. Full list: [docs/ai-tools.md](docs/ai-tools.md).
-
-- **Claude Code (Anthropic)** was used to plan, write and review code, tests and documentation.
-- **Google Gemini API** is used by the app at runtime to split, judge and correct claims.
-- **multilingual-e5-small** (open source, via Hugging Face transformers.js) runs locally for search.
-
-## Data and rights
-
-The evidence comes from the NCERT Class 10 and 12 textbooks (English, Hindi and Sanskrit medium), © NCERT, plus CBSE's Class 10 French book, © CBSE. The processed text comes from [ncert-cbse-10-12](https://github.com/mithulpranav24012008/ncert-cbse-10-12). See [docs/data-sources.md](docs/data-sources.md) and [docs/ingest-report.md](docs/ingest-report.md).
+</details>
 
 ## Limitations
 
-- Evidence comes only from the indexed NCERT and CBSE books. A true fact that is not in them is "can't verify", by design.
-- The confidence score is the model's own estimate and is not calibrated. The review queue shows how often teachers agree with the verdicts it was unsure about.
-- Some Hindi source text was read from scans (OCR) and has recognition errors.
-- The free Gemini tier can be slow or busy. The checker retries, falls back to a second model, and says when it could only run the model-free checks.
-- Demo sign-in has no password. It is meant for running locally and for judging.
+- It knows only the indexed Class 10 and 12 books. A true fact from anywhere else is *can't verify*.
+- The confidence score is the model's own estimate and is not calibrated.
+- An answer written to manipulate the checker might fool the AI judge. The sum and reference checks are not affected.
+- Page numbers in references are not checked, and some Hindi text read from scans has errors.
+- The demo sign-in has no password. It is for judging and local use, not real accounts.
 
-## Team Render Nest
+## AI tools and data
 
-| Member | Role |
-|---|---|
-| Mithul Pranav ([@mithulpranav24012008](https://github.com/mithulpranav24012008)) | _role to be added_ |
-| _to be added_ | |
+**AI tools.** Claude Code helped plan, write and review the code, tests and documentation. Gemini and multilingual-e5-small run inside the app. Full declaration: [docs/ai-tools.md](docs/ai-tools.md).
 
-_Team details to be completed before submission._
+**Data.** Evidence comes from NCERT textbooks (© NCERT) and CBSE's Class 10 French book (© CBSE), prepared in [ncert-cbse-10-12](https://github.com/mithulpranav24012008/ncert-cbse-10-12). Sources and rights: [docs/data-sources.md](docs/data-sources.md). The search and book index come from our earlier project, [Panda Teacher Companion](https://github.com/mithulpranav24012008/learning-panda-teachers-helper).
+
+## Contributors
+
+Team **Render Nest**
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/lolsico9t5">
+        <img src="https://github.com/lolsico9t5.png" width="80" alt="Benjamin Franklin A" /><br />
+        <sub><b>Benjamin Franklin A</b></sub>
+      </a><br />
+      <sub>@lolsico9t5</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/mithulpranav24012008">
+        <img src="https://github.com/mithulpranav24012008.png" width="80" alt="Mithul Pranav R" /><br />
+        <sub><b>Mithul Pranav R</b></sub>
+      </a><br />
+      <sub>@mithulpranav24012008</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/claude">
+        <img src="https://github.com/claude.png" width="80" alt="Claude" /><br />
+        <sub><b>Claude</b></sub>
+      </a><br />
+      <sub>@claude</sub>
+    </td>
+  </tr>
+</table>
 
 ## License
 
-Code: MIT ([LICENSE](LICENSE)). NCERT textbook content is not covered by this license and remains © NCERT. Not affiliated with or endorsed by LearningPanda.
+The code is [MIT licensed](LICENSE). Textbook content is not covered by that license and remains © NCERT and © CBSE. Product logos belong to their owners. This project is not affiliated with or endorsed by LearningPanda or NCERT.
