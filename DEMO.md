@@ -1,13 +1,37 @@
-# Demo video script (2 minutes)
+# Demo video
 
-Record the real app at 1920×1080 with `GEMINI_API_KEY` set. A check takes 10–30 s on the free tier: keep the wait in the video with the progress line visible, or cut it and say so in a caption. Do not fake output.
+**[Watch the demo](https://panda-fact-checker.vercel.app/demo.mp4)** · 2 minutes · 1080p · English narration with subtitles
 
-| Time | On screen | Say (example) |
-|---|---|---|
-| 0:00–0:10 | Title card: Panda Fact Checker · PS01 · Team Render Nest | "AI answers sound right and are often wrong. We built an agent that checks them against the NCERT textbooks, claim by claim." |
-| 0:10–0:25 | Sign in as demo teacher → pick class and subject → Fact check → *Try a sample with mistakes* | "This answer about electricity has four planted mistakes: a wrong unit, a wrong rule, a wrong sum and a made-up chapter." |
-| 0:25–1:00 | **Check facts** → summary tiles → claim cards: Supported / Contradicted / Can't verify chips, confidence bars, evidence links (open one: the NCERT PDF at that page), the correct version | "Each claim gets a verdict, how sure the checker is, and the textbook page that decides it. The judge is told not to use its own knowledge." |
-| 1:00–1:15 | Textbook references (Fabricated: "Electricity" is chapter 11 of Science (Class 10), not chapter 15) and Calculations (3 + 6 = 8 ✗) | "References and sums are checked without any AI: the chapter list and the arithmetic." |
-| 1:15–1:30 | Corrected answer with [S1] citations → What changed | "It writes a corrected answer that cites its sources." |
-| 1:30–1:45 | Review page → an uncertain claim → choose a verdict | "Claims it can't settle go to a person. The page tracks how often the teacher agrees with the checker." |
-| 1:45–2:00 | `eval/results/hallucination.md` (precision, recall, F1, false-positive rate) and the GitHub link | "We measure it on a 119-answer benchmark with planted errors. Everything is in the repository." |
+The file is [`public/demo.mp4`](public/demo.mp4), so the live site serves it. The subtitles are part of the picture and are also in [`docs/demo/subtitles.srt`](docs/demo/subtitles.srt).
+
+## What it shows
+
+| Time | On screen |
+|---|---|
+| 0:00 | An AI answer about electricity with four mistakes |
+| 0:09 | **The problem (PS01):** wrong facts, invented references and faulty sums that sound right |
+| 0:16 | **The task:** an agent that finds the errors, shows the evidence and corrects the answer |
+| 0:22 | Checking every line by hand, or switching on the Panda Fact Checker |
+| 0:33 | Pasting an answer and pressing **Check facts** |
+| 0:37 | How it works: split, search, judge, correct |
+| 0:54 | The result: seven claims, with three supported, three wrong and one that can't be confirmed |
+| 1:01 | A supported claim, with the page it came from |
+| 1:05 | The four mistakes: wrong unit, wrong rule, wrong sum, made-up reference |
+| 1:25 | The corrected answer, with its sources |
+| 1:29 | A claim that isn't in the textbook goes to a teacher |
+| 1:34 | Benchmark: 63 of 70 planted errors caught, 2 of 40 correct answers wrongly flagged |
+| 1:45 | The weakest spot: swapped opposites, 6 of 10 caught |
+| 1:51 | Where to try it |
+
+## How it was made
+
+- The result cards are captures of a real check on the live site. It took 19.3 seconds, and the video says that the wait is cut.
+- The numbers come from the [held-out benchmark](eval/results/holdout-after.md).
+- The narration is a computer voice (macOS text to speech). See [docs/ai-tools.md](docs/ai-tools.md).
+
+## Show it live
+
+1. Open [panda-fact-checker.vercel.app](https://panda-fact-checker.vercel.app) and choose **Continue as demo teacher**.
+2. Pick **Class 10** and **Science**.
+3. Press **Try a sample with mistakes**, then **Check facts**. It usually takes 10 to 30 seconds.
+4. Open an evidence link, then the **Review** page.

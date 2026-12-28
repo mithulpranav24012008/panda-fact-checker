@@ -17,21 +17,78 @@
 <p align="center">
   <a href="https://github.com/mithulpranav24012008/panda-fact-checker/actions/workflows/ci.yml"><img src="https://github.com/mithulpranav24012008/panda-fact-checker/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/code-MIT-1F6D00" alt="Code license: MIT" /></a>
+  <a href="https://github.com/mithulpranav24012008/panda-fact-checker/releases"><img src="https://img.shields.io/badge/version-1.0.0-1F6D00" alt="Version 1.0.0" /></a>
   <img src="https://img.shields.io/badge/Hackathon-PS01-1F6D00" alt="Hackathon problem statement PS01" />
 </p>
 
-<p align="center">
-  <a href="https://panda-fact-checker.vercel.app/demo.mp4"><img src="./docs/images/demo-preview.webp" alt="Preview of the demo: an answer with four mistakes, the wrong unit and wrong sum being caught, the corrected answer, and the benchmark result" width="100%" /></a>
-  <br /><sub>Silent preview. Click it for the full demo with narration, or <a href="./public/demo.mp4">get the file</a>.</sub>
-</p>
+https://github.com/user-attachments/assets/62601693-a705-47af-a303-165efec3f311
+
+<p align="center"><sub>2 minutes, with subtitles. <a href="DEMO.md">What it shows, minute by minute</a> · <a href="./public/demo.mp4">Get the file</a></sub></p>
 
 Built by team **Render Nest** for **PS01: Autonomous Hallucination Detection and Fact Verification Agent**, Track 1 of the LearningPanda National AI Agents Hackathon 2026.
 
-**Contents:** [Results](#results) · [See it work](#see-it-work) · [How it works](#how-it-works) · [PS01 checklist](#ps01-checklist) · [Technology](#technology) · [Run it yourself](#run-it-yourself) · [Limitations](#limitations) · [Contributors](#contributors)
+**Contents:** [The problem](#the-problem) · [See it work](#see-it-work) · [How it works](#how-it-works) · [Results](#results) · [PS01 checklist](#ps01-checklist) · [Technology](#technology) · [Run it yourself](#run-it-yourself) · [Limitations](#limitations) · [Contributors](#contributors)
 
-## Why we built it
+## The problem
 
-Teachers and students now get answers from AI tools, and one wrong unit or invented chapter looks just as confident as the rest. Checking means going through the textbook line by line. Panda Fact Checker does that first pass, shows the page behind each verdict, and hands anything it can't settle to a teacher.
+AI tools often give answers that sound right but contain wrong facts, made-up references or faulty sums. Checking them by hand takes too long. **PS01 asks for an agent that finds the wrong claims, gathers evidence, and returns a corrected answer with citations.**
+
+We built one for teachers. It checks answers against the CBSE Class 10 and 12 textbooks, shows the page behind each verdict, and hands anything it can't settle to a person.
+
+## See it work
+
+<p align="center"><img src="./docs/images/before-after.webp" alt="Left: an AI answer with four mistakes marked: volt, less than the smallest, 3 + 6 = 8, and Chapter 15. Right: the corrected answer, with ohm, greater, 3 + 6 = 9, and the fake reference removed." width="100%" /></p>
+
+<p align="center"><img src="./docs/images/verdicts.webp" alt="Three real claim cards. Supported: Ohm's law, 99% sure, with the textbook page. Contradicted: 3 + 6 = 8, with the correct version. Can't verify: a reference to Chapter 15, Example 12.3, which needs a person to check." width="100%" /></p>
+
+### Try it now
+
+1. Open **[panda-fact-checker.vercel.app](https://panda-fact-checker.vercel.app)** and choose **Continue as demo teacher**. There is no password.
+2. Pick a class and subject.
+3. Press **Try a sample with mistakes**, then **Check facts**.
+
+The live site uses Gemini's free daily limit. When that runs out, claims are marked *not checked*, never *supported*.
+
+## How it works
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./docs/images/how-it-works-phone.webp" />
+    <img src="./docs/images/how-it-works.webp" alt="Cards from one real check with an arrow to each step: paste an answer, split into claims, search the textbooks, judge each claim, ask a teacher when unsure, catch fake references, recompute the sums, correct the answer. The table below describes them." width="100%" />
+  </picture>
+</p>
+
+| | Step | What happens |
+|:---:|---|---|
+| 1 | <img src="./docs/icons/steps/clipboard-paste.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Paste** | Paste an answer from any AI tool, up to 8,000 characters. Pick a class and subject, or search all your books. |
+| 2 | <img src="./docs/icons/steps/split.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Split** | Gemini breaks the answer into single claims, so one wrong word can't hide in a long paragraph. |
+| 3 | <img src="./docs/icons/steps/search.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Search** | Each claim is looked up in 18,976 textbook passages, by keyword and by meaning. If nothing settles it, every book is searched again. |
+| 4 | <img src="./docs/icons/steps/scale.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Judge** | Each claim is supported, contradicted or can't be verified, with a confidence score. The judge is told not to use its own knowledge. |
+| 5 | <img src="./docs/icons/steps/user-check.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Teacher** | Claims it can't verify, and verdicts under 60% confidence, wait on the Review page for a person. |
+| 6 | <img src="./docs/icons/steps/book-x.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**References** | Chapters, titles, examples, exercises and figures are looked up in the books by code, not by AI. |
+| 7 | <img src="./docs/icons/steps/calculator.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Sums** | Written calculations are recomputed by code, not by AI. |
+| 8 | <img src="./docs/icons/steps/file-check.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Correct** | The answer is rewritten with the mistakes fixed and numbered sources. If the AI model is unavailable, the report says so and runs only the code checks. |
+
+The library is 94 books: English, Hindi and Sanskrit medium, plus CBSE's Class 10 French book. The interface is in English, Hindi and Tamil.
+
+<details>
+<summary><b>The pipeline as a diagram</b></summary>
+
+```mermaid
+flowchart LR
+  A[AI answer] --> E[Split into claims]
+  A --> M[Recompute sums]
+  A --> C[Check references]
+  E --> R[Search 18,976<br/>textbook passages]
+  R --> J[Judge each claim]
+  M --> J
+  J --> X[Corrected answer<br/>with sources]
+  C --> X
+  J --> Q{Unsure?}
+  Q -->|yes| H[Teacher decides]
+```
+
+</details>
 
 ## Results
 
@@ -82,66 +139,6 @@ A blind check of the held-out labels found 7 bad items. The scores above keep th
 Full reports: [held-out](eval/results/holdout-after.md) · [held-out, before the fix](eval/results/holdout-before.md) · [original](eval/results/hallucination.md) · [evidence search](eval/results/retrieval-hybrid.md). How the sets were built, every known failure and the limits of the test are in [docs/ps01.md](docs/ps01.md#benchmark).
 
 </details>
-
-## See it work
-
-These are screenshots of a real check on the live site. The sample answer has four mistakes: a wrong unit, a wrong rule, a wrong sum and a made-up chapter reference.
-
-**1. Paste an answer and check it.** This run took 12.4 seconds.
-
-<p align="center"><img src="./docs/images/check-summary.webp" alt="Fact check page with a pasted answer about electricity. 8 claims checked: 4 supported, 3 contradicted, 1 can't verify, 1 fake citation, 1 maths error." width="90%" /></p>
-
-**2. Read the verdict on each claim,** with a confidence score, the reason, and a link to the textbook page.
-
-<p align="center"><img src="./docs/images/check-claims.webp" alt="Claim cards. The SI unit of resistance is the volt: contradicted, correct version is the ohm. 3 + 6 = 8: contradicted by recomputing, the result is 9." width="90%" /></p>
-
-**3. Take the corrected answer,** with its sources. Fake references and wrong sums are listed separately.
-
-<p align="center"><img src="./docs/images/check-corrected.webp" alt="Textbook reference marked fabricated because Electricity is chapter 11, not 15. Below it, the corrected answer with source numbers." width="90%" /></p>
-
-**4. Settle what the checker couldn't.** Uncertain claims wait in the review queue for a teacher's verdict.
-
-<p align="center"><img src="./docs/images/review-queue.webp" alt="Review page showing a claim the checker could not verify, with buttons for Supported, Contradicted, Can't verify and Dismiss" width="90%" /></p>
-
-### Try it now
-
-1. Open **[panda-fact-checker.vercel.app](https://panda-fact-checker.vercel.app)** and choose **Continue as demo teacher**. There is no password.
-2. Pick a class and subject.
-3. Press **Try a sample with mistakes**, then **Check facts**.
-
-The live site uses Gemini's free daily limit. When that runs out, claims are marked *not checked*, never *supported*.
-
-## How it works
-
-```mermaid
-flowchart LR
-  A[AI answer] --> E[Split into claims]
-  A --> M[Recompute sums]
-  A --> C[Check references]
-  E --> R[Search 18,976<br/>textbook passages]
-  R --> J[Judge each claim]
-  M --> J
-  J --> X[Corrected answer<br/>with sources]
-  C --> X
-  J --> Q{Unsure?}
-  Q -->|yes| H[Teacher decides]
-```
-
-| Verdict | What it means |
-|---|---|
-| **Supported** | The textbook says it, or it follows directly from what the textbook says |
-| **Contradicted** | The textbook says something different. You get the correct version |
-| **Can't verify** | The textbook neither confirms nor denies it. It goes to a teacher |
-
-What makes it dependable:
-
-- **The textbook decides.** The judge is told not to use its own knowledge, so a true fact that isn't in the books is *can't verify*.
-- **Code checks what code can.** Sums and textbook references are checked without AI, so those checks are free and repeatable.
-- **It takes a second look.** Before settling on *can't verify*, it searches every book again, because a Class 10 answer may rest on a Class 12 page.
-- **It says when it is unsure.** Claims it can't verify, and verdicts under 60% confidence, go to a person.
-- **It says when it can't check.** If the model is unavailable, the report says so and runs only the model-free checks.
-
-The books cover English, Hindi and Sanskrit medium, plus CBSE's Class 10 French book: 94 in all. The interface is in English, Hindi and Tamil.
 
 ## PS01 checklist
 
@@ -307,9 +304,13 @@ With `DATABASE_URL` empty, the app uses [PGlite](https://pglite.dev) in `data/pg
 
 ## AI tools and data
 
-**AI tools.** Claude Code helped plan, write and review the code, tests and documentation. Gemini and multilingual-e5-small run inside the app. Full declaration: [docs/ai-tools.md](docs/ai-tools.md).
+**AI tools.** Claude Code helped plan, write and review the code, tests and documentation. Gemini and multilingual-e5-small run inside the app. The demo video is narrated by a computer voice. Full declaration: [docs/ai-tools.md](docs/ai-tools.md).
 
 **Data.** Evidence comes from NCERT textbooks (© NCERT) and CBSE's Class 10 French book (© CBSE), prepared in [ncert-cbse-10-12](https://github.com/mithulpranav24012008/ncert-cbse-10-12). Sources and rights: [docs/data-sources.md](docs/data-sources.md). The search and book index come from our earlier project, [Panda Teacher Companion](https://github.com/mithulpranav24012008/learning-panda-teachers-helper).
+
+## Contributing
+
+Found a wrong verdict or a bug? [Open an issue](https://github.com/mithulpranav24012008/panda-fact-checker/issues/new/choose). To change the code, start with [CONTRIBUTING.md](CONTRIBUTING.md). What changed in each version is in the [changelog](CHANGELOG.md).
 
 ## Contributors
 
@@ -343,4 +344,4 @@ Team **Render Nest**
 
 ## License
 
-The code is [MIT licensed](LICENSE). Textbook content is not covered by that license and remains © NCERT and © CBSE. Product logos belong to their owners. This project is not affiliated with or endorsed by LearningPanda or NCERT.
+The code is [MIT licensed](LICENSE). Textbook content is not covered by that license and remains © NCERT and © CBSE. Product logos belong to their owners, and the step icons are from [Lucide](https://lucide.dev) (ISC). This project is not affiliated with or endorsed by LearningPanda or NCERT.
