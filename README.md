@@ -27,13 +27,17 @@ https://github.com/user-attachments/assets/be306b9c-4775-478f-9ff3-bfafe0c0465d
 
 Built by team **Render Nest** for **PS01: Autonomous Hallucination Detection and Fact Verification Agent**, Track 1 of the LearningPanda National AI Agents Hackathon 2026.
 
-**Contents:** [The problem](#the-problem) · [See it work](#see-it-work) · [How it works](#how-it-works) · [Results](#results) · [PS01 checklist](#ps01-checklist) · [Technology](#technology) · [Run it yourself](#run-it-yourself) · [Limitations](#limitations) · [Contributors](#contributors)
+<p align="center">
+  <img src="./docs/images/contents/top.svg" width="600" align="top" alt="Contents" /><a href="#the-problem"><img src="./docs/images/contents/1.svg" width="600" align="top" alt="The problem" /></a><a href="#see-it-work"><img src="./docs/images/contents/2.svg" width="600" align="top" alt="See it work" /></a><a href="#how-it-works"><img src="./docs/images/contents/3.svg" width="600" align="top" alt="How it works" /></a><a href="#results"><img src="./docs/images/contents/4.svg" width="600" align="top" alt="Results" /></a><a href="#ps01-checklist"><img src="./docs/images/contents/5.svg" width="600" align="top" alt="PS01 checklist" /></a><a href="#technology"><img src="./docs/images/contents/6.svg" width="600" align="top" alt="Technology" /></a><a href="#run-it-yourself"><img src="./docs/images/contents/7.svg" width="600" align="top" alt="Run it yourself" /></a><a href="#limitations"><img src="./docs/images/contents/8.svg" width="600" align="top" alt="Limitations" /></a><a href="#contributors"><img src="./docs/images/contents/9.svg" width="600" align="top" alt="Contributors" /></a><img src="./docs/images/contents/end.svg" width="600" align="top" alt="" />
+</p>
 
 ## The problem
 
-AI tools often give answers that sound right but contain wrong facts, made-up references or faulty sums. Checking them by hand takes too long. **PS01 asks for an agent that finds the wrong claims, gathers evidence, and returns a corrected answer with citations.**
+<p align="center"><img src="./docs/images/problem.svg" alt="Two rows. Nobody checks it: an AI says 3 + 6 = 8, six pupils write 8 on their slates, and all are marked wrong. Panda checks it: the 8 is circled and corrected to 9, six pupils write 9, and all are marked right." width="100%" /></p>
 
-We built one for teachers. It checks answers against the CBSE Class 10 and 12 textbooks, shows the page behind each verdict, and hands anything it can't settle to a person.
+AI can sound sure and still be wrong. In a classroom, one wrong answer is copied by everyone.
+
+**PS01 asks for an agent that finds the wrong claims, shows the evidence, and corrects the answer.** Ours checks against the CBSE Class 10 and 12 textbooks, and asks a teacher when it can't be sure.
 
 ## See it work
 
