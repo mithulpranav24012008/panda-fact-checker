@@ -21,13 +21,9 @@
   <img src="https://img.shields.io/badge/Hackathon-PS01-1F6D00" alt="Hackathon problem statement PS01" />
 </p>
 
-<!-- demo-video -->
-<p align="center">
-  <a href="https://panda-fact-checker.vercel.app/demo.mp4"><img src="./docs/images/demo-poster.webp" alt="Play the 2-minute demo video, with narration and subtitles" width="100%" /></a>
-</p>
-<!-- /demo-video -->
+https://github.com/user-attachments/assets/62601693-a705-47af-a303-165efec3f311
 
-<p align="center"><sub>2 minutes, with subtitles. <a href="DEMO.md">What it shows, minute by minute</a></sub></p>
+<p align="center"><sub>2 minutes, with subtitles. <a href="DEMO.md">What it shows, minute by minute</a> · <a href="./public/demo.mp4">Get the file</a></sub></p>
 
 Built by team **Render Nest** for **PS01: Autonomous Hallucination Detection and Fact Verification Agent**, Track 1 of the LearningPanda National AI Agents Hackathon 2026.
 
