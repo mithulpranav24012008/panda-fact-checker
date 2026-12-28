@@ -16,16 +16,13 @@ export const FTS_DB = path.join(INDEX_DIR, "fts.sqlite");
 export const OVERRIDES_FILE = path.join(ROOT, "data-overrides", "chapter-titles.json");
 export const INGEST_REPORT = path.join(ROOT, "docs", "ingest-report.md");
 
-/** Mediums this project serves. Urdu books use the Gemini transcription in data/urdu-text (see urdu-transcribe.ts). */
+/** Mediums this project serves. Urdu is left out: its scanned text is too garbled to cite. */
 export const MEDIUM_MAP: Record<string, "en" | "hi" | "sa" | "ur" | "fr"> = {
   french: "fr",
   english: "en",
   hindi: "hi",
   sanskrit: "sa",
-  urdu: "ur",
 };
-
-export const URDU_TEXT_DIR = path.join(DATA_DIR, "urdu-text");
 
 /** Books that are not NCERT's, in the same layout (e.g. CBSE's French book; see cbse_french.py). */
 export const EXTRA_BOOKS_DIR = path.join(DATA_DIR, "extra-books");

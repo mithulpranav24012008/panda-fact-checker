@@ -1,7 +1,7 @@
 <h1 align="center">Panda Fact Checker</h1>
 
 <p align="center">
-  <img src="./docs/images/banner.webp" alt="Panda Fact Checker: checks AI answers against the NCERT textbooks, CBSE Class 10 and Class 12" width="100%" />
+  <img src="./docs/images/banner.svg" alt="Panda Fact Checker checks AI answers against the NCERT textbooks. An animated panda with a magnifying glass corrects a wrong claim: the SI unit of resistance is the ohm, not the volt." width="100%" />
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 <p align="center">
   <a href="https://github.com/mithulpranav24012008/panda-fact-checker/actions/workflows/ci.yml"><img src="https://github.com/mithulpranav24012008/panda-fact-checker/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/code-MIT-1F6D00" alt="Code license: MIT" /></a>
-  <a href="https://github.com/mithulpranav24012008/panda-fact-checker/releases"><img src="https://img.shields.io/badge/version-1.0.0-1F6D00" alt="Version 1.0.0" /></a>
+  <a href="https://github.com/mithulpranav24012008/panda-fact-checker/releases"><img src="https://img.shields.io/badge/version-1.1.0-1F6D00" alt="Version 1.1.0" /></a>
   <img src="https://img.shields.io/badge/Hackathon-PS01-1F6D00" alt="Hackathon problem statement PS01" />
 </p>
 
@@ -192,11 +192,23 @@ Full reports: [held-out](eval/results/holdout-after.md) · [held-out, before the
 | Search | `multilingual-e5-small` through Transformers.js, Postgres full-text search, pgvector | Finds evidence by keyword and by meaning. Embeddings run locally |
 | Database | Supabase Postgres when hosted, PGlite on your computer | Textbook passages, vectors, profiles and the review queue |
 | Validation | Zod | Checks requests and every model response |
+| Encryption | Node.js crypto | Encrypts teachers' data before it is stored |
 | Checks | Vitest, ESLint, TypeScript, GitHub Actions | Run on every push to main and every pull request |
 
 </details>
 
-**Security.** Database tables have Row Level Security with no public access, sessions are signed, and the Gemini key stays on the server. Pasted answers are sent to Google's Gemini API, so don't paste personal data. Details and known gaps: [docs/security.md](docs/security.md).
+### Security and privacy
+
+| What | How it is protected |
+|---|---|
+| Between you and the site | HTTPS only |
+| Between the site and the database | TLS 1.2 or later, with the database's certificate checked |
+| Names, profiles, claims and notes in the database | Encrypted with AES-256-GCM before they are stored |
+| Database access | Row Level Security on every table, with no public access |
+| Sign-in | Signed, HTTP-only cookies that expire after 7 days |
+| Keys | Kept on the server, never sent to the browser or committed |
+
+Pasted answers are sent to Google's Gemini API to be checked, so don't paste personal data. Details and known gaps: [docs/security.md](docs/security.md).
 
 ## Run it yourself
 
@@ -345,3 +357,11 @@ Team **Render Nest**
 ## License
 
 The code is [MIT licensed](LICENSE). Textbook content is not covered by that license and remains © NCERT and © CBSE. Product logos belong to their owners, and the step icons are from [Lucide](https://lucide.dev) (ISC). This project is not affiliated with or endorsed by LearningPanda or NCERT.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/images/footer-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./docs/images/footer-light.svg" />
+    <img src="./docs/images/footer-light.svg" alt="Check it before you teach it. Split, search, judge, correct." width="840" />
+  </picture>
+</p>

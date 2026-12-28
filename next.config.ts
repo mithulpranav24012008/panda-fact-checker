@@ -8,7 +8,7 @@ const isDev = process.env.NODE_ENV === "development";
  * 'unsafe-inline' scripts are needed for Next.js's own inline bootstrap and the theme script;
  * 'unsafe-eval' only in development (React Fast Refresh).
  * Not set here because judges run the app on plain http://localhost: upgrade-insecure-requests and HSTS.
- * Add both when serving over HTTPS.
+ * On the live site Vercel redirects to HTTPS and sends HSTS.
  */
 const cspWith = (frameAncestors: string) =>
   [
@@ -34,6 +34,7 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
 ];
 
 const nextConfig: NextConfig = {
@@ -55,7 +56,10 @@ const nextConfig: NextConfig = {
   },
   outputFileTracingExcludes: { "/**": ["./data/**/*"] },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
+    ];
   },
   turbopack: {
     rules: {

@@ -2,7 +2,7 @@ import { connection } from "next/server";
 import { z } from "zod";
 import { sessionFromRequest } from "@/lib/auth/session";
 import { crossSiteBlocked } from "@/lib/api/same-origin";
-import { rateLimit } from "@/lib/api/rate-limit";
+import { clientKey, rateLimit } from "@/lib/api/rate-limit";
 import { QuotaExhaustedError } from "@/lib/gemini/client";
 import { MAX_ANSWER_CHARS, checkAnswer } from "@/factcheck/agent";
 import { addReviewItems } from "@/factcheck/review";
@@ -28,7 +28,9 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
   const s = sessionFromRequest(request);
   if (!s) return json(401, "unauthorized", "Please sign in.");
-  const limit = rateLimit(`check:${s.id}`, Number(process.env.CHECK_RATE_PER_MIN ?? 6), 60_000);
+  // Per teacher, and per network address: signing in again as someone new must not get round the first limit.
+  const mine = rateLimit(`check:${s.id}`, Number(process.env.CHECK_RATE_PER_MIN ?? 6), 60_000);
+  const limit = mine.ok ? rateLimit(`check-ip:${clientKey(request.headers)}`, Number(process.env.CHECK_RATE_PER_MIN_IP ?? 20), 60_000) : mine;
   if (!limit.ok) return json(429, "too_many_requests", `Too many checks in a minute. Try again in ${limit.retryAfterS} seconds.`);
   const parsed = Body.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return json(400, "bad_request", parsed.error.issues[0]?.message ?? "That answer could not be checked.");

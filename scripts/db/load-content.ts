@@ -7,10 +7,9 @@
  *   data/index/fts.sqlite (vocabulary) → chunk_vocab
  *   data/index/fts.sqlite (questions)  → questions (leaving out data/answers/exclude.json; question-fixes.json applied)
  *
- * The content tables are replaced; teachers' data is never touched. With --app-data it also copies teachers,
- * kits, notes and LearningPanda token ids from a local data/app.db (a one-time move from the SQLite version).
+ * The content tables are replaced; teachers' data is never touched.
  *
- * Usage: npm run db:load [-- --app-data]
+ * Usage: npm run db:load
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -147,38 +146,6 @@ function readJson<T>(name: string, fallback: T): T {
   return fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, "utf8")) as T) : fallback;
 }
 
-/** One-time copy of teachers' own data from the SQLite version (rows already present are kept). */
-async function loadAppData(d: Db) {
-  const file = path.join(ROOT, "data", "app.db");
-  if (!fs.existsSync(file)) return console.log("app data: no data/app.db");
-  const a = new Database(file, { readonly: true });
-  const has = (t: string) => Boolean(a.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(t));
-  const copy = async (table: string, cols: string[], types: string[]) => {
-    if (!has(table)) return;
-    const rows = a.prepare(`SELECT ${cols.join(", ")} FROM ${table}`).all() as Record<string, unknown>[];
-    await batches(
-      rows,
-      200,
-      async (p) => {
-        await d.query(
-          `INSERT INTO ${table} (${cols.join(", ")}) SELECT * FROM unnest(${types.map((t, i) => `$${i + 1}::${t}[]`).join(", ")}) ON CONFLICT DO NOTHING`,
-          cols.map((c) => p.map((r) => r[c] ?? null)),
-        );
-      },
-      table,
-    );
-  };
-  await copy("teachers", ["id", "name", "created_at", "device", "external_id", "profile"], ["text", "text", "text", "text", "text", "text"]);
-  await copy("kits", ["id", "teacher_id", "created_at", "query", "language", "topic", "class", "subject", "chapter_title", "response", "rating"], [
-    "text", "text", "text", "text", "text", "text", "int", "text", "text", "text", "text",
-  ]);
-  await copy("notes", ["id", "teacher_id", "created_at", "updated_at", "kind", "title", "body", "audio", "audio_type", "duration_s"], [
-    "text", "text", "text", "text", "text", "text", "text", "bytea", "text", "int",
-  ]);
-  await copy("lp_token_jti", ["jti", "exp"], ["text", "bigint"]);
-  a.close();
-}
-
 async function main() {
   const src = path.join(INDEX, "fts.sqlite");
   if (!fs.existsSync(src)) throw new Error(`No index at ${src}: run \`npm run ingest\` first.`);
@@ -189,7 +156,6 @@ async function main() {
   await loadChunks(d, s);
   await loadVocab(d, s);
   await loadQuestions(d, s);
-  if (process.argv.includes("--app-data")) await loadAppData(d);
   s.close();
   const counts = await d.query<{ t: string; n: number }>(
     `SELECT 'catalog_books' t, COUNT(*)::int n FROM catalog_books UNION ALL SELECT 'chunks', COUNT(*)::int FROM chunks
