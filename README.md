@@ -58,16 +58,16 @@ The live site uses Gemini's free daily limit. When that runs out, claims are mar
   </picture>
 </p>
 
-| | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Step | What happens |
-|:---:|:---:|:---|:---|
-| 1 | <img src="./docs/icons/steps/clipboard-paste.svg" width="20" height="20" alt="" /> | **Paste** | Paste an answer from any AI tool, up to 8,000 characters. Pick a class and subject, or search all your books. |
-| 2 | <img src="./docs/icons/steps/split.svg" width="20" height="20" alt="" /> | **Split** | Gemini breaks the answer into single claims, so one wrong word can't hide in a long paragraph. |
-| 3 | <img src="./docs/icons/steps/search.svg" width="20" height="20" alt="" /> | **Search** | Each claim is looked up in 18,976 textbook passages, by keyword and by meaning. If nothing settles it, every book is searched again. |
-| 4 | <img src="./docs/icons/steps/scale.svg" width="20" height="20" alt="" /> | **Judge** | Each claim is supported, contradicted or can't be verified, with a confidence score. The judge is told not to use its own knowledge. |
-| 5 | <img src="./docs/icons/steps/user-check.svg" width="20" height="20" alt="" /> | **Teacher** | Claims it can't verify, and verdicts under 60% confidence, wait on the Review page for a person. |
-| 6 | <img src="./docs/icons/steps/book-x.svg" width="20" height="20" alt="" /> | **References** | Chapters, titles, examples, exercises and figures are looked up in the books by code, not by AI. |
-| 7 | <img src="./docs/icons/steps/calculator.svg" width="20" height="20" alt="" /> | **Sums** | Written calculations are recomputed by code, not by AI. |
-| 8 | <img src="./docs/icons/steps/file-check.svg" width="20" height="20" alt="" /> | **Correct** | The answer is rewritten with the mistakes fixed and numbered sources. If the AI model is unavailable, the report says so and runs only the code checks. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Step | What happens |
+|:---:|:---|:---|
+| <img src="./docs/icons/steps/clipboard-paste.svg" width="20" height="20" align="absmiddle" alt="" /> | **1.&nbsp;Paste** | Paste an answer from any AI tool, up to 8,000 characters. Pick a class and subject, or search all your books. |
+| <img src="./docs/icons/steps/split.svg" width="20" height="20" align="absmiddle" alt="" /> | **2.&nbsp;Split** | Gemini breaks the answer into single claims, so one wrong word can't hide in a long paragraph. |
+| <img src="./docs/icons/steps/search.svg" width="20" height="20" align="absmiddle" alt="" /> | **3.&nbsp;Search** | Each claim is looked up in 18,976 textbook passages, by keyword and by meaning. If nothing settles it, every book is searched again. |
+| <img src="./docs/icons/steps/scale.svg" width="20" height="20" align="absmiddle" alt="" /> | **4.&nbsp;Judge** | Each claim is supported, contradicted or can't be verified, with a confidence score. The judge is told not to use its own knowledge. |
+| <img src="./docs/icons/steps/user-check.svg" width="20" height="20" align="absmiddle" alt="" /> | **5.&nbsp;Teacher** | Claims it can't verify, and verdicts under 60% confidence, wait on the Review page for a person. |
+| <img src="./docs/icons/steps/book-x.svg" width="20" height="20" align="absmiddle" alt="" /> | **6.&nbsp;References** | Chapters, titles, examples, exercises and figures are looked up in the books by code, not by AI. |
+| <img src="./docs/icons/steps/calculator.svg" width="20" height="20" align="absmiddle" alt="" /> | **7.&nbsp;Sums** | Written calculations are recomputed by code, not by AI. |
+| <img src="./docs/icons/steps/file-check.svg" width="20" height="20" align="absmiddle" alt="" /> | **8.&nbsp;Correct** | The answer is rewritten with the mistakes fixed and numbered sources. If the AI model is unavailable, the report says so and runs only the code checks. |
 
 The library is 94 books: English, Hindi and Sanskrit medium, plus CBSE's Class 10 French book. The interface is in English, Hindi and Tamil.
 
@@ -94,10 +94,12 @@ flowchart LR
 
 Measured on **110 answers held back from development**: 70 with one planted error and 40 correct.
 
-| Precision | Recall | F1 | False-positive rate |
-|:---:|:---:|:---:|:---:|
-| **96.9%** | **90.0%** | **93.3%** | **5.0%** |
-| 63 of 65 flagged answers had an error | 63 of 70 errors caught | Precision and recall combined | 2 of 40 correct answers flagged |
+| Measure | Score | What it means |
+|:---|:---:|:---|
+| Precision | **96.9%** | 63 of the 65 answers it flagged had an error |
+| Recall | **90.0%** | It caught 63 of the 70 errors |
+| F1 | **93.3%** | Precision and recall combined |
+| False positives | **5.0%** | It wrongly flagged 2 of the 40 correct answers |
 
 Our last fix cut false alarms from 11 of 40 to 2 of 40. It also cost two catches: recall was 92.9% before it. The weakest spot is swapped opposites, such as *higher* and *lower*, where it catches 6 of 10.
 
@@ -340,21 +342,21 @@ Team **Render Nest**
 
 <table>
   <tr>
-    <td align="center" width="180">
+    <td align="center" width="33%">
       <a href="https://github.com/lolsico9t5">
         <img src="https://github.com/lolsico9t5.png" width="80" alt="Benjamin Franklin A" /><br />
         <sub><b>Benjamin&nbsp;Franklin&nbsp;A</b></sub>
       </a><br />
       <sub>@lolsico9t5</sub>
     </td>
-    <td align="center" width="180">
+    <td align="center" width="33%">
       <a href="https://github.com/mithulpranav24012008">
         <img src="https://github.com/mithulpranav24012008.png" width="80" alt="Mithul Pranav R" /><br />
         <sub><b>Mithul&nbsp;Pranav&nbsp;R</b></sub>
       </a><br />
       <sub>@mithulpranav24012008</sub>
     </td>
-    <td align="center" width="180">
+    <td align="center" width="33%">
       <a href="https://github.com/claude">
         <img src="https://github.com/claude.png" width="80" alt="Claude" /><br />
         <sub><b>Claude</b></sub>
