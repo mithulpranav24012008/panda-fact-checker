@@ -268,7 +268,7 @@ npm run check -- "The SI unit of resistance is the volt. 3 + 6 = 8. See NCERT Cl
 | Command | What it does |
 |:---|:---|
 | `npm run check` | Fact-check an answer from the terminal |
-| `npm test` | Run the unit tests. The ones that need the textbook index are skipped until you build it |
+| `npm test` | Run the unit tests. Some are skipped without the textbook index |
 | `npm run lint` | Lint the code |
 | `npm run typecheck` | Check types. Run `npx next typegen` once first |
 | `npm run eval:halluset` | Build the 119-answer benchmark |
