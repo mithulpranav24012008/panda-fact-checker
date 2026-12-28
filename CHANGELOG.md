@@ -2,6 +2,14 @@
 
 Each entry notes the evaluation metric it moved, once the eval harness exists (Day 2+).
 
+## 1.0.0 — 28 Dec 2026
+
+First tagged version: the PS01 fact checker, its two benchmarks and the live site. This entry changes documentation and media only, so the scores are those of 24 Dec (held-out set: precision 96.9%, recall 90.0%, F1 93.3%, false-positive rate 5.0%).
+
+- **Demo video:** now explains the PS01 problem and has subtitles, still in 2 minutes. The before-and-after comparison of the false-alarm fix moved out of the video; it is in the README and `docs/ps01.md`.
+- **README:** rebuilt around the problem, one before-and-after picture, an annotated "How it works" and the results.
+- **Repository:** contributing guide, security policy, and issue and pull request templates.
+
 ## 23 Dec 2026 — Panda Fact Checker (PS01)
 
 - New repository for PS01 (hallucination detection and fact verification), started from Panda Teacher Companion.

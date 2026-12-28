@@ -1,0 +1,30 @@
+name: Wrong verdict
+description: The checker got a claim wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim or answer you checked
+      description: Don't include personal data.
+    validations:
+      required: true
+  - type: dropdown
+    id: got
+    attributes:
+      label: Verdict you got
+      options: [Supported, Contradicted, Can't verify, Not checked]
+    validations:
+      required: true
+  - type: dropdown
+    id: expected
+    attributes:
+      label: Verdict you expected
+      options: [Supported, Contradicted, Can't verify]
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where the textbook says so
+      placeholder: Class 10 Science, Chapter 11, page 6
