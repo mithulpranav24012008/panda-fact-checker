@@ -58,16 +58,16 @@ The live site uses Gemini's free daily limit. When that runs out, claims are mar
   </picture>
 </p>
 
-| | Step | What happens |
-|:---:|---|---|
-| 1 | <img src="./docs/icons/steps/clipboard-paste.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Paste** | Paste an answer from any AI tool, up to 8,000 characters. Pick a class and subject, or search all your books. |
-| 2 | <img src="./docs/icons/steps/split.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Split** | Gemini breaks the answer into single claims, so one wrong word can't hide in a long paragraph. |
-| 3 | <img src="./docs/icons/steps/search.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Search** | Each claim is looked up in 18,976 textbook passages, by keyword and by meaning. If nothing settles it, every book is searched again. |
-| 4 | <img src="./docs/icons/steps/scale.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Judge** | Each claim is supported, contradicted or can't be verified, with a confidence score. The judge is told not to use its own knowledge. |
-| 5 | <img src="./docs/icons/steps/user-check.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Teacher** | Claims it can't verify, and verdicts under 60% confidence, wait on the Review page for a person. |
-| 6 | <img src="./docs/icons/steps/book-x.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**References** | Chapters, titles, examples, exercises and figures are looked up in the books by code, not by AI. |
-| 7 | <img src="./docs/icons/steps/calculator.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Sums** | Written calculations are recomputed by code, not by AI. |
-| 8 | <img src="./docs/icons/steps/file-check.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Correct** | The answer is rewritten with the mistakes fixed and numbered sources. If the AI model is unavailable, the report says so and runs only the code checks. |
+| | | Step | What happens |
+|:---:|:---:|:---|:---|
+| 1 | <img src="./docs/icons/steps/clipboard-paste.svg" width="20" height="20" alt="" /> | **Paste** | Paste an answer from any AI tool, up to 8,000 characters. Pick a class and subject, or search all your books. |
+| 2 | <img src="./docs/icons/steps/split.svg" width="20" height="20" alt="" /> | **Split** | Gemini breaks the answer into single claims, so one wrong word can't hide in a long paragraph. |
+| 3 | <img src="./docs/icons/steps/search.svg" width="20" height="20" alt="" /> | **Search** | Each claim is looked up in 18,976 textbook passages, by keyword and by meaning. If nothing settles it, every book is searched again. |
+| 4 | <img src="./docs/icons/steps/scale.svg" width="20" height="20" alt="" /> | **Judge** | Each claim is supported, contradicted or can't be verified, with a confidence score. The judge is told not to use its own knowledge. |
+| 5 | <img src="./docs/icons/steps/user-check.svg" width="20" height="20" alt="" /> | **Teacher** | Claims it can't verify, and verdicts under 60% confidence, wait on the Review page for a person. |
+| 6 | <img src="./docs/icons/steps/book-x.svg" width="20" height="20" alt="" /> | **References** | Chapters, titles, examples, exercises and figures are looked up in the books by code, not by AI. |
+| 7 | <img src="./docs/icons/steps/calculator.svg" width="20" height="20" alt="" /> | **Sums** | Written calculations are recomputed by code, not by AI. |
+| 8 | <img src="./docs/icons/steps/file-check.svg" width="20" height="20" alt="" /> | **Correct** | The answer is rewritten with the mistakes fixed and numbered sources. If the AI model is unavailable, the report says so and runs only the code checks. |
 
 The library is 94 books: English, Hindi and Sanskrit medium, plus CBSE's Class 10 French book. The interface is in English, Hindi and Tamil.
 
