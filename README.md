@@ -58,16 +58,16 @@ The live site uses Gemini's free daily limit. When that runs out, claims are mar
   </picture>
 </p>
 
-| | Step | What happens |
-|:---:|---|---|
-| 1 | <img src="./docs/icons/steps/clipboard-paste.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Paste** | Paste an answer from any AI tool, up to 8,000 characters. Pick a class and subject, or search all your books. |
-| 2 | <img src="./docs/icons/steps/split.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Split** | Gemini breaks the answer into single claims, so one wrong word can't hide in a long paragraph. |
-| 3 | <img src="./docs/icons/steps/search.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Search** | Each claim is looked up in 18,976 textbook passages, by keyword and by meaning. If nothing settles it, every book is searched again. |
-| 4 | <img src="./docs/icons/steps/scale.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Judge** | Each claim is supported, contradicted or can't be verified, with a confidence score. The judge is told not to use its own knowledge. |
-| 5 | <img src="./docs/icons/steps/user-check.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Teacher** | Claims it can't verify, and verdicts under 60% confidence, wait on the Review page for a person. |
-| 6 | <img src="./docs/icons/steps/book-x.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**References** | Chapters, titles, examples, exercises and figures are looked up in the books by code, not by AI. |
-| 7 | <img src="./docs/icons/steps/calculator.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Sums** | Written calculations are recomputed by code, not by AI. |
-| 8 | <img src="./docs/icons/steps/file-check.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Correct** | The answer is rewritten with the mistakes fixed and numbered sources. If the AI model is unavailable, the report says so and runs only the code checks. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Step | What happens |
+|:---:|:---|:---|
+| <img src="./docs/icons/steps/clipboard-paste.svg" width="20" height="20" align="absmiddle" alt="" /> | **1.&nbsp;Paste** | Paste an answer from any AI tool, up to 8,000 characters. Pick a class and subject, or search all your books. |
+| <img src="./docs/icons/steps/split.svg" width="20" height="20" align="absmiddle" alt="" /> | **2.&nbsp;Split** | Gemini breaks the answer into single claims, so one wrong word can't hide in a long paragraph. |
+| <img src="./docs/icons/steps/search.svg" width="20" height="20" align="absmiddle" alt="" /> | **3.&nbsp;Search** | Each claim is looked up in 18,976 textbook passages, by keyword and by meaning. If nothing settles it, every book is searched again. |
+| <img src="./docs/icons/steps/scale.svg" width="20" height="20" align="absmiddle" alt="" /> | **4.&nbsp;Judge** | Each claim is supported, contradicted or can't be verified, with a confidence score. The judge is told not to use its own knowledge. |
+| <img src="./docs/icons/steps/user-check.svg" width="20" height="20" align="absmiddle" alt="" /> | **5.&nbsp;Teacher** | Claims it can't verify, and verdicts under 60% confidence, wait on the Review page for a person. |
+| <img src="./docs/icons/steps/book-x.svg" width="20" height="20" align="absmiddle" alt="" /> | **6.&nbsp;References** | Chapters, titles, examples, exercises and figures are looked up in the books by code, not by AI. |
+| <img src="./docs/icons/steps/calculator.svg" width="20" height="20" align="absmiddle" alt="" /> | **7.&nbsp;Sums** | Written calculations are recomputed by code, not by AI. |
+| <img src="./docs/icons/steps/file-check.svg" width="20" height="20" align="absmiddle" alt="" /> | **8.&nbsp;Correct** | The answer is rewritten with the mistakes fixed and numbered sources. If the AI model is unavailable, the report says so and runs only the code checks. |
 
 The library is 94 books: English, Hindi and Sanskrit medium, plus CBSE's Class 10 French book. The interface is in English, Hindi and Tamil.
 
@@ -94,10 +94,12 @@ flowchart LR
 
 Measured on **110 answers held back from development**: 70 with one planted error and 40 correct.
 
-| Precision | Recall | F1 | False-positive rate |
-|:---:|:---:|:---:|:---:|
-| **96.9%** | **90.0%** | **93.3%** | **5.0%** |
-| 63 of 65 flagged answers had an error | 63 of 70 errors caught | | 2 of 40 correct answers flagged |
+| Measure | Score | What it means |
+|:---|:---:|:---|
+| Precision | **96.9%** | 63 of the 65 answers it flagged had an error |
+| Recall | **90.0%** | It caught 63 of the 70 errors |
+| F1 | **93.3%** | Precision and recall combined |
+| False positives | **5.0%** | It wrongly flagged 2 of the 40 correct answers |
 
 Our last fix cut false alarms from 11 of 40 to 2 of 40. It also cost two catches: recall was 92.9% before it. The weakest spot is swapped opposites, such as *higher* and *lower*, where it catches 6 of 10.
 
@@ -107,18 +109,18 @@ Our last fix cut false alarms from 11 of 40 to 2 of 40. It also cost two catches
 <br />
 
 | Held-out answers | Flagged |
-|---|---|
-| Made-up detail | 10 of 10 |
-| Fabricated chapter | 10 of 10 |
-| Wrong sum | 10 of 10 |
-| Changed number | 9 of 10 |
-| Wrong chapter title | 9 of 10 |
-| Right sum, wrong formula | 9 of 10 |
-| Swapped opposite | 6 of 10 |
-| *Correct answers (should not be flagged)* | *2 of 40* |
+|:---|:---:|
+| Made-up detail | 10&nbsp;of&nbsp;10 |
+| Fabricated chapter | 10&nbsp;of&nbsp;10 |
+| Wrong sum | 10&nbsp;of&nbsp;10 |
+| Changed number | 9&nbsp;of&nbsp;10 |
+| Wrong chapter title | 9&nbsp;of&nbsp;10 |
+| Right sum, wrong formula | 9&nbsp;of&nbsp;10 |
+| Swapped opposite | 6&nbsp;of&nbsp;10 |
+| *Correct answers (should not be flagged)* | *2&nbsp;of&nbsp;40* |
 
 | Benchmark | Precision | Recall | F1 | False-positive rate |
-|---|---|---|---|---|
+|:---|:---:|:---:|:---:|:---:|
 | Held-out set, before the fix | 85.5% | 92.9% | 89.0% | 27.5% |
 | **Held-out set, after the fix** | **96.9%** | **90.0%** | **93.3%** | **5.0%** |
 | Original set (119 answers), after the fix | 92.1% | 98.6% | 95.2% | 12.5% |
@@ -143,7 +145,7 @@ Full reports: [held-out](eval/results/holdout-after.md) · [held-out, before the
 ## PS01 checklist
 
 | PS01 asks for | Where it is |
-|---|---|
+|:---|:---|
 | Extract individual factual claims | [`agent.ts`](src/factcheck/agent.ts), [`factcheck-extract.md`](prompts/system/factcheck-extract.md) |
 | Retrieve supporting evidence | [`src/lib/search`](src/lib/search): keyword and vector search combined |
 | Supported, contradicted or unverifiable | [`factcheck-judge.md`](prompts/system/factcheck-judge.md) |
@@ -159,23 +161,23 @@ Full reports: [held-out](eval/results/holdout-after.md) · [held-out, before the
 <table align="center">
   <tr>
     <th align="left">App</th>
-    <td align="center" width="19%"><img src="./docs/icons/stack/nextdotjs.svg" width="40" height="40" alt="" /><br /><sub><b>Next.js 16</b></sub></td>
-    <td align="center" width="19%"><img src="./docs/icons/stack/react.svg" width="40" height="40" alt="" /><br /><sub><b>React 19</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/nextdotjs.svg" width="40" height="40" alt="" /><br /><sub><b>Next.js&nbsp;16</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/react.svg" width="40" height="40" alt="" /><br /><sub><b>React&nbsp;19</b></sub></td>
     <td align="center" width="19%"><img src="./docs/icons/stack/typescript.svg" width="40" height="40" alt="" /><br /><sub><b>TypeScript</b></sub></td>
-    <td align="center" width="19%"><img src="./docs/icons/stack/tailwindcss.svg" width="40" height="40" alt="" /><br /><sub><b>Tailwind CSS 4</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/tailwindcss.svg" width="40" height="40" alt="" /><br /><sub><b>Tailwind&nbsp;CSS&nbsp;4</b></sub></td>
   </tr>
   <tr>
-    <th align="left">AI and data</th>
-    <td align="center" width="19%"><img src="./docs/icons/stack/googlegemini.svg" width="40" height="40" alt="" /><br /><sub><b>Gemini API</b></sub></td>
+    <th align="left">AI&nbsp;and&nbsp;data</th>
+    <td align="center" width="19%"><img src="./docs/icons/stack/googlegemini.svg" width="40" height="40" alt="" /><br /><sub><b>Gemini&nbsp;API</b></sub></td>
     <td align="center" width="19%"><img src="./docs/icons/stack/huggingface.svg" width="40" height="40" alt="" /><br /><sub><b>Transformers.js</b></sub></td>
-    <td align="center" width="19%"><img src="./docs/icons/stack/postgresql.svg" width="40" height="40" alt="" /><br /><sub><b>Postgres + pgvector</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/postgresql.svg" width="40" height="40" alt="" /><br /><sub><b>Postgres</b></sub></td>
     <td align="center" width="19%"><img src="./docs/icons/stack/supabase.svg" width="40" height="40" alt="" /><br /><sub><b>Supabase</b></sub></td>
   </tr>
   <tr>
-    <th align="left">Quality and hosting</th>
+    <th align="left">Delivery</th>
     <td align="center" width="19%"><img src="./docs/icons/stack/vitest.svg" width="40" height="40" alt="" /><br /><sub><b>Vitest</b></sub></td>
     <td align="center" width="19%"><img src="./docs/icons/stack/zod.svg" width="40" height="40" alt="" /><br /><sub><b>Zod</b></sub></td>
-    <td align="center" width="19%"><img src="./docs/icons/stack/githubactions.svg" width="40" height="40" alt="" /><br /><sub><b>GitHub Actions</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/githubactions.svg" width="40" height="40" alt="" /><br /><sub><b>GitHub&nbsp;Actions</b></sub></td>
     <td align="center" width="19%"><img src="./docs/icons/stack/vercel.svg" width="40" height="40" alt="" /><br /><sub><b>Vercel</b></sub></td>
   </tr>
 </table>
@@ -186,7 +188,7 @@ Full reports: [held-out](eval/results/holdout-after.md) · [held-out, before the
 <br />
 
 | Part | Technology | What it does |
-|---|---|---|
+|:---|:---|:---|
 | App | Next.js App Router, React, TypeScript, Tailwind CSS | Pages and API routes |
 | Reasoning | Gemini `gemini-3.1-flash-lite`, with `gemini-3.5-flash-lite` as fallback | Splits, judges and corrects claims |
 | Search | `multilingual-e5-small` through Transformers.js, Postgres full-text search, pgvector | Finds evidence by keyword and by meaning. Embeddings run locally |
@@ -200,7 +202,7 @@ Full reports: [held-out](eval/results/holdout-after.md) · [held-out, before the
 ### Security and privacy
 
 | What | How it is protected |
-|---|---|
+|:---|:---|
 | Between you and the site | HTTPS only |
 | Between the site and the database | TLS 1.2 or later, with the database's certificate checked |
 | Names, profiles, claims and notes in the database | Encrypted with AES-256-GCM before they are stored |
@@ -264,14 +266,24 @@ npm run check -- "The SI unit of resistance is the volt. 3 + 6 = 8. See NCERT Cl
 <br />
 
 | Command | What it does |
-|---|---|
-| `npm run check -- "answer"` | Fact-check from the terminal. Options: `--class=10`, `--subject=Science`, `--file=answer.txt`, `--json` |
-| `npm test` | Unit tests. The ones that need the textbook index are skipped until you build it |
+|:---|:---|
+| `npm run check` | Fact-check an answer from the terminal |
+| `npm test` | Run the unit tests. The ones that need the textbook index are skipped until you build it |
 | `npm run lint` | Lint the code |
-| `npx next typegen && npm run typecheck` | Check types |
+| `npm run typecheck` | Check types. Run `npx next typegen` once first |
 | `npm run eval:halluset` | Build the 119-answer benchmark |
-| `npm run eval:hallu` | Score the checker. Options: `--offline` for no API calls, `--no-correct` for detection only, `--limit=N` for a sample |
-| `npm run eval:retrieval -- --mode=hybrid` | Measure the evidence search |
+| `npm run eval:hallu` | Score the checker on the benchmark |
+| `npm run eval:retrieval` | Measure the evidence search |
+
+Options go after `--`:
+
+```bash
+npm run check -- --class=10 --subject=Science --file=answer.txt --json
+npm run eval:hallu -- --offline       # no API calls
+npm run eval:hallu -- --no-correct    # detection only
+npm run eval:hallu -- --limit=20      # a sample
+npm run eval:retrieval -- --mode=hybrid
+```
 
 </details>
 
@@ -294,7 +306,7 @@ With `DATABASE_URL` empty, the app uses [PGlite](https://pglite.dev) in `data/pg
 <br />
 
 | Folder | What it contains |
-|---|---|
+|:---|:---|
 | [`src/factcheck`](src/factcheck) | The agent: claims, verdicts, sums, references and review queue |
 | [`src/lib/search`](src/lib/search) | Keyword, vector and hybrid search |
 | [`src/app`](src/app) | Pages and API routes |
@@ -330,21 +342,21 @@ Team **Render Nest**
 
 <table>
   <tr>
-    <td align="center">
+    <td align="center" width="33%">
       <a href="https://github.com/lolsico9t5">
         <img src="https://github.com/lolsico9t5.png" width="80" alt="Benjamin Franklin A" /><br />
-        <sub><b>Benjamin Franklin A</b></sub>
+        <sub><b>Benjamin&nbsp;Franklin&nbsp;A</b></sub>
       </a><br />
       <sub>@lolsico9t5</sub>
     </td>
-    <td align="center">
+    <td align="center" width="33%">
       <a href="https://github.com/mithulpranav24012008">
         <img src="https://github.com/mithulpranav24012008.png" width="80" alt="Mithul Pranav R" /><br />
-        <sub><b>Mithul Pranav R</b></sub>
+        <sub><b>Mithul&nbsp;Pranav&nbsp;R</b></sub>
       </a><br />
       <sub>@mithulpranav24012008</sub>
     </td>
-    <td align="center">
+    <td align="center" width="33%">
       <a href="https://github.com/claude">
         <img src="https://github.com/claude.png" width="80" alt="Claude" /><br />
         <sub><b>Claude</b></sub>
