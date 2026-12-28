@@ -83,10 +83,8 @@ const toItem = (r: Row): ReviewItem => ({
 });
 
 /**
- * Encrypt items, and the teachers they belong to, saved before encryption was added. Teachers without review
- * items are left alone: the database is shared with an older app that reads its own rows as plain text.
- * Only where the key is the one readers use: in production, or
- * with the local database. A preview or a laptop pointed at the live database could have another key.
+ * Encrypt items, and the teachers they belong to, saved before encryption was added. Only where
+ * the key is the one readers use: in production, or with the local database. A preview or a laptop pointed at the live database could have another key.
  */
 async function sealOldItems(): Promise<void> {
   if (process.env.DATABASE_URL && process.env.VERCEL_ENV !== "production") return;

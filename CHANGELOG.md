@@ -2,6 +2,10 @@
 
 Each entry notes the evaluation scores it moved, if any.
 
+## 28 Dec 2026 — Its own database
+
+- The live site now has a Supabase project of its own, and the schema holds only the tables this app uses.
+
 ## 1.2.0 — 28 Dec 2026
 
 Every page and button was tested on the live site, on a laptop and a phone, in light and dark and in three languages. The prompts and verdict rules did not change, so the scores are those of 24 Dec.
@@ -22,7 +26,7 @@ Security, clean-up and a new look. The checker's prompts, search and verdict rul
 - **Faster when Gemini is busy:** a rate-limited or slow main model is given up on early for the fallback model. Before, a check could wait 40 seconds or more. The live site may therefore use the fallback more often than the benchmark did.
 - **Fairer limits:** checks are also limited per network address, so new sign-ins cannot use up the daily AI quota.
 - **Less to see:** `/api/health` no longer reports models, database type or whether a key is set.
-- **Removed:** the unused Urdu transcription and model-list scripts, the one-time data import from the older app, and about 400 translations for screens that no longer exist.
+- **Removed:** the unused Urdu transcription and model-list scripts, a one-time data import, and about 400 translations for screens that no longer exist.
 - **README:** animated banner and footer. The demo video has a thumbnail.
 
 ## 1.0.0 — 28 Dec 2026
@@ -44,7 +48,7 @@ First tagged version: the PS01 fact checker, its two benchmarks and the live sit
 - **Fixed (24 Dec):** on the live site a check with many claims could wait forever. The database client sent several queries at once on one pooled connection, and Supabase's transaction pooler lost replies; it now sends one at a time per connection.
 - **Held-out benchmark:** 110 new answers, including right sums that use the wrong formula (`--holdout`).
 - Rewrote the security page for this app, corrected the setup steps, and removed leftover embed code and book-question answers.
-- Removed features unrelated to PS01: teaching kits and the workspace, class planner, homework, test generator, book questions page, notes, history, the LearningPanda embed, sign-in bridge and partner API, and the pedagogy research library.
+- Removed features unrelated to PS01.
 
 ## 23 Dec 2026 — The whole app runs on Supabase Postgres
 

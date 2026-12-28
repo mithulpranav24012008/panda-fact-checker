@@ -17,46 +17,9 @@ create table public.teachers (
   name text not null,
   created_at text not null default public.utc_now_text(),
   device text,
-  external_id text,
   profile text
 );
 create index teachers_device on public.teachers (device, name);
-create unique index teachers_external on public.teachers (external_id) where external_id is not null;
-
-create table public.kits (
-  id text primary key,
-  teacher_id text not null references public.teachers (id) on delete cascade,
-  created_at text not null default public.utc_now_text(),
-  query text not null,
-  language text not null,
-  topic text not null,
-  class integer,
-  subject text,
-  chapter_title text,
-  response text not null,
-  rating text
-);
-create index kits_teacher on public.kits (teacher_id, created_at desc);
-
-create table public.notes (
-  id text primary key,
-  teacher_id text not null references public.teachers (id) on delete cascade,
-  created_at text not null default public.utc_now_text(),
-  updated_at text not null default public.utc_now_text(),
-  kind text not null check (kind in ('typed', 'dictated', 'voice')),
-  title text not null default '',
-  body text not null default '',
-  audio bytea,
-  audio_type text,
-  duration_s integer
-);
-create index notes_teacher on public.notes (teacher_id, updated_at desc);
-
--- One-time ids of LearningPanda sign-in tokens (replay protection).
-create table public.lp_token_jti (
-  jti text primary key,
-  exp bigint not null
-);
 
 -- ---------------------------------------------------------------- NCERT content (loaded by scripts/db/load-content.ts)
 
@@ -103,7 +66,7 @@ create table public.chunk_vocab (
   doc integer not null
 );
 
--- Book-back questions and worked examples (the Book questions page).
+-- Book-back questions and worked examples (used to check references).
 create table public.questions (
   rowid integer primary key,
   id text unique not null,
@@ -130,26 +93,13 @@ create table public.questions (
 create index questions_place on public.questions (book_code, chapter);
 create index questions_tsv on public.questions using gin (tsv);
 
--- Written answers to the book questions (loaded from data/answers/out by `npm run questions:import`).
-create table public.question_solutions (
-  question_id text not null,
-  language text not null,
-  solution text not null,
-  created_at text not null default public.utc_now_text(),
-  primary key (question_id, language)
-);
-
 -- ---------------------------------------------------------------- lock down the Data API
 
 alter table public.teachers enable row level security;
-alter table public.kits enable row level security;
-alter table public.notes enable row level security;
-alter table public.lp_token_jti enable row level security;
 alter table public.catalog_books enable row level security;
 alter table public.chunks enable row level security;
 alter table public.chunk_vocab enable row level security;
 alter table public.questions enable row level security;
-alter table public.question_solutions enable row level security;
 
 revoke all on all tables in schema public from anon, authenticated;
 revoke execute on function public.utc_now_text() from anon, authenticated, public;
